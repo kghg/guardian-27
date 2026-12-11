@@ -1,5 +1,5 @@
 # Optional; not installed in verification environment.
-transformers>=4.48,<5
+transformers>=5.27.0,<6
 torch>=2.5,<3
 sentencepiece>=0.2,<1
 safetensors>=0.4,<1

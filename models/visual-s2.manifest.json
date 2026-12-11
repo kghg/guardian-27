@@ -1,0 +1,10 @@
+{
+  "name": "NudeNet-320n+viddexa-nsfw-detection-2-nano",
+  "version": "3.4.2+hf-12e572",
+  "source": "https://pypi.org/project/nudenet/3.4.2/ ; https://huggingface.co/viddexa/nsfw-detection-2-nano (ONNX export, see models/STAGE2_PROVENANCE.md)",
+  "license": "320n: MIT package metadata (ONNX metadata AGPL-3.0, review); nano: Apache-2.0",
+  "files": {
+    "320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "nano-s2.onnx": "6ba5c6182f47174bf089c0d3a7f437d3dd89f61c287245390927afc34437cbf5"
+  }
+}

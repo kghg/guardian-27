@@ -34,4 +34,4 @@ def main(visual_mode="320n"):
    if err:print('Runtime stderr present (not dumped; review locally if needed).')
 if __name__=='__main__':
  import argparse
- p=argparse.ArgumentParser();p.add_argument('--visual-mode',choices=['320n','dual','cascade'],default='320n');main(p.parse_args().visual_mode)
+ p=argparse.ArgumentParser();p.add_argument('--visual-mode',choices=['320n','320n-s2','dual','cascade'],default='320n');main(p.parse_args().visual_mode)

@@ -46,6 +46,8 @@ DEFAULT_CONFIG = {
     "media_filesystem_site_dirs": [],  # exact in-sandbox site package directories
     "audio_signals_enabled": False,  # requires reviewed local candidate assets
     "domain_expansion_enabled": True,  # owner-requested provisional list; classification not certified
+    "public_adult_lists_enabled": True,  # Rev O: StevenBlack porn-only + HaGeZi NSFW delta (policy/domain_public)
+    "bypass_block_enabled": True,  # Rev O: HaGeZi DoH/VPN/proxy bypass sites (navigation only; dev tools allowlisted)
     "speech_backend": "faster-whisper",
     "speech_cli_path": None, "speech_cli_sha256": None,
     "domains_seed": "domains.seed.txt",         # نطاقات معروفة (مرفقة)
@@ -193,6 +195,15 @@ class Guardian:
         if cfg.get("domain_expansion_enabled"):
             from domain_expansion import load_domains
             self.expanded_domains = load_domains()
+        self.public_domains = frozenset()
+        self.domain_exceptions = frozenset()
+        if cfg.get("public_adult_lists_enabled") or cfg.get("bypass_block_enabled"):
+            from domain_public import load as load_public
+            self.domain_exceptions = load_public("exceptions.txt")
+            parts = [load_public("adult_public.txt")] if cfg.get("public_adult_lists_enabled") else []
+            if cfg.get("bypass_block_enabled"):
+                parts.append(load_public("bypass.txt"))
+            self.public_domains = frozenset().union(*parts) if len(parts) > 1 else parts[0] if parts else frozenset()
         for dpath in (cfg.get("domains_seed"), cfg["domains"]):
             if dpath and os.path.exists(dpath):
                 with open(dpath, encoding="utf-8") as fh:
@@ -324,12 +335,13 @@ class Guardian:
         decision = "block" if r["blocked"] else "allow"
         
         labels = host.split(".")
-        for i in range(len(labels) - 1):  # يطابق النطاق وكل نطاقاته الفرعية
-            name = ".".join(labels[i:])
-            if name in self.domains or name in self.expanded_domains:
-                decision = "block"
-                reasons.append("domain-list")
-                break
+        suffixes = [".".join(labels[i:]) for i in range(len(labels) - 1)]  # النطاق وكل نطاقاته الأب
+        if not any(n in self.domain_exceptions for n in suffixes):  # Rev O reviewed false positives
+            for name in suffixes:
+                if name in self.domains or name in self.expanded_domains or name in self.public_domains:
+                    decision = "block"
+                    reasons.append("domain-list")
+                    break
         if decision == "allow" and r["score"] > 0:
             decision = "block" if self.cfg.get("review_blocks_text", True) else "review"
             if decision == "block": reasons.append("review-as-block")

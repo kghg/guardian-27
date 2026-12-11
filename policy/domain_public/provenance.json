@@ -1,0 +1,93 @@
+{
+ "generated_by": "tools/build_public_domain_lists.py",
+ "sources": {
+  "sb-porn-only.hosts": {
+   "url": "https://raw.githubusercontent.com/StevenBlack/hosts/eb148e08206b672f572f5c3f5c1ea014e2987707/alternates/porn-only/hosts",
+   "license": "MIT (StevenBlack/hosts)",
+   "role": "adult",
+   "sha256": "2dfc59aa73701a8b8aa9edd03352bb0c0bc8852cc0ab036cf66ca6962c500460",
+   "bytes": 1961698,
+   "valid_names": 76838
+  },
+  "hagezi-nsfw.txt": {
+   "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/nsfw-onlydomains.txt",
+   "license": "GPL-3.0 (hagezi/dns-blocklists)",
+   "role": "adult",
+   "sha256": "b960789e5d1325485ef76c4c11445be6d11f117076b379610c06b09fc486ca34",
+   "bytes": 1723640,
+   "valid_names": 105352
+  },
+  "hagezi-bypass.txt": {
+   "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/doh-vpn-proxy-bypass-onlydomains.txt",
+   "license": "GPL-3.0 (hagezi/dns-blocklists)",
+   "role": "bypass",
+   "sha256": "a8c5ec430c5ccc6aa19664c4e99a43ae791b5fe0e49b14b353f4e45950b064a9",
+   "bytes": 277717,
+   "valid_names": 15804
+  }
+ },
+ "per_rule": 500,
+ "adult_public.txt": {
+  "count": 67398,
+  "sha256": "79e8d26854f90f076cde272225c641a933de1f7294209f480a5f90dd8b96ef4a"
+ },
+ "bypass.txt": {
+  "count": 15790,
+  "sha256": "663a7797ba86ecf1b779160a1b53039c48d6fc89471030eb290e54e98f118c75"
+ },
+ "excluded_protected_or_allowlisted": [
+  "1337x.to",
+  "booth.pm",
+  "character.ai",
+  "czbooks.net",
+  "dns.apple.com",
+  "dns.google.com",
+  "dramaboxdb.com",
+  "ekstrabladet.dk",
+  "google-public-dns-a.google.com",
+  "google-public-dns-b.google.com",
+  "gpcloudservice.com",
+  "kinopoisk.ru",
+  "localto.net",
+  "manhuagui.com",
+  "netbird.io",
+  "ngrok.com",
+  "ngrok.io",
+  "nicovideo.jp",
+  "nsfw.reddit.com",
+  "pandasecurity.com",
+  "rating.kinopoisk.ru",
+  "resolver.arpa",
+  "tailscale.com",
+  "twingate.com",
+  "vpn.mozilla.org",
+  "yandex.by",
+  "yanmaga.jp"
+ ],
+ "allowlist": [
+  "ekstrabladet.dk",
+  "kinopoisk.ru",
+  "yandex.by",
+  "nicovideo.jp",
+  "czbooks.net",
+  "booth.pm",
+  "character.ai",
+  "dramaboxdb.com",
+  "yanmaga.jp",
+  "manhuagui.com",
+  "1337x.to",
+  "tailscale.com",
+  "twingate.com",
+  "netbird.io",
+  "ngrok.com",
+  "ngrok.io",
+  "localto.net",
+  "gpcloudservice.com",
+  "pandasecurity.com",
+  "resolver.arpa"
+ ],
+ "union_adult": 166521,
+ "already_in_existing_corpus": 86311,
+ "classification_verified": false,
+ "note": "Public community lists; false positives possible. Owner can disable via config public_adult_lists_enabled / bypass_block_enabled."
+}

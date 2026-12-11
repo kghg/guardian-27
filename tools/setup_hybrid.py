@@ -12,9 +12,9 @@ def configure(out, trust, *, silent_video=False, visual_mode="320n"):
     out,trust=Path(out).resolve(),Path(trust).resolve()
     if out.exists() or trust.exists():raise FileExistsError('Use new config and private trust directory; existing files not overwritten.')
     if not out.parent.is_dir():raise ValueError('config parent must exist')
-    if visual_mode not in ('320n','dual','cascade'):
+    if visual_mode not in ('320n','320n-s2','dual','cascade'):
         raise ValueError('visual mode')
-    stem = 'visual' if visual_mode == '320n' else 'visual-dual'
+    stem = {'320n': 'visual', '320n-s2': 'visual-s2'}.get(visual_mode, 'visual-dual')
     manifest=ROOT/'models'/f'{stem}.manifest.json';model=ROOT/'models'/stem
     wheel=ROOT/'wheelhouse/nudenet-3.4.2-py3-none-any.whl'
     meta=json.loads((ROOT/'manifests/nudenet-wheel.json').read_text())
@@ -27,7 +27,10 @@ def configure(out, trust, *, silent_video=False, visual_mode="320n"):
         digest=hashlib.file_digest(f,'sha256').hexdigest()
     with (model/'320n.onnx').open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=digest:raise ValueError('weight mismatch')
-    if visual_mode != '320n':
+    if visual_mode == '320n-s2':
+        from visual_stage2 import load_stage2
+        load_stage2(model/'nano-s2.onnx')
+    elif visual_mode != '320n':
         from visual_cascade import verify_weight
         verify_weight(model/'640m.onnx', 640)
     trust.mkdir(mode=0o700,parents=False)
@@ -57,5 +60,5 @@ def configure(out, trust, *, silent_video=False, visual_mode="320n"):
     return out
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--trust-dir',required=True);p.add_argument('--reviewed-license',action='store_true',required=True);p.add_argument('--silent-video',action='store_true',help='Only display independently verified video with all audio removed.');p.add_argument('--visual-mode',choices=['320n','dual','cascade'],default='320n',help='Explicitly opt in to uncalibrated larger model; dual is more conservative than cascade.');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--trust-dir',required=True);p.add_argument('--reviewed-license',action='store_true',required=True);p.add_argument('--silent-video',action='store_true',help='Only display independently verified video with all audio removed.');p.add_argument('--visual-mode',choices=['320n','320n-s2','dual','cascade'],default='320n-s2',help='320n-s2 (Rev O default): 320n + small stage-2 classifier on ambiguous images. dual/cascade: uncalibrated larger 640m model; dual is more conservative than cascade.');a=p.parse_args()
     print('Created configuration:',configure(a.config,a.trust_dir,silent_video=a.silent_video,visual_mode=a.visual_mode));print('No private signing key persisted. Provision a separate offline trust root for future model updates. Keep the config private. Run tools/check_hybrid.py before use.')

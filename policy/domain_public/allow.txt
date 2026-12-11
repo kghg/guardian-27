@@ -1,0 +1,22 @@
+# Rev O reviewed exclusions from the PUBLIC lists (Tranco top-10k false-positive review, 2026-12-11). Not porn sites.
+ekstrabladet.dk  # Danish newspaper
+kinopoisk.ru     # movie database
+yandex.by        # search engine (locked-search layer handles searches)
+nicovideo.jp     # general video platform
+czbooks.net      # novels
+booth.pm         # creator marketplace
+character.ai     # general AI chat
+dramaboxdb.com   # TV drama app
+yanmaga.jp       # Kodansha magazine
+manhuagui.com    # general comics
+1337x.to         # torrent index (not adult)
+# Developer / corporate tools in the bypass list (owner is a software engineer; blocking breaks work)
+tailscale.com
+twingate.com
+netbird.io
+ngrok.com
+ngrok.io
+localto.net
+gpcloudservice.com   # Palo Alto GlobalProtect (corporate VPN)
+pandasecurity.com    # antivirus vendor
+resolver.arpa        # special-use name

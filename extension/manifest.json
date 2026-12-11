@@ -137,6 +137,21 @@
         "id": "guardian_locked_frames_compat",
         "enabled": true,
         "path": "locked_search_frames_compat.json"
+      },
+      {
+        "id": "adult_public_lists",
+        "enabled": true,
+        "path": "adult_public_lists.json"
+      },
+      {
+        "id": "bypass_endpoints",
+        "enabled": true,
+        "path": "bypass_endpoints.json"
+      },
+      {
+        "id": "domain_exceptions",
+        "enabled": true,
+        "path": "domain_exceptions.json"
       }
     ]
   },

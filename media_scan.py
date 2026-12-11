@@ -175,9 +175,27 @@ def frames_from_image(path):
 # Timed media must use temporal.py / segmented_video.py (all decoded frames).
 
 # ------------------------------------------------------------------ الفاحص
+NEAR_DUP_BLOCK, NEAR_DUP_BLOCK_TOL, NEAR_DUP_MEAN_TOL = 8, 6.0, 1.5
+
+
+def near_duplicate(a, b):
+    """Rev O / O6: True only when b is visually the same frame as a (codec noise level everywhere).
+    Every 8x8 block's mean absolute difference must stay <= 6/255 and the global mean <= 1.5/255, so any
+    changed region of a block or more (overlay, cut, insert) is re-scanned. Shapes must match exactly."""
+    if a.shape != b.shape:
+        return False
+    d = cv2.absdiff(a, b)
+    if float(d.mean()) > NEAR_DUP_MEAN_TOL:
+        return False
+    h, w = d.shape[:2]
+    m = cv2.resize(d, (max(1, w // NEAR_DUP_BLOCK), max(1, h // NEAR_DUP_BLOCK)), interpolation=cv2.INTER_AREA)
+    return float(m.max()) <= NEAR_DUP_BLOCK_TOL
+
+
 class MediaScanner:
     def __init__(self, rules: Filter, detector=None, block_score=0.55, review_score=0.30,
-                 use_ocr=True, fail_closed=True, text_check=None):
+                 use_ocr=True, fail_closed=True, text_check=None, near_dup=True):
+        self.near_dup = bool(near_dup)
         self.rules, self.detector = rules, detector
         self.block_score, self.review_score = block_score, review_score
         self.use_ocr, self.fail_closed = use_ocr, fail_closed
@@ -201,8 +219,8 @@ class MediaScanner:
         try:
             if self.detector is None:raise RuntimeError("detector unavailable")
             import hashlib
-            seen=set()
-            r["unique_frames"]=0
+            seen=set();anchor=None
+            r["unique_frames"]=0;r["near_dup_frames"]=0
             for fr in frames:
                 if time.monotonic()>=deadline:raise TimeoutError()
                 # Exact duplicate reuse only inside the same scan; never perceptual similarity.
@@ -214,9 +232,14 @@ class MediaScanner:
                 digest=hasher.digest()
                 if digest in seen:r["frames"]+=1;continue
                 seen.add(digest);r["unique_frames"]+=1
+                # Rev O / O6: reuse the last fully checked frame's result for a visually identical frame.
+                if self.near_dup and anchor is not None and near_duplicate(anchor[0],fr):
+                    score,label=anchor[1];r["frames"]+=1;r["near_dup_frames"]+=1
+                    if score>r["max_score"]:r["max_score"],r["label"]=score,label
+                    continue
                 cached=session_cache.get(digest) if session_cache is not None else None
                 if cached is not None:
-                    score,label=cached;r["frames"]+=1
+                    score,label=cached;r["frames"]+=1;anchor=(fr,cached)
                     if score>r["max_score"]:r["max_score"],r["label"]=score,label
                     continue
                 if hasattr(self.detector,"score_array"):score,label=self.detector.score_array(fr)
@@ -237,6 +260,7 @@ class MediaScanner:
                         if tr.get("decision")!="allow":r["decision"]=tr.get("decision","unknown");r["ocr_hits"]=["ocr-context"];return r
                 if time.monotonic()>=deadline:raise TimeoutError()
                 if session_cache is not None and score<self.review_score:session_cache.put(digest,(score,label))
+                anchor=(fr,(score,label))
             if time.monotonic()>=deadline:raise TimeoutError()
             if not r["frames"]:raise ValueError()
             r["coverage"]="all-decoded-frames";r["decision"]="review" if r["max_score"]>=self.review_score else "allow"

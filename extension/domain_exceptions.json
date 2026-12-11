@@ -1,0 +1,19 @@
+[
+ {
+  "id": 70000,
+  "priority": 2,
+  "action": {
+   "type": "allow"
+  },
+  "condition": {
+   "requestDomains": [
+    "cafepress.com",
+    "suruga-ya.jp"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "sub_frame"
+   ]
+  }
+ }
+]

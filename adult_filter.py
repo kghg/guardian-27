@@ -108,6 +108,7 @@ def _within1(a: str, b: str) -> bool:
 
 
 _AR_PREFIX = ("وال", "بال", "لل", "ال", "و", "ب")
+_HE_PREFIX = frozenset("והבלשכ")
 
 
 def _variants(tok: str):
@@ -116,6 +117,12 @@ def _variants(tok: str):
         for pre in _AR_PREFIX:
             if b.startswith(pre) and len(b) - len(pre) >= 3 and re.match(r"[\u0600-\u06ff]", b):
                 bases.add(b[len(pre):])
+        if "\u05d0" <= b[:1] <= "\u05ea":  # Rev O: Hebrew one-letter prefixes (ו ה ב ל ש כ), up to two: והפורנו -> פורנו
+            x = b
+            for _ in range(2):
+                if len(x) >= 5 and x[0] in _HE_PREFIX:
+                    x = x[1:]
+                    bases.add(x)
     out, stretched = set(), set()
     for b in bases:
         if not b:
@@ -538,7 +545,10 @@ class Filter:
         """يكشف محاولة تجاوز الفلتر نفسه (VPN, proxy...). للتنبيه فقط."""
         norm = normalize(unicodedata.normalize("NFKC", text))
         ptxt = " " + " ".join(deleet(t) for t in _SPLIT.split(norm) if t) + " "
-        hits = [w for w in (CIRCUMVENTION_WORDS | {_prep_term(x) for x in T.CIRCUMVENTION_WORDS_EXTRA}) if f" {w} " in ptxt]
+        circ = getattr(self, "_circ_words", None)
+        if circ is None:  # Rev O: built once (was rebuilt + re-normalized on every query)
+            circ = self._circ_words = frozenset(CIRCUMVENTION_WORDS | {_prep_term(x) for x in T.CIRCUMVENTION_WORDS_EXTRA})
+        hits = [w for w in circ if f" {w} " in ptxt]
         hits += [p for p in CIRCUMVENTION_PHRASES if f" {p} " in ptxt]
         return sorted(hits)
 

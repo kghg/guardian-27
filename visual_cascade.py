@@ -55,12 +55,38 @@ class VisualCascade:
         return max((first, second), key=lambda result: result[0])
 
 
+class Stage2Cascade:
+    """Rev O: NudeNet 320n first; the small explicit classifier is consulted only in the ambiguous band
+    [BAND_LOW, 0.55). It may escalate to a block (score >= ESCALATE_AT), never lower a stage-1 score.
+    Failures propagate (unknown), as in VisualCascade."""
+    def __init__(self, primary, stage2, low=None, escalate=None):
+        from visual_stage2 import BAND_LOW, ESCALATE_AT
+        self.primary, self.stage2 = primary, stage2
+        self.low = BAND_LOW if low is None else low
+        self.escalate = ESCALATE_AT if escalate is None else escalate
+
+    def score_array(self, array):
+        first = VisualCascade._validated(self.primary.score_array(array))
+        if first[0] >= 0.55 or first[0] < self.low:
+            return first
+        second = VisualCascade._validated(self.stage2.score_array(array))
+        if second[0] >= self.escalate:
+            return max(second[0], 0.55), 'stage2:' + second[1]
+        return first
+
+
+MODES = ('320n', '320n-s2', 'dual', 'cascade')
+
+
 def build_detector(root, mode, detector):
-    if mode not in ('320n', 'dual', 'cascade'):
+    if mode not in MODES:
         raise ValueError('visual mode')
     root = Path(root)
     primary = detector(load_verified_weight(root / "320n.onnx", 320), resolution=320)
     if mode == "320n":
         return primary
+    if mode == "320n-s2":
+        from visual_stage2 import ExplicitClassifier, load_stage2
+        return Stage2Cascade(primary, ExplicitClassifier(load_stage2(root / "nano-s2.onnx")))
     secondary = detector(load_verified_weight(root / "640m.onnx", 640), resolution=640)
     return VisualCascade(primary, secondary, mode)

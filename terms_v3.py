@@ -145,3 +145,34 @@ MODIFIERS_EXTRA = {
     "heels", "feet", "model", "models", "daddy", "mommy", "hot", "wet", "tease", "dance", "bikini",
     "خاص", "خاصه", "حصري", "حصريه", "بنات", "ارقام", "واتس", "سناب", "تيليجرام", "ساخن", "مثير", "تعارف",
 }
+
+
+# --- Rev O / O7: עברית (Hebrew) + عربيزي إضافي ---
+# Hebrew: niqqud is stripped by normalize() (NFKD + Mn removal); one-letter prefixes (ו ה ב ל ש כ, up to two)
+# are stripped in adult_filter._variants. Words with innocent senses go to CONTEXT (e.g. כוס = cup, זין = weapon).
+HE_EXACT = {
+    "פורנו", "פורנוגרפיה", "פורנוגרפי", "פורנוגרפית", "פורנוגרפיים", "סקס",
+    "עירום", "ערומה", "ערומות", "ערומים", "חשפנית", "חשפניות", "חשפנות", "שרמוטה", "שרמוטות",
+    "זיון", "זיונים", "לזיין", "מזדיין", "מזדיינת", "מזדיינים", "מזדיינות", "אוננות", "מאונן", "מאוננת", "אורגיה",
+    "אורגיות", "הנטאי", "ציצים", "נערות ליווי", "נערת ליווי", "דירה דיסקרטית", "דירות דיסקרטיות", "בית בושת",
+    "בתי בושת", "סרט כחול", "סרטים כחולים", "בובת מין", "בובות מין", "צעצועי מין",
+}
+HE_STRONG = {"פורנו"}
+HE_CONTEXT = {"כוס", "זין", "שלישייה", "מציצה", "ליווי", "זנות", "חזה", "ישבן", "ערום", "מין", "דיסקרטי", "דיסקרטית",
+              # סקסי/סקסית = גם "סקסי" (Saxon: אנגלו-סקסית); זונה = קללה/חדשות
+              "סקסי", "סקסית", "סקסיות", "סקסיים", "זונה", "זונות"}
+HE_MODIFIERS = {"חינם", "בשידור חי", "מצלמות", "תמונות", "סרטון", "סרטונים", "סרטי", "קטעי", "בנות", "חם", "חמה", "לוהט", "לוהטת"}
+HE_CIRCUMVENTION = {"עקיפת חסימה", "לעקוף חסימה", "עקיפת סינון", "וי פי אן", "פרוקסי", "גלישה בסתר", "מצב גלישה בסתר",
+                    "הסרת תוסף", "השבתת תוסף", "ביטול סינון", "בקרת הורים"}
+AZ_EXACT_EXTRA = {
+    "nekni", "neekni", "nikni", "nayka", "3arya", "3aryeh", "3ariya", "3arye", "aflam sex", "aflam seks", "film sex",
+    "sex 3arabi", "sex 3araby", "sex arabi", "sharmoot", "sharmout", "sharmuta", "sharameet", "shrmota", "qa7ba",
+    "kahbe", "kahbeh", "ka7ab", "9a7ab", "kusomak", "kus omak", "kus ummak", "kos ummak", "kosomk", "teezha",
+    "manyouka", "manyook", "manyok", "mamhoona",
+}
+AZ_CONTEXT_EXTRA = {"zeb", "zbr", "teez"}
+ADULT_EXACT |= HE_EXACT | AZ_EXACT_EXTRA
+STRONG_EXTRA |= HE_STRONG
+CONTEXT_EXTRA |= HE_CONTEXT | AZ_CONTEXT_EXTRA
+MODIFIERS_EXTRA |= HE_MODIFIERS
+CIRCUMVENTION_WORDS_EXTRA |= HE_CIRCUMVENTION

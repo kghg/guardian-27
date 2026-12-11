@@ -3,6 +3,8 @@
 Guardian 27 Rev N: GitHub rejects files over 100 MB and warns above 50 MB, so every file of 50 MB or more is **not** committed to git.
 They are attached to the release [`v27-rev-n`](https://github.com/kghg/guardian-27/releases/tag/v27-rev-n) of the private repository `kghg/guardian-27`.
 
+> **Rev O (2026-12-11):** no file of 50 MB or more changed between Rev N and Rev O (SHA-256 checked), so Rev O reuses the `v27-rev-n` release assets unchanged and `tools/fetch_large_files.sh` keeps pointing at `v27-rev-n`. New Rev O model files are under 50 MB and are committed in git (e.g. `models/visual-s2/nano-s2.onnx`, 16 MB).
+
 After cloning, restore them with:
 
 ```bash

@@ -163,6 +163,9 @@ def build_plan(cfg, worker):
         child["signed_rules_root"] = "/inputs/signed"
     if cfg.get("domain_expansion_enabled"):
         bind_file(APP/"policy/domain_candidate/domains.txt", "/app/policy/domain_candidate/domains.txt")
+    if cfg.get("public_adult_lists_enabled") or cfg.get("bypass_block_enabled"):
+        for name in ("adult_public.txt", "bypass.txt", "exceptions.txt"):
+            bind_file(APP/"policy/domain_public"/name, "/app/policy/domain_public/"+name)
     if cfg.get("audio_signals_enabled"):
         for name in ("silero_vad.onnx", "yamnet.tflite"):
             bind_file(APP/"models/audio-candidate"/name, "/app/models/audio-candidate/"+name)

@@ -1,0 +1,1 @@
+NOT RUN installed extension: worker unavailable or verification failed: TimeoutError Timeout 6000ms exceeded while waiting for event "serviceworker"

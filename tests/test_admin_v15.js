@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
+const ctx=vm.createContext({crypto:webcrypto,TextEncoder,Uint8Array,URL});vm.runInContext(fs.readFileSync('extension/admin_guard.js','utf8'),ctx);
+let now=1000, data={enabled:true,runtimeMode:'local-ai',mediaMode:'strict',redirectTerms:['example fixture']},key;
+const store={async get(keys){return Object.fromEntries(keys.map(k=>[k,structuredClone(data[k])]));},async set(v){Object.assign(data,structuredClone(v));},async remove(k){delete data[k]}};
+const vault={async get(create){if(!key&&create)key=await webcrypto.subtle.generateKey({name:'HMAC',hash:'SHA-256',length:256},false,['sign']);if(!key)throw Error('missing');return key;}};
+const A=ctx.GuardianAdmin,a=A.create({store,vault,video:'https://www.youtube.com/shorts/HLHFiUS-UGM',openVideo:async()=>{},now:()=>now});const pass='synthetic strong pass phrase';
+const proposed={serverUrl:'http://127.0.0.1:8765',runtimeMode:'rules-only',mediaMode:'strict',token:'',redirectTerms:['example fixture']};
+(async()=>{assert((await a.handle({action:'enroll',newPassword:pass})).ok);assert(!(await a.handle({action:'save',settings:proposed,password:pass})).ok);now+=A.WAIT+1;
+const other={...proposed,mediaMode:'metadata',redirectTerms:[]};assert(!(await a.handle({action:'save',settings:other,password:pass,reflect:true})).ok);assert.equal(data.runtimeMode,'local-ai');assert.equal(data.redirectTerms.length,1);now+=A.WAIT+1;assert((await a.handle({action:'save',settings:other,password:pass,reflect:true})).ok);assert.equal(data.mediaMode,'metadata');
+console.log('PASS: approval cannot be reused for a different downgrade');})().catch(e=>{console.error(e);process.exitCode=1});

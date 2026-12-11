@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "actual_model": true,
+  "kernel_filter": true,
+  "synthetic_neutral_only": true,
+  "results": {
+    "image": {
+      "decision": "allow",
+      "ms": 330.86,
+      "render_present": true
+    },
+    "gif": {
+      "decision": "allow",
+      "ms": 396.83,
+      "render_present": true
+    },
+    "video": {
+      "decision": "allow",
+      "ms": 700.35,
+      "render_present": true
+    }
+  }
+}

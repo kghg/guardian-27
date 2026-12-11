@@ -1,0 +1,5 @@
+read_audio_data: reading audio data from '/tmp/v27/wh/whisper.cpp-1.9.6/samples/jfk.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+ And so my fellow Americans ask not what your country can do for you. Ask what you can do for your country.output_txt: saving output to 'vad.txt'
+elapsed=1.19 rss_kb=107468

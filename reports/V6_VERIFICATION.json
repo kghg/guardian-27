@@ -1,0 +1,173 @@
+{
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "checks": [
+    {
+      "id": "historical-rules",
+      "status": "PASS",
+      "seconds": 0.862,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_filter.py"
+      ],
+      "output": "checked 61 block + 32 allow -> problems: 0\n"
+    },
+    {
+      "id": "http",
+      "status": "PASS",
+      "seconds": 1.397,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_server.py"
+      ],
+      "output": "[guardian] visual detector unavailable ValueError\nserver tests problems: 0\n"
+    },
+    {
+      "id": "v3",
+      "status": "PASS",
+      "seconds": 1.373,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v3.py"
+      ],
+      "output": "test_animated_webp_or_gif (__main__.Regression.test_animated_webp_or_gif) ... ok\ntest_exact_render_contract_mock (__main__.Regression.test_exact_render_contract_mock) ... ok\ntest_explicit_rule (__main__.Regression.test_explicit_rule) ... ok\ntest_feedback_disabled (__main__.Regression.test_feedback_disabled) ... ok\ntest_http_validation (__main__.Regression.test_http_validation) ... ok\ntest_missing_detector (__main__.Regression.test_missing_detector) ... ok\ntest_neutral_context (__main__.Regression.test_neutral_context) ... ok\ntest_oversize (__main__.Regression.test_oversize) ... ok\ntest_privacy_bounded_events (__main__.Regression.test_privacy_bounded_events) ... ok\ntest_url_validation (__main__.Regression.test_url_validation) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.580s\n\nOK\n[guardian] visual detector unavailable ValueError\n"
+    },
+    {
+      "id": "v4",
+      "status": "PASS",
+      "seconds": 2.933,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v4.py"
+      ],
+      "output": "test_animation_final_frame (__main__.V4.test_animation_final_frame) ... ok\ntest_animation_render_contract (__main__.V4.test_animation_render_contract) ... ok\ntest_audio_missing_model (__main__.V4.test_audio_missing_model) ... ok\ntest_audio_nonverbal_not_allowed (__main__.V4.test_audio_nonverbal_not_allowed) ... ok\ntest_bad_container (__main__.V4.test_bad_container) ... ok\ntest_deadline (__main__.V4.test_deadline) ... ok\ntest_model_hash (__main__.V4.test_model_hash) ... ok\ntest_real_ocr (__main__.V4.test_real_ocr) ... ok\ntest_semantic_escalation_mock (__main__.V4.test_semantic_escalation_mock) ... ok\ntest_semantic_required_missing (__main__.V4.test_semantic_required_missing) ... ok\ntest_signed_active_tamper (__main__.V4.test_signed_active_tamper) ... ok\ntest_signed_guardian_load (__main__.V4.test_signed_guardian_load) ... ok\ntest_signed_replay_and_upgrade (__main__.V4.test_signed_replay_and_upgrade) ... ok\ntest_signed_tamper (__main__.V4.test_signed_tamper) ... ok\ntest_signed_wrong_key (__main__.V4.test_signed_wrong_key) ... ok\ntest_video_duration_budget (__main__.V4.test_video_duration_budget) ... ok\ntest_video_final_frame (__main__.V4.test_video_final_frame) ... ok\ntest_video_silent_exact_bytes (__main__.V4.test_video_silent_exact_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 2.103s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
+    },
+    {
+      "id": "v5",
+      "status": "PASS",
+      "seconds": 3.742,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v5.py"
+      ],
+      "output": "test_audio_fusion_mock (__main__.V5.test_audio_fusion_mock) ... ok\ntest_audio_silence_canonical (__main__.V5.test_audio_silence_canonical) ... ok\ntest_browser_canonical_video (__main__.V5.test_browser_canonical_video) ... ok\ntest_browser_video_audio_unknown (__main__.V5.test_browser_video_audio_unknown) ... ok\ntest_browser_video_final_frame (__main__.V5.test_browser_video_final_frame) ... ok\ntest_cache_expiry_and_bounds (__main__.V5.test_cache_expiry_and_bounds) ... ok\ntest_cache_policy_isolation (__main__.V5.test_cache_policy_isolation) ... ok\ntest_duplicate_frame_reuse (__main__.V5.test_duplicate_frame_reuse) ... ok\ntest_metrics_bounded (__main__.V5.test_metrics_bounded) ... ok\ntest_no_unknown_cache (__main__.V5.test_no_unknown_cache) ... ok\ntest_policy_conjunction (__main__.V5.test_policy_conjunction) ... ok\ntest_rule_catalog_review_and_export (__main__.V5.test_rule_catalog_review_and_export) ... ok\ntest_signed_model_manifest (__main__.V5.test_signed_model_manifest) ... ok\ntest_strict_missing_semantic (__main__.V5.test_strict_missing_semantic) ... ok\ntest_text_api_cache (__main__.V5.test_text_api_cache) ... ok\ntest_video_audio_fusion_mock (__main__.V5.test_video_audio_fusion_mock) ... ok\ntest_video_no_detector (__main__.V5.test_video_no_detector) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 2.985s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
+    },
+    {
+      "id": "adapter-contracts",
+      "status": "PASS",
+      "seconds": 0.026,
+      "command": [
+        "node",
+        "tests/test_adapters.js"
+      ],
+      "output": "6 adapter contracts PASS\n"
+    },
+    {
+      "id": "v6-privacy",
+      "status": "PASS",
+      "seconds": 1.589,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v6.py"
+      ],
+      "output": "test_audit_denies_network_before_resolution (__main__.Privacy.test_audit_denies_network_before_resolution) ... ok\ntest_loopback_validation (__main__.Privacy.test_loopback_validation) ... ok\ntest_smoke_missing_no_fake_pass (__main__.Privacy.test_smoke_missing_no_fake_pass) ... ok\ntest_visual_missing_is_unknown (__main__.Privacy.test_visual_missing_is_unknown) ... ok\ntest_visual_preparation_fixture (__main__.Privacy.test_visual_preparation_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.891s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
+    },
+    {
+      "id": "privacy-broker",
+      "status": "PASS",
+      "seconds": 0.028,
+      "command": [
+        "node",
+        "tests/test_privacy_broker.js"
+      ],
+      "output": "PASS: broker default denies external media refetch; opt-in exact CDN only; local endpoint; data URL; no credentials/referrer\n"
+    },
+    {
+      "id": "syntax:adapters.js",
+      "status": "PASS",
+      "seconds": 0.024,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g6work/guardian/extension/adapters.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:background.js",
+      "status": "PASS",
+      "seconds": 0.022,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g6work/guardian/extension/background.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:blocked.js",
+      "status": "PASS",
+      "seconds": 0.02,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g6work/guardian/extension/blocked.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:content.js",
+      "status": "PASS",
+      "seconds": 0.022,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g6work/guardian/extension/content.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:options.js",
+      "status": "PASS",
+      "seconds": 0.022,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g6work/guardian/extension/options.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "offline-browser",
+      "status": "PASS",
+      "seconds": 4.003,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/browser_offline.py"
+      ],
+      "output": "www.reddit.com offline fixture PASS: initial hold, approved image/video, stale text/image, poster revision (MOCK broker)\nx.com offline fixture PASS: initial hold, approved image/video, stale text/image, poster revision (MOCK broker)\n"
+    },
+    {
+      "id": "real-model-accuracy",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    },
+    {
+      "id": "installed-extension-live-platforms",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    },
+    {
+      "id": "real-device-energy",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    },
+    {
+      "id": "joint-performance-UX",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    }
+  ]
+}

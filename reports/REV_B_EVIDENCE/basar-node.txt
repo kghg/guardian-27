@@ -1,0 +1,312 @@
+TAP version 13
+# Subtest: exact verified corpus and suffix boundaries
+ok 1 - exact verified corpus and suffix boundaries
+  ---
+  duration_ms: 443.373253
+  type: 'test'
+  ...
+# Subtest: tampered corpus and invalid host fail closed
+ok 2 - tampered corpus and invalid host fail closed
+  ---
+  duration_ms: 44.89255
+  type: 'test'
+  ...
+# Subtest: single verified local load, then cached lookup; corrupt fetch unknown
+ok 3 - single verified local load, then cached lookup; corrupt fetch unknown
+  ---
+  duration_ms: 347.570252
+  type: 'test'
+  ...
+# Subtest: worker uses sender URL, checks revision and refuses malformed or unavailable expansion
+ok 4 - worker uses sender URL, checks revision and refuses malformed or unavailable expansion
+  ---
+  duration_ms: 1.925016
+  type: 'test'
+  ...
+# Subtest: model assets reject tampering, truncation and oversize before deserialization
+ok 5 - model assets reject tampering, truncation and oversize before deserialization
+  ---
+  duration_ms: 353.670261
+  type: 'test'
+  ...
+# ============================
+# Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, visit https://github.com/tensorflow/tfjs-node for more details. 
+# ============================
+# CPU, milliseconds: cold [33m2387[39m warm [33m1227[39m
+# Subtest: shipped CPU model performs real local inference on neutral pixels
+ok 6 - shipped CPU model performs real local inference on neutral pixels
+  ---
+  duration_ms: 4010.727954
+  type: 'test'
+  ...
+# Subtest: candidate preserves blocks and requires valid native evidence for allow
+ok 7 - candidate preserves blocks and requires valid native evidence for allow
+  ---
+  duration_ms: 123.138355
+  type: 'test'
+  ...
+# Subtest: missing native pixels fail closed; legacy build does not invoke native
+ok 8 - missing native pixels fail closed; legacy build does not invoke native
+  ---
+  duration_ms: 6.68361
+  type: 'test'
+  ...
+# Subtest: personal topic rules also apply to cultural contexts without NSFW classification
+ok 9 - personal topic rules also apply to cultural contexts without NSFW classification
+  ---
+  duration_ms: 2.177134
+  type: 'test'
+  ...
+# Subtest: only two current modes classify neutral and strong evidence
+ok 10 - only two current modes classify neutral and strong evidence
+  ---
+  duration_ms: 1.363604
+  type: 'test'
+  ...
+# Subtest: strict boundaries include uncertain or invalid frames
+ok 11 - strict boundaries include uncertain or invalid frames
+  ---
+  duration_ms: 0.309654
+  type: 'test'
+  ...
+# Subtest: strict mode detects weaker accumulated scores and uses a stronger crop threshold
+ok 12 - strict mode detects weaker accumulated scores and uses a stronger crop threshold
+  ---
+  duration_ms: 0.165929
+  type: 'test'
+  ...
+# Subtest: targeted decisions distinguish strong suggestions from mixed weak signals
+ok 13 - targeted decisions distinguish strong suggestions from mixed weak signals
+  ---
+  duration_ms: 1.546208
+  type: 'test'
+  ...
+# Subtest: site scope, IDN, case and separators
+ok 14 - site scope, IDN, case and separators
+  ---
+  duration_ms: 1.137445
+  type: 'test'
+  ...
+# Subtest: corrupt settings fail closed and defaults are independent
+ok 15 - corrupt settings fail closed and defaults are independent
+  ---
+  duration_ms: 1.642702
+  type: 'test'
+  ...
+# Subtest: a CORS retry only uses cross-origin HTTPS image URLs without credentials or local addresses
+ok 16 - a CORS retry only uses cross-origin HTTPS image URLs without credentials or local addresses
+  ---
+  duration_ms: 0.716854
+  type: 'test'
+  ...
+# Subtest: search redirects match complete words and send only a chosen YouTube video ID
+ok 17 - search redirects match complete words and send only a chosen YouTube video ID
+  ---
+  duration_ms: 1.246058
+  type: 'test'
+  ...
+# Subtest: built-in bank, custom phrases, obfuscation and selected Shorts link work together
+ok 18 - built-in bank, custom phrases, obfuscation and selected Shorts link work together
+  ---
+  duration_ms: 17.24378
+  type: 'test'
+  ...
+# Subtest: site search URLs accept identifiable search routes and reject ambiguous queries
+ok 19 - site search URLs accept identifiable search routes and reject ambiguous queries
+  ---
+  duration_ms: 1.455252
+  type: 'test'
+  ...
+# Subtest: owner aliases match the whole query, and longer searches need adult context
+ok 20 - owner aliases match the whole query, and longer searches need adult context
+  ---
+  duration_ms: 0.812237
+  type: 'test'
+  ...
+# Subtest: multilingual searches keep context and respect non-Latin word boundaries
+ok 21 - multilingual searches keep context and respect non-Latin word boundaries
+  ---
+  duration_ms: 0.847511
+  type: 'test'
+  ...
+# Subtest: expanded curated bank and personal phrases respect matching boundaries
+ok 22 - expanded curated bank and personal phrases respect matching boundaries
+  ---
+  duration_ms: 1.142453
+  type: 'test'
+  ...
+# Subtest: imported PDF terms match with precision and Reddit accepts result facets
+ok 23 - imported PDF terms match with precision and Reddit accepts result facets
+  ---
+  duration_ms: 1.36093
+  type: 'test'
+  ...
+# Subtest: Sotwe account blocking is scoped to its profile and media routes
+ok 24 - Sotwe account blocking is scoped to its profile and media routes
+  ---
+  duration_ms: 0.400561
+  type: 'test'
+  ...
+# Subtest: native status deadline never frees outstanding native slots early
+ok 25 - native status deadline never frees outstanding native slots early
+  ---
+  duration_ms: 6.132604
+  type: 'test'
+  ...
+# Subtest: late native pause response cannot authorize temporary disable
+ok 26 - late native pause response cannot authorize temporary disable
+  ---
+  duration_ms: 1.473198
+  type: 'test'
+  ...
+# Subtest: model asset timeout aborts the fetch and prevents deserialization
+ok 27 - model asset timeout aborts the fetch and prevents deserialization
+  ---
+  duration_ms: 5.12294
+  type: 'test'
+  ...
+# Subtest: worker rejects foreign senders and malformed dimensions before inference
+ok 28 - worker rejects foreign senders and malformed dimensions before inference
+  ---
+  duration_ms: 5.388358
+  type: 'test'
+  ...
+# Subtest: active playback always hidden and paused; no raw media fetch or sampling path
+ok 29 - active playback always hidden and paused; no raw media fetch or sampling path
+  ---
+  duration_ms: 6.562247
+  type: 'test'
+  ...
+# Subtest: generated maps are populated and all direct source terms still match
+ok 30 - generated maps are populated and all direct source terms still match
+  ---
+  duration_ms: 85.136631
+  type: 'test'
+  ...
+# Subtest: existing topic vocabulary supports bounded morphology and common textual variation without inspecting values
+ok 31 - existing topic vocabulary supports bounded morphology and common textual variation without inspecting values
+  ---
+  duration_ms: 0.931006
+  type: 'test'
+  ...
+# Subtest: mandatory broker: fixed target, foreign and subframe rejection, stale tab denial, no query forwarding
+ok 32 - mandatory broker: fixed target, foreign and subframe rejection, stale tab denial, no query forwarding
+  ---
+  duration_ms: 29.098552
+  type: 'test'
+  ...
+# Subtest: reviewed aliases and ICU table loaded in actual matcher
+ok 33 - reviewed aliases and ICU table loaded in actual matcher
+  ---
+  duration_ms: 83.959095
+  type: 'test'
+  ...
+# Subtest: normal controls and unrelated Arabic remain permitted
+ok 34 - normal controls and unrelated Arabic remain permitted
+  ---
+  duration_ms: 7.362667
+  type: 'test'
+  ...
+# Subtest: bounded recognized URL query and prototype-safe route
+ok 35 - bounded recognized URL query and prototype-safe route
+  ---
+  duration_ms: 13.262061
+  type: 'test'
+  ...
+# Subtest: matcher failure holds recognized search and does not publish partial initialization
+ok 36 - matcher failure holds recognized search and does not publish partial initialization
+  ---
+  duration_ms: 6.314141
+  type: 'test'
+  ...
+# nested checks: [33m2610[39m
+# 1000 neutral evaluations ms: [33m172[39m
+# Subtest: mandatory data and 919 direct matches remain intact
+ok 37 - mandatory data and 919 direct matches remain intact
+  ---
+  duration_ms: 92.544776
+  type: 'test'
+  ...
+# Subtest: all 919 entries: 5 transformations each (4595 checks)
+ok 38 - all 919 entries: 5 transformations each (4595 checks)
+  ---
+  duration_ms: 584.42273
+  type: 'test'
+  ...
+# Subtest: bounded composed encodings and normalization
+ok 39 - bounded composed encodings and normalization
+  ---
+  duration_ms: 489.94425
+  type: 'test'
+  ...
+# Subtest: Unicode ignorable and transposition guards
+ok 40 - Unicode ignorable and transposition guards
+  ---
+  duration_ms: 0.699448
+  type: 'test'
+  ...
+# Subtest: limits and URL scope
+ok 41 - limits and URL scope
+  ---
+  duration_ms: 3.761499
+  type: 'test'
+  ...
+# Subtest: benign controls and resource boundary
+ok 42 - benign controls and resource boundary
+  ---
+  duration_ms: 179.356228
+  type: 'test'
+  ...
+# Subtest: real manifest references shared assets and privacy contract
+ok 43 - real manifest references shared assets and privacy contract
+  ---
+  duration_ms: 4.150763
+  type: 'test'
+  ...
+# normalization rows: [33m20034[39m
+# Subtest: all official mappings exact in runtime
+ok 44 - all official mappings exact in runtime
+  ---
+  duration_ms: 37.675741
+  type: 'test'
+  ...
+# Subtest: Unicode 17 NFD official normalization conformance vectors
+ok 45 - Unicode 17 NFD official normalization conformance vectors
+  ---
+  duration_ms: 388.698218
+  type: 'test'
+  ...
+# Subtest: internal skeleton examples and default ignorable
+ok 46 - internal skeleton examples and default ignorable
+  ---
+  duration_ms: 103.422423
+  type: 'test'
+  ...
+# PASS full lossless table equivalence; ASCII query does not expand ICU table
+# Subtest: Tests/unicode-v26.test.cjs
+ok 15 - Tests/unicode-v26.test.cjs
+  ---
+  duration_ms: 300.570334
+  type: 'test'
+  ...
+# Subtest: a deadline answers unknown without freeing an in-flight inference slot
+ok 48 - a deadline answers unknown without freeing an in-flight inference slot
+  ---
+  duration_ms: 17.819734
+  type: 'test'
+  ...
+# Subtest: late inference cannot authorize changed policy or expired work
+ok 49 - late inference cannot authorize changed policy or expired work
+  ---
+  duration_ms: 4.382089
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4169.432993

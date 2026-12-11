@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "visual_mode": "320n",
+  "actual_model": true,
+  "kernel_filter": true,
+  "synthetic_neutral_only": true,
+  "results": {
+    "image": {
+      "decision": "allow",
+      "ms": 302.92,
+      "render_present": true
+    },
+    "gif": {
+      "decision": "allow",
+      "ms": 473.88,
+      "render_present": true
+    },
+    "video": {
+      "decision": "allow",
+      "ms": 877.01,
+      "render_present": true
+    }
+  }
+}

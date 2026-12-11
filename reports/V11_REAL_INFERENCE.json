@@ -1,0 +1,38 @@
+{
+  "profile": "local-ai",
+  "detector_loaded": true,
+  "real_inference_ms": 33.35,
+  "neutral_score": [
+    0.0,
+    ""
+  ],
+  "image": {
+    "decision": "allow",
+    "max_score": 0.0,
+    "reasons": [],
+    "frames": 1,
+    "detector": true
+  },
+  "gif": {
+    "decision": "allow",
+    "frames": 2,
+    "max_score": 0.0,
+    "label": "",
+    "ocr_hits": [],
+    "coverage": "all-decoded-frames",
+    "unique_frames": 2
+  },
+  "video": {
+    "decision": "allow",
+    "frames": 3,
+    "max_score": 0.0,
+    "label": "",
+    "ocr_hits": [],
+    "coverage": "all-decoded-frames",
+    "unique_frames": 1,
+    "audio": "absent",
+    "audio_policy": "stripped"
+  },
+  "status": "PASS",
+  "accuracy": "NOT RUN"
+}

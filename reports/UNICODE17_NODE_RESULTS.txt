@@ -1,0 +1,106 @@
+TAP version 13
+# PASS all source terms, variants, neutral controls, fixed target, tampered storage, disabled general protection, stale navigation; no network
+# Subtest: tests/test_locked_search.js
+ok 1 - tests/test_locked_search.js
+  ---
+  duration_ms: 226.611353
+  type: 'test'
+  ...
+# PASS local-only redirect, fixed destination, stale navigation ignored
+# Subtest: tests/test_search_broker.js
+ok 2 - tests/test_search_broker.js
+  ---
+  duration_ms: 36.190632
+  type: 'test'
+  ...
+# PASS known and generic search routes, canonical destination validation
+# Subtest: tests/test_search_routes.js
+ok 3 - tests/test_search_routes.js
+  ---
+  duration_ms: 29.632721
+  type: 'test'
+  ...
+# nested checks: 2610
+# 1000 neutral evaluations ms: 82
+# Subtest: mandatory data and 919 direct matches remain intact
+ok 4 - mandatory data and 919 direct matches remain intact
+  ---
+  duration_ms: 68.759105
+  type: 'test'
+  ...
+# Subtest: all 919 entries: 5 transformations each (4595 checks)
+ok 5 - all 919 entries: 5 transformations each (4595 checks)
+  ---
+  duration_ms: 241.768644
+  type: 'test'
+  ...
+# Subtest: bounded composed encodings and normalization
+ok 6 - bounded composed encodings and normalization
+  ---
+  duration_ms: 813.589081
+  type: 'test'
+  ...
+# Subtest: Unicode ignorable and transposition guards
+ok 7 - Unicode ignorable and transposition guards
+  ---
+  duration_ms: 0.653589
+  type: 'test'
+  ...
+# Subtest: limits and URL scope
+ok 8 - limits and URL scope
+  ---
+  duration_ms: 1.493889
+  type: 'test'
+  ...
+# Subtest: benign controls and resource boundary
+ok 9 - benign controls and resource boundary
+  ---
+  duration_ms: 87.335516
+  type: 'test'
+  ...
+# Subtest: real manifest references shared assets and privacy contract
+ok 10 - real manifest references shared assets and privacy contract
+  ---
+  duration_ms: 0.701261
+  type: 'test'
+  ...
+# Subtest: reviewed aliases and ICU table loaded in actual matcher
+ok 11 - reviewed aliases and ICU table loaded in actual matcher
+  ---
+  duration_ms: 38.142198
+  type: 'test'
+  ...
+# Subtest: normal controls and unrelated Arabic remain permitted
+ok 12 - normal controls and unrelated Arabic remain permitted
+  ---
+  duration_ms: 4.604242
+  type: 'test'
+  ...
+# normalization rows: 20034
+# Subtest: all official mappings exact in runtime
+ok 13 - all official mappings exact in runtime
+  ---
+  duration_ms: 29.231139
+  type: 'test'
+  ...
+# Subtest: Unicode 17 NFD official normalization conformance vectors
+ok 14 - Unicode 17 NFD official normalization conformance vectors
+  ---
+  duration_ms: 210.48297
+  type: 'test'
+  ...
+# Subtest: internal skeleton examples and default ignorable
+ok 15 - internal skeleton examples and default ignorable
+  ---
+  duration_ms: 29.91835
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1324.174423

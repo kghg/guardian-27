@@ -1,0 +1,8 @@
+[Unit]
+Description=Guardian Rev N read-only update check (no install)
+[Service]
+Type=oneshot
+ExecStart=%h/Guardian-27-Rev-N/maintenance/schedule/run_update_check.sh
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=20%

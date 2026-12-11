@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعدادات الحارس</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 32px auto; padding: 0 16px; }
+  label { display:block; margin:14px 0 4px; font-weight:600; }
+  input[type=text], input[type=password] { width:100%; padding:8px; box-sizing:border-box; direction:ltr; }
+  button { margin-top:18px; padding:10px 18px; }
+  #msg { margin-top:12px; color:#2e7d32; }
+  small { color:#666; }
+</style>
+</head>
+<body>
+<h2>إعدادات الحارس</h2>
+<label>عنوان الخادم المحلي</label>
+<input id="serverUrl" type="text" placeholder="http://127.0.0.1:8765">
+<label>الرمز (token)</label>
+<input id="token" type="password" placeholder="من guardian_config.json">
+<p id="status" role="status"></p>
+<button id="disable">طلب إيقاف الحماية العامة</button><button id="enable" hidden>إعادة تفعيل الحماية</button>
+<section id="reflection" hidden><h3>تذكير قبل اتخاذ القرار</h3><div id="reminders"></div><p id="countdown"></p><button id="cancelDisable">أبقِ الحماية مفعّلة</button><p>اكتب: أريد إيقاف الحماية مؤقتًا</p><input id="reflectionPhrase" type="text" autocomplete="off" maxlength="80"><button id="reflectDisable">مراجعة القرار</button><p id="secondReminder" hidden>«لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ» — الزمر: 53. يمكنك التراجع الآن.</p><button id="confirmDisable" disabled>تأكيد الإيقاف بكلمة المرور</button></section>
+<label for="runtimeMode">محرك الحماية</label>
+<select id="runtimeMode"><option value="rules-only">قواعد فقط</option><option value="local-ai">قواعد + NudeNet محلي (يتطلب إعداد الخادم)</option></select>
+<label><input id="publisherRefetch" type="checkbox" disabled> إعادة الجلب الخارجي ممنوعة في هذا الإصدار</label>
+<small>غير قابلة للتفعيل من الإعدادات. إذا تعذر الوصول المحلي إلى الوسائط تبقى محجوبة.</small>
+<label for="mediaMode">سياسة الوسائط بدون ذكاء اصطناعي</label>
+<select id="mediaMode"><option value="strict">صارم — إخفاء الوسائط غير المفحوصة</option><option value="metadata">خفيف — السماح بالوسائط غير المحجوبة نصيًا (حماية أضعف)</option></select>
+<small>لا يوجد فحص بكسلات أو صوت في وضع القواعد فقط. في الوضع الصارم قد لا يعمل الفيديو المقصود في YouTube؛ اختر الوضع الخفيف فقط إذا قبلت مخاطره. لا استثناء شامل ليوتيوب. تقليل الحماية يتطلب فترة مراجعة إضافية.</small>
+<h3>سياسة تحويل البحث الإلزامية</h3>
+<p id="lockedInfo" role="status"></p><small>القائمة الأصلية ورابط الفيديو ثابتان داخل الحزمة ولا يمكن تعديلهما من الإعدادات أو تعطيلهما بزر الحماية العامة.</small>
+<h3>عبارات إضافية اختيارية</h3>
+<label for="redirectTerms">الأسماء والكلمات (اسم أو عبارة في كل سطر)</label>
+<textarea id="redirectTerms" rows="8" style="width:100%;box-sizing:border-box" maxlength="30976" placeholder="أضف القائمة هنا"></textarea>
+<small>حتى 256 عبارة، 120 حرفًا لكل عبارة. تُطبق المطابقة المقاومة للتحريف على البحث فقط، وليس كل نص يرد فيه الاسم.</small>
+<label for="redirectVideo">رابط فيديو YouTube المحدد</label>
+<input id="redirectVideo" type="text" readonly>
+<small>التحويل بعد اكتشاف البحث؛ ربما يكون محرك البحث قد استلم الطلب قبل التحويل. لا تُرفق كلمات البحث في رابط الفيديو.</small>
+<h3>إدارة الحماية</h3>
+<p id="legacyNote" hidden>لترقية رمز PIN القديم، أدخله في خانة كلمة المرور الحالية ثم أنشئ عبارة مرور جديدة.</p>
+<label for="password">كلمة مرور الإدارة الحالية / رمز الاستعادة</label><input id="password" type="password" autocomplete="current-password" maxlength="256">
+<label><input id="useRecovery" type="checkbox"> استخدام رمز الاستعادة بدل كلمة المرور</label>
+<label for="newPassword">عبارة مرور جديدة (14 حرفًا على الأقل)</label><input id="newPassword" type="password" autocomplete="new-password" maxlength="256">
+<label for="confirmPassword">تأكيد عبارة المرور الجديدة</label><input id="confirmPassword" type="password" autocomplete="new-password" maxlength="256">
+<button id="enroll">إنشاء حماية الإدارة</button><button id="rotate" hidden>تغيير كلمة المرور / الاستعادة</button>
+<section id="recoveryBox" hidden><p>رمز الاستعادة الخاص بك (يظهر مرة واحدة فقط). احتفظ به خارج الجهاز:</p><code id="recoveryCode" style="overflow-wrap:anywhere;direction:ltr"></code><br><button id="hideRecovery">تم الحفظ، إخفاء الرمز</button></section>
+<small>لا تُحفظ كلمة المرور الأصلية. احفظ الاستعادة بأمان؛ لا يُغلق النظام أمام مالك الجهاز المخول بشكل دائم.</small>
+<label><input id="reflectSettings" type="checkbox"> قرأت التذكيرات وأؤكد تعديلًا يقلل الحماية</label><button id="save">حفظ</button>
+<button id="test">اختبار الاتصال</button>
+<h3>البث المحلي المفحوص (تجريبي)</h3><p><a href="live.html" target="_blank" rel="noopener">فتح مشغل البث المحلي</a> — لا يشغل بث المواقع مباشرة. القائمة الموسعة مفعلة تجريبياً بطلب المالك؛ تصنيفها غير معتمد بالكامل.</p><h3>تحصين العرض</h3>
+<p>السماح الاختياري بحقن CSS بأولوية المستخدم في جميع المواقع والإطارات. لا تُرسل محتويات الصفحات إلى أي طرف.</p>
+<button id="grantGate">منح إذن التحصين لجميع المواقع</button><p id="gatePermission" role="status"></p>
+<div id="msg" role="status" aria-live="polite"></div>
+<script src="locked_search_data.js"></script>
+<script src="locked_search_fuzzy_exceptions.js"></script>
+<script src="search_routes.js"></script>
+<script src="secure_ipc.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+{
+  "manifest_version": 3,
+  "name": "Guardian",
+  "version": "0.27.0",
+  "description": "Guardian \u2014 local rules and optional local NudeNet, mandatory locked search",
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation",
+    "alarms",
+    "declarativeNetRequest",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "*://*.google.com/*",
+    "*://*.google.co.il/*",
+    "*://*.google.co.uk/*",
+    "*://*.google.de/*",
+    "*://*.google.fr/*",
+    "*://*.bing.com/*",
+    "*://*.duckduckgo.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.reddit.com/*",
+    "*://*.youtube.com/*",
+    "*://search.brave.com/*",
+    "*://search.yahoo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "locked_search_data.js",
+        "locked_search_fuzzy_exceptions.js",
+        "locked_search.js",
+        "search_routes.js",
+        "personal_topic.js",
+        "search_guard.js",
+        "adapters.js",
+        "content.js"
+      ],
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "*://reddit.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "css": [
+        "reddit.css"
+      ]
+    },
+    {
+      "matches": [
+        "*://x.com/*",
+        "*://*.x.com/*",
+        "*://twitter.com/*",
+        "*://*.twitter.com/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "css": [
+        "x.css"
+      ]
+    },
+    {
+      "matches": [
+        "*://sotwe.com/*",
+        "*://www.sotwe.com/*",
+        "*://xcancel.com/*",
+        "*://www.xcancel.com/*",
+        "*://nitter.net/*",
+        "*://www.nitter.net/*",
+        "*://twstalker.com/*",
+        "*://www.twstalker.com/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "css": [
+        "mirrors.css"
+      ]
+    }
+  ],
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "guardian_seed",
+        "enabled": true,
+        "path": "domain_rules.json"
+      },
+      {
+        "id": "guardian_locked_search",
+        "enabled": true,
+        "path": "locked_search_dnr.json"
+      },
+      {
+        "id": "guardian_locked_frames",
+        "enabled": true,
+        "path": "locked_search_frames.json"
+      },
+      {
+        "id": "adult_expansion_candidate",
+        "enabled": true,
+        "path": "expanded_domains_candidate.json"
+      },
+      {
+        "id": "guardian_locked_search_compat",
+        "enabled": true,
+        "path": "locked_search_dnr_compat.json"
+      },
+      {
+        "id": "guardian_locked_frames_compat",
+        "enabled": true,
+        "path": "locked_search_frames_compat.json"
+      }
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:* data:; base-uri 'none'; media-src blob:"
+  },
+  "action": {
+    "default_title": "Guardian \u2014 local protection status"
+  },
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

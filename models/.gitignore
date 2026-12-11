@@ -1,0 +1,5 @@
+# Large model files (>=50 MB) are stored as GitHub Release assets; see /LARGE_FILES.md
+audio-candidate/ggml-base-q5_1.bin
+audio-candidate/ggml-base.bin
+audio-candidate/ggml-tiny.bin
+visual-dual/640m.onnx

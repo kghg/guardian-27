@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: retry progresses even when cancellation never settles
+ok 1 - retry progresses even when cancellation never settles
+  ---
+  duration_ms: 38.632253
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.55152

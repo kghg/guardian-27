@@ -1,0 +1,78 @@
+..............................................................................................................E........................................................
+======================================================================
+ERROR: test_real_ocr (test_v4.V4.test_real_ocr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/pyvenv/lib/python3.13/site-packages/pytesseract/pytesseract.py", line 148, in timeout_manager
+    _, error_string = proc.communicate(timeout=seconds)
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2129, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['tesseract', '/tmp/tess_88ku6l6f_input.PNG', '/tmp/tess_88ku6l6f', '-l', 'eng+ara+heb', '--psm', '11', 'txt']' timed out after 3 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/rev_h_guardian/media_scan.py", line 160, in ocr_text
+    parts.append(pytesseract.image_to_string(img, lang=_LANGS, config="--psm 11", timeout=3))
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ~
+    ...<2 lines>...
+        Output.STRING: lambda: run_and_get_output(*args),
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    }[output_type]()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/pytesseract/pytesseract.py", line 282, in run_tesseract
+    with timeout_manager(proc, timeout) as error_string:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/opt/pyvenv/lib/python3.13/site-packages/pytesseract/pytesseract.py", line 152, in timeout_manager
+    raise RuntimeError('Tesseract process timeout')
+RuntimeError: Tesseract process timeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/data/rev_h_guardian/tests/test_v4.py", line 56, in test_real_ocr
+    im=Image.new('RGB',(800,180),'white');ImageDraw.Draw(im).text((20,30),'NEUTRAL WEATHER REPORT',fill='black',font=ImageFont.truetype('DejaVuSans.ttf',40));self.assertIn('WEATHER',ocr_text(np.asarray(im)[:,:,::-1].copy()).upper())
+                                                                                                                                                                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/rev_h_guardian/media_scan.py", line 162, in ocr_text
+    raise RuntimeError("ocr unavailable") from exc
+RuntimeError: ocr unavailable
+
+----------------------------------------------------------------------
+Ran 167 tests in 44.211s
+
+FAILED (errors=1)
+4595 literal route cases verified by Python regex; browser DNR admission NOT RUN
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+JS/Python authenticated IPC PASS
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError

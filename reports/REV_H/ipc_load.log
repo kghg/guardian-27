@@ -1,0 +1,1 @@
+{"successful": 32, "retries": 0, "median_ms": 38.913846500236104, "max_ms": 68.71101100023225, "scope": "real loopback encrypted text rules only, 32 clients; fresh nonce on retry"}

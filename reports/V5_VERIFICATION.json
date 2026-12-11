@@ -1,0 +1,153 @@
+{
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "checks": [
+    {
+      "id": "historical-rules",
+      "status": "PASS",
+      "seconds": 0.924,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_filter.py"
+      ],
+      "output": "checked 61 block + 32 allow -> problems: 0\n"
+    },
+    {
+      "id": "http",
+      "status": "PASS",
+      "seconds": 1.192,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_server.py"
+      ],
+      "output": "[guardian] \u0643\u0627\u0634\u0641 \u0627\u0644\u0639\u0631\u064a \u063a\u064a\u0631 \u0645\u062a\u0627\u062d (No module named 'nudenet') - \u0641\u062d\u0635 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\nserver tests problems: 0\n"
+    },
+    {
+      "id": "v3",
+      "status": "PASS",
+      "seconds": 1.298,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v3.py"
+      ],
+      "output": "test_animated_webp_or_gif (__main__.Regression.test_animated_webp_or_gif) ... ok\ntest_exact_render_contract_mock (__main__.Regression.test_exact_render_contract_mock) ... ok\ntest_explicit_rule (__main__.Regression.test_explicit_rule) ... ok\ntest_feedback_disabled (__main__.Regression.test_feedback_disabled) ... ok\ntest_http_validation (__main__.Regression.test_http_validation) ... ok\ntest_missing_detector (__main__.Regression.test_missing_detector) ... ok\ntest_neutral_context (__main__.Regression.test_neutral_context) ... ok\ntest_oversize (__main__.Regression.test_oversize) ... ok\ntest_privacy_bounded_events (__main__.Regression.test_privacy_bounded_events) ... ok\ntest_url_validation (__main__.Regression.test_url_validation) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.562s\n\nOK\n[guardian] \u0643\u0627\u0634\u0641 \u0627\u0644\u0639\u0631\u064a \u063a\u064a\u0631 \u0645\u062a\u0627\u062d (No module named 'nudenet') - \u0641\u062d\u0635 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\n"
+    },
+    {
+      "id": "v4",
+      "status": "PASS",
+      "seconds": 2.543,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v4.py"
+      ],
+      "output": "test_animation_final_frame (__main__.V4.test_animation_final_frame) ... ok\ntest_animation_render_contract (__main__.V4.test_animation_render_contract) ... ok\ntest_audio_missing_model (__main__.V4.test_audio_missing_model) ... ok\ntest_audio_nonverbal_not_allowed (__main__.V4.test_audio_nonverbal_not_allowed) ... ok\ntest_bad_container (__main__.V4.test_bad_container) ... ok\ntest_deadline (__main__.V4.test_deadline) ... ok\ntest_model_hash (__main__.V4.test_model_hash) ... ok\ntest_real_ocr (__main__.V4.test_real_ocr) ... ok\ntest_semantic_escalation_mock (__main__.V4.test_semantic_escalation_mock) ... ok\ntest_semantic_required_missing (__main__.V4.test_semantic_required_missing) ... ok\ntest_signed_active_tamper (__main__.V4.test_signed_active_tamper) ... ok\ntest_signed_guardian_load (__main__.V4.test_signed_guardian_load) ... ok\ntest_signed_replay_and_upgrade (__main__.V4.test_signed_replay_and_upgrade) ... ok\ntest_signed_tamper (__main__.V4.test_signed_tamper) ... ok\ntest_signed_wrong_key (__main__.V4.test_signed_wrong_key) ... ok\ntest_video_duration_budget (__main__.V4.test_video_duration_budget) ... ok\ntest_video_final_frame (__main__.V4.test_video_final_frame) ... ok\ntest_video_silent_exact_bytes (__main__.V4.test_video_silent_exact_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 1.688s\n\nOK\n[guardian] \u0643\u0627\u0634\u0641 \u0627\u0644\u0639\u0631\u064a \u063a\u064a\u0631 \u0645\u062a\u0627\u062d (No module named 'nudenet') - \u0641\u062d\u0635 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\n[guardian] \u0643\u0627\u0634\u0641 \u0627\u0644\u0639\u0631\u064a \u063a\u064a\u0631 \u0645\u062a\u0627\u062d (No module named 'nudenet') - \u0641\u062d\u0635 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\n"
+    },
+    {
+      "id": "v5",
+      "status": "PASS",
+      "seconds": 3.66,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/test_v5.py"
+      ],
+      "output": "test_audio_fusion_mock (__main__.V5.test_audio_fusion_mock) ... ok\ntest_audio_silence_canonical (__main__.V5.test_audio_silence_canonical) ... ok\ntest_browser_canonical_video (__main__.V5.test_browser_canonical_video) ... ok\ntest_browser_video_audio_unknown (__main__.V5.test_browser_video_audio_unknown) ... ok\ntest_browser_video_final_frame (__main__.V5.test_browser_video_final_frame) ... ok\ntest_cache_expiry_and_bounds (__main__.V5.test_cache_expiry_and_bounds) ... ok\ntest_cache_policy_isolation (__main__.V5.test_cache_policy_isolation) ... ok\ntest_duplicate_frame_reuse (__main__.V5.test_duplicate_frame_reuse) ... ok\ntest_metrics_bounded (__main__.V5.test_metrics_bounded) ... ok\ntest_no_unknown_cache (__main__.V5.test_no_unknown_cache) ... ok\ntest_policy_conjunction (__main__.V5.test_policy_conjunction) ... ok\ntest_rule_catalog_review_and_export (__main__.V5.test_rule_catalog_review_and_export) ... ok\ntest_signed_model_manifest (__main__.V5.test_signed_model_manifest) ... ok\ntest_strict_missing_semantic (__main__.V5.test_strict_missing_semantic) ... ok\ntest_text_api_cache (__main__.V5.test_text_api_cache) ... ok\ntest_video_audio_fusion_mock (__main__.V5.test_video_audio_fusion_mock) ... ok\ntest_video_no_detector (__main__.V5.test_video_no_detector) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 3.003s\n\nOK\n[guardian] \u0643\u0627\u0634\u0641 \u0627\u0644\u0639\u0631\u064a \u063a\u064a\u0631 \u0645\u062a\u0627\u062d (No module named 'nudenet') - \u0641\u062d\u0635 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\n[guardian] \u0643\u0627\u0634\u0641 \u0627\u0644\u0639\u0631\u064a \u063a\u064a\u0631 \u0645\u062a\u0627\u062d (No module named 'nudenet') - \u0641\u062d\u0635 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\n"
+    },
+    {
+      "id": "adapter-contracts",
+      "status": "PASS",
+      "seconds": 0.026,
+      "command": [
+        "node",
+        "tests/test_adapters.js"
+      ],
+      "output": "6 adapter contracts PASS\n"
+    },
+    {
+      "id": "syntax:adapters.js",
+      "status": "PASS",
+      "seconds": 0.021,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g5work/guardian/extension/adapters.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:background.js",
+      "status": "PASS",
+      "seconds": 0.022,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g5work/guardian/extension/background.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:blocked.js",
+      "status": "PASS",
+      "seconds": 0.02,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g5work/guardian/extension/blocked.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:content.js",
+      "status": "PASS",
+      "seconds": 0.021,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g5work/guardian/extension/content.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "syntax:options.js",
+      "status": "PASS",
+      "seconds": 0.02,
+      "command": [
+        "node",
+        "--check",
+        "/mnt/data/g5work/guardian/extension/options.js"
+      ],
+      "output": ""
+    },
+    {
+      "id": "offline-browser",
+      "status": "PASS",
+      "seconds": 3.735,
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "tests/browser_offline.py"
+      ],
+      "output": "www.reddit.com offline fixture PASS: initial hold, approved image/video, stale text/image, poster revision (MOCK broker)\nx.com offline fixture PASS: initial hold, approved image/video, stale text/image, poster revision (MOCK broker)\n"
+    },
+    {
+      "id": "real-model-accuracy",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    },
+    {
+      "id": "installed-extension-live-platforms",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    },
+    {
+      "id": "real-device-energy",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    },
+    {
+      "id": "joint-performance-UX",
+      "status": "NOT RUN",
+      "reason": "Separate physical/live/model acceptance requires appropriate environment and independent data."
+    }
+  ]
+}

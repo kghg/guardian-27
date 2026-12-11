@@ -1,0 +1,1 @@
+PASS real Chromium: click, Enter, no on-typing redirect, neutral search, password excluded; mocked extension transport

@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/ShadowWhisperer/BlockLists/blob/master/Lists/Adult",
+  "pdf_sha256": "9a5893cf4b5039a12680fba0064facc57ca6d86c0159013b53fb325160202d9e",
+  "extracted_unique": 216859,
+  "excluded_protected": 0,
+  "excluded_public_suffix": 6,
+  "candidate_count": 216853,
+  "sha256": "7f860e63970a49e7e38f3814d681da3bb4906e2fb541276004e48daf49d46927",
+  "extraction_non_domain_lines": 3390,
+  "upstream_raw_verified": false,
+  "classification_verified": false,
+  "default_activation": false,
+  "psl_source": "system libpsl built-in (not pinned for future rebuilds)"
+}

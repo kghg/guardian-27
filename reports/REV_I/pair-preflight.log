@@ -1,0 +1,10 @@
+{
+  "audio_assets_each": 10,
+  "originals_compared": true,
+  "litert_each": "match",
+  "shared_files_three_copies": 5,
+  "mandatory_content_registration": "pass",
+  "locked_guardian_rules": 800,
+  "domain_expansion": "not activated",
+  "scope": "static integrity only; not installed browser or native runtime"
+}

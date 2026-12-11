@@ -1,0 +1,8 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),guardian=fs.existsSync(path.join(root,'extension')),res=guardian?path.join(root,'extension'):path.join(root,'Extension/Resources');
+const src=guardian?path.join(root,'policy/unicode17'):path.resolve(root,'../../reference/policy/unicode17');
+const L=require(path.join(res,'locked_search.js')),D=require(path.join(res,'locked_search_data.js'));
+const chars=s=>String.fromCodePoint(...s.trim().split(/ +/).map(x=>parseInt(x,16)));
+test('all official mappings exact in runtime',()=>{assert.equal(D.unicode17.version,'17.0.0');let n=0;for(const line of fs.readFileSync(path.join(src,'confusables.txt'),'utf8').split(/\r?\n/)){const a=line.split('#')[0].trim();if(!a)continue;const [x,y]=a.split(';');assert.equal(D.unicode17.confusables[chars(x)],chars(y));n++;}assert.equal(n,6565);});
+test('Unicode 17 NFD official normalization conformance vectors',()=>{let n=0;for(const line of fs.readFileSync(path.join(src,'UCD-NormalizationTest.txt'),'utf8').split(/\r?\n/)){const a=line.split('#')[0].trim();if(!a||a.startsWith('@'))continue;const [c1,c2,c3,c4,c5]=a.split(';').slice(0,5).map(chars);for(const c of [c1,c2,c3])assert.equal(L.nfd17(c),c3,`row ${n}`);for(const c of [c4,c5])assert.equal(L.nfd17(c),c5,`row ${n}`);n++;}console.log('normalization rows:',n);assert(n>19000);});
+test('internal skeleton examples and default ignorable',()=>{assert.equal(L.internalSkeleton17('a\u200db'),'ab');assert.equal(L.internalSkeleton17('p\u043ern'),L.internalSkeleton17('porn'));assert.equal(L.internalSkeleton17('m'),L.internalSkeleton17('rn'));assert(L.matches('p\u043ern'));});

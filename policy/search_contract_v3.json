@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "mandatory": true,
+  "destination": "https://www.youtube.com/shorts/HLHFiUS-UGM",
+  "scope": "user-selected personal search policy; not an adult-content classification label",
+  "runtime": "same local JavaScript files in Chromium and Safari extension resources",
+  "source_records": 2348,
+  "distinct_terms": 919,
+  "max_input_utf16": 2048,
+  "max_tokens": 64,
+  "max_decode_variants": 24,
+  "max_decode_depth": 3,
+  "over_budget_explicit_search": "deny and request fixed redirect",
+  "network": "no query in extension message; no classification egress; ordinary browser navigation is separate",
+  "subframes": "cancel detected explicit submission; top-level navigation rejected by broker for subframe origin",
+  "limits": [
+    "No arbitrary app-wide interception or access to encrypted bodies",
+    "No closed-shadow or inaccessible-frame guarantee",
+    "Post-navigation checks may occur after network transmission",
+    "Official full UTS39 data and general phonetic/transliteration/synonym coverage not implemented",
+    "No claim of zero false positives"
+  ],
+  "required_future": [
+    "real installed browser and Safari tests",
+    "URL/search adapter coverage",
+    "privacy packet capture with synthetic tokens",
+    "independent benign and adversarial corpora",
+    "P95/P99 end-to-end latency on target devices"
+  ],
+  "unicode_fallback": {
+    "provider": "ICU 76.1",
+    "scalar_mappings": 17224,
+    "official_current_uts39": false
+  },
+  "reviewed_aliases": true
+}

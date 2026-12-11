@@ -1,0 +1,3 @@
+Swift vectors PASS
+Kotlin vectors PASS
+2 native-language vector suites, 0 skipped; no mobile SDK tests

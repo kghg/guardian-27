@@ -1,0 +1,4 @@
+platform Linux-6.18.64-x86_64-with-glibc2.41
+bwrap None
+user namespace return 0 
+decoder filesystem sandbox: NOT RUN

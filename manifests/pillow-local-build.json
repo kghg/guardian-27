@@ -1,0 +1,12 @@
+{
+  "name": "pillow",
+  "version": "13.0.0",
+  "wheel": "pillow-13.0.0-cp313-cp313-linux_x86_64.whl",
+  "sha256": "959613c088241af71b2e5bfdfcbbde4ad7d1feaa57c4fe84abdbe8cc46c61ff5",
+  "sdist": "https://pypi.org/project/pillow/13.0.0/#files",
+  "sdist_sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+  "build": "pip wheel --no-deps pillow-13.0.0.tar.gz -C freetype=disable -C raqm=disable -C imagequant=disable -C lcms=disable -C avif=disable (Debian 13, gcc 14.2, system libjpeg-turbo/libpng/libwebp/libtiff/zlib)",
+  "reason": "Official Pillow 13.0.0 manylinux wheels bundle libbrotlidec/libbrotlicommon 1.2.0 (CVE-2026-111497, fixed in Brotli 1.2.1). Guardian does not render fonts; FreeType (the only Brotli consumer) is disabled so no Brotli is linked.",
+  "verification": "ldd of every PIL/*.so: no brotli/freetype; maintenance/wheel_security.py: no findings",
+  "platform_note": "Linux x86-64 only and dynamically linked to the system image libraries; other platforms need their own build or a future official Pillow release that bundles Brotli >= 1.2.1 (tracked by maintenance/update_check.py)."
+}

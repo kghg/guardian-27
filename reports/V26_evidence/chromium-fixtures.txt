@@ -1,0 +1,8 @@
+PASS locked_search.js blocked
+PASS locked_search.js ready
+PASS locked_search.js blocked
+PASS locked_search.js blocked
+PASS locked_search.js blocked
+PASS locked_search.js blocked
+PASS open shadow search submission cancelled, no query payload
+PASS real Chromium local DOM: neutral, private input ignored, dynamic split text blocked, marker restored. Not an installed extension or prepaint proof.

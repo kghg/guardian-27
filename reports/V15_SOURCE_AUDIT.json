@@ -1,0 +1,33 @@
+{
+  "source_zip_sha256": "b9474729bde1db9affe59008ae4f9a9b664b3b2028edb2a401b3589c4e192cbb",
+  "files_checked": 251,
+  "text_files_pattern_checked": 244,
+  "python_files_parsed": 77,
+  "javascript_files_checked": 23,
+  "syntax_failures": [],
+  "secret_pattern_matches_paths_only": [],
+  "changed_existing_files": [
+    "extension/admin_guard.js",
+    "extension/background.js",
+    "extension/manifest.json",
+    "guardian.py",
+    "media_scan.py",
+    "native_egress.py",
+    "policy/integrity.json",
+    "provider_contract.py",
+    "segmented_video.py",
+    "server.py",
+    "temporal.py",
+    "tests/test_v14.py",
+    "tests/test_v3.py"
+  ],
+  "removed_files": [],
+  "new_files": [
+    "reports/V15_RULES_BENCHMARK.json",
+    "reports/security-runs/20261206T081140Z-5daae307.jsonl",
+    "reports/security-runs/20261206T081508Z-caff5c56.jsonl",
+    "tests/test_admin_v15.js",
+    "tests/test_v15_security.py"
+  ],
+  "limits": "Pattern scan only; no binary reverse engineering, no comprehensive CVE audit. No user browsing data. Historic test logs excluded from claims of current tests."
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "test environment, not complete transitive SBOM or CVE clearance",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "packages": {
+    "nudenet": "3.4.2",
+    "onnxruntime": "1.23.2",
+    "numpy": "2.3.5",
+    "opencv-python-headless": "4.13.0.92",
+    "opencv-python": "4.13.0.92",
+    "Pillow": "12.3.0",
+    "pytesseract": "0.3.13",
+    "cryptography": "46.0.4",
+    "flatbuffers": "25.9.23",
+    "coloredlogs": "15.0.1",
+    "humanfriendly": "10.0",
+    "protobuf": "6.33.6",
+    "scikit-learn": "1.8.0"
+  },
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "tesseract": "tesseract 5.5.0",
+  "advisory_sources": [
+    "https://www.ffmpeg.org/security.html",
+    "https://github.com/microsoft/onnxruntime/security/advisories",
+    "https://github.com/tensorflow/tfjs/releases"
+  ],
+  "dependency_scan": "NOT RUN: no complete advisory database/tool available; native distro backports must be checked"
+}

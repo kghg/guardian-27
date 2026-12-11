@@ -1,0 +1,9 @@
+{
+  "cases": 6000,
+  "mismatches_same_fixed_policy": 0,
+  "baseline_ms": 487.9255299999999,
+  "current_ms": 355.599293,
+  "leet_total": 282,
+  "leet_v24": 14,
+  "leet_v25": 278
+}

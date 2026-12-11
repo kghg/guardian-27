@@ -1,0 +1,23 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{
+  "socket_denied": true,
+  "rss_peak_kib_combined_process": 325988,
+  "results": {
+    "YamnetDiagnostic": {
+      "load_ms": 99.813,
+      "median_ms_per_one_second_pcm": 4.612,
+      "max_ms": 6.334,
+      "windows": 3,
+      "samples": 10,
+      "diagnostic_only": true
+    },
+    "SileroDiagnostic": {
+      "load_ms": 118.261,
+      "median_ms_per_one_second_pcm": 5.068,
+      "max_ms": 7.457,
+      "windows": 32,
+      "samples": 10,
+      "diagnostic_only": true
+    }
+  }
+}

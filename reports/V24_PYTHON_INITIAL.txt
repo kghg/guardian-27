@@ -1,0 +1,29 @@
+.......F..........................................................................................................
+======================================================================
+FAIL: test_wheel_lock (test_supply_chain.SupplyChain.test_wheel_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/g24work/guardian/tests/test_supply_chain.py", line 10, in test_wheel_lock
+    self.assertEqual(len(inventory(ROOT/'wheelhouse')),5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 5
+
+----------------------------------------------------------------------
+Ran 114 tests in 20.166s
+
+FAILED (failures=1)
+4595 literal route cases verified by Python regex; browser DNR admission NOT RUN
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+JS/Python authenticated IPC PASS
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError
+[guardian] visual detector unavailable ValueError

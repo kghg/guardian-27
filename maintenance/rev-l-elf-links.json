@@ -1,0 +1,768 @@
+{
+  "status": "LINKAGE_ONLY_NOT_VULNERABILITY_VERDICT",
+  "rows": [
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_analyzer_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_7_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../litert/python:$ORIGIN/../:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_litert_compiled_model_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_2_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../:$ORIGIN/../../../../tensorflow:$ORIGIN/../../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_litert_converter.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_0_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/pywrap_litert_common:$ORIGIN/../../tensorflow:$ORIGIN/../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_litert_environment_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_3_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../:$ORIGIN/../../../../tensorflow:$ORIGIN/../../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_litert_interpreter_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_8_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../litert/python:$ORIGIN/../:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_litert_model.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_1_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_litert_tensor_buffer_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_4_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../:$ORIGIN/../../../../tensorflow:$ORIGIN/../../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_modify_model_interface.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_12_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../../litert/python:$ORIGIN/../../../python:$ORIGIN/../../../../tensorflow:$ORIGIN/../../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_string_util.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_11_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../litert/python:$ORIGIN/../python:$ORIGIN/../../tensorflow:$ORIGIN/../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_tensorflow_lite_calibration_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_10_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../litert/python:$ORIGIN/../:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_tensorflow_lite_metrics_wrapper.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_9_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../litert/python:$ORIGIN/../:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/_pywrap_tfl_calibration.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_5_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/format_converter_wrapper_pybind11.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_13_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../../litert/python:$ORIGIN/../../../python:$ORIGIN/../../../../tensorflow:$ORIGIN/../../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/libLiteRt.so",
+      "status": "PARSED",
+      "needed": [
+        "libdl.so.2",
+        "libm.so.6",
+        "librt.so.1",
+        "libpthread.so.0",
+        "libstdc++.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/libLiteRtWebGpuAccelerator.so",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libdl.so.2",
+        "librt.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/libpywrap_litert_common.so",
+      "status": "PARSED",
+      "needed": [
+        "libpthread.so.0",
+        "libm.so.6",
+        "libdl.so.2",
+        "librt.so.1",
+        "libstdc++.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1"
+      ],
+      "rpath": [
+        "$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/pywrap_genai_ops.so",
+      "status": "PARSED",
+      "needed": [
+        "libpywrap_litert_common.so",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/lib_pywrap_litert_6_shared_object.so.runfiles/litert/_solib_x86_64/_U_S_Slitert_Spython_Cpywrap_Ulitert_Ucommon_Uimport___Ulitert_Spython:$ORIGIN/../../../litert/python:$ORIGIN/../../python:$ORIGIN/../../../tensorflow:$ORIGIN/../../../tensorflow/python:$ORIGIN/"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/vendors/google_tensor/compiler/libLiteRtCompilerPlugin_google_tensor.so",
+      "status": "PARSED",
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "rpath": [
+        "/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:platforms/darwinn/compiler/external"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/vendors/intel_openvino/compiler/libLiteRtCompilerPlugin_IntelOpenvino.so",
+      "status": "PARSED",
+      "needed": [
+        "libopenvino.so.2650",
+        "libopenvino_tensorflow_lite_frontend.so.2650",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../../../openvino/libs"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/vendors/intel_openvino/dispatch/libLiteRtDispatch_IntelOpenvino.so",
+      "status": "PARSED",
+      "needed": [
+        "libopenvino.so.2650",
+        "libopenvino_tensorflow_lite_frontend.so.2650",
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../../../openvino/libs"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/vendors/mediatek/compiler/libLiteRtCompilerPlugin_MediaTek.so",
+      "status": "PARSED",
+      "needed": [
+        "libstdc++.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../..:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu"
+      ]
+    },
+    {
+      "wheel": "ai-edge-litert",
+      "path": "ai_edge_litert/vendors/qualcomm/compiler/libLiteRtCompilerPlugin_Qualcomm.so",
+      "status": "PARSED",
+      "needed": [
+        "libQnnHtp.so",
+        "libQnnIr.so",
+        "libQnnLpai.so",
+        "libQnnSaver.so",
+        "libQnnSystem.so",
+        "libdl.so.2",
+        "libstdc++.so.6",
+        "libpthread.so.0",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../../../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnHtp.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/libLiteRtCompilerPlugin_Qualcomm.so.runfiles/litert/_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnHtp.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnHtp.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnIr.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/libLiteRtCompilerPlugin_Qualcomm.so.runfiles/litert/_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnIr.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnIr.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnLpai.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/libLiteRtCompilerPlugin_Qualcomm.so.runfiles/litert/_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnLpai.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnLpai.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnSaver.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/libLiteRtCompilerPlugin_Qualcomm.so.runfiles/litert/_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnSaver.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnSaver.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnSystem.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/libLiteRtCompilerPlugin_Qualcomm.so.runfiles/litert/_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnSystem.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../_solib_x86_64/_U_A_Aqairt_S_S_ClibQnnSystem.so___Ulib_Sx86_U64-linux-clang:$ORIGIN/../../..:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:external/qairt:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu"
+      ]
+    },
+    {
+      "wheel": "cryptography",
+      "path": "cryptography/hazmat/bindings/_rust.abi3.so",
+      "status": "PARSED",
+      "needed": [
+        "libgcc_s.so.1",
+        "librt.so.1",
+        "libpthread.so.0",
+        "libdl.so.2",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "onnxruntime",
+      "path": "onnxruntime/capi/libonnxruntime.so.1.23.2",
+      "status": "PARSED",
+      "needed": [
+        "libdl.so.2",
+        "librt.so.1",
+        "libpthread.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "onnxruntime",
+      "path": "onnxruntime/capi/libonnxruntime_providers_shared.so",
+      "status": "PARSED",
+      "needed": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "onnxruntime",
+      "path": "onnxruntime/capi/onnxruntime_pybind11_state.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libdl.so.2",
+        "librt.so.1",
+        "libpthread.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_avif.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libavif-c6062d5f.so.16.4.2",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../pillow.libs"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_imaging.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libtiff-20b7e810.so.6.3.0",
+        "libjpeg-6dc8d115.so.62.4.0",
+        "libopenjp2-e530e1bf.so.2.5.4",
+        "libz.so.1",
+        "libxcb-9065bb12.so.1.1.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../pillow.libs"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_imagingcms.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "liblcms2-88eaba2f.so.2.0.19",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../pillow.libs"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_imagingft.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libfreetype-57f805ba.so.6.20.6",
+        "libharfbuzz-fb49c9fc.so.0.61450.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../pillow.libs"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_imagingmath.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_imagingmorph.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_imagingtk.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "PIL/_webp.cpython-313-x86_64-linux-gnu.so",
+      "status": "PARSED",
+      "needed": [
+        "libwebp-51b0b3f7.so.7.2.0",
+        "libwebpmux-8fb1c9f6.so.3.1.2",
+        "libwebpdemux-9fe2abcc.so.2.0.17",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN/../pillow.libs"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libXau-154567c4.so.6.0.0",
+      "status": "PARSED",
+      "needed": [
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libavif-c6062d5f.so.16.4.2",
+      "status": "PARSED",
+      "needed": [
+        "libdl.so.2",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libbrotlicommon-53534446.so.1.2.0",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libbrotlidec-7e5462ba.so.1.2.0",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libbrotlicommon-53534446.so.1.2.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libfreetype-57f805ba.so.6.20.6",
+      "status": "PARSED",
+      "needed": [
+        "libpng16-1d1ba958.so.16.58.0",
+        "libz.so.1",
+        "libm.so.6",
+        "libharfbuzz-fb49c9fc.so.0.61450.0",
+        "libbrotlidec-7e5462ba.so.1.2.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libharfbuzz-fb49c9fc.so.0.61450.0",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libfreetype-57f805ba.so.6.20.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libjpeg-6dc8d115.so.62.4.0",
+      "status": "PARSED",
+      "needed": [
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/liblcms2-88eaba2f.so.2.0.19",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/liblzma-de26b416.so.5.8.4",
+      "status": "PARSED",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libopenjp2-e530e1bf.so.2.5.4",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libpng16-1d1ba958.so.16.58.0",
+      "status": "PARSED",
+      "needed": [
+        "libz.so.1",
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libsharpyuv-0066295b.so.0.1.2",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libtiff-20b7e810.so.6.3.0",
+      "status": "PARSED",
+      "needed": [
+        "libzstd-40ad5e7e.so.1.5.7",
+        "liblzma-de26b416.so.5.8.4",
+        "libjpeg-6dc8d115.so.62.4.0",
+        "libz.so.1",
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libwebp-51b0b3f7.so.7.2.0",
+      "status": "PARSED",
+      "needed": [
+        "libsharpyuv-0066295b.so.0.1.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libwebpdemux-9fe2abcc.so.2.0.17",
+      "status": "PARSED",
+      "needed": [
+        "libwebp-51b0b3f7.so.7.2.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libwebpmux-8fb1c9f6.so.3.1.2",
+      "status": "PARSED",
+      "needed": [
+        "libm.so.6",
+        "libwebp-51b0b3f7.so.7.2.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libxcb-9065bb12.so.1.1.0",
+      "status": "PARSED",
+      "needed": [
+        "libXau-154567c4.so.6.0.0",
+        "libc.so.6"
+      ],
+      "rpath": [
+        "$ORIGIN"
+      ]
+    },
+    {
+      "wheel": "pillow",
+      "path": "pillow.libs/libzstd-40ad5e7e.so.1.5.7",
+      "status": "PARSED",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "rpath": []
+    }
+  ]
+}

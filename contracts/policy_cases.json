@@ -1,0 +1,11 @@
+[
+ {"required":["text","image"],"evidence":{"text":"allow"},"expected":"unknown"},
+ {"required":["text","image"],"evidence":{"text":"allow","image":"block"},"expected":"block"},
+ {"required":["visual","audio"],"evidence":{"visual":"allow","audio":"allow"},"expected":"allow"},
+ {"required":["speech","acoustic"],"evidence":{"speech":"allow","acoustic":"unknown"},"expected":"unknown"},
+ {"required":["image"],"evidence":{"image":"restrict"},"expected":"restrict"},
+ {"required":["text"],"evidence":{"text":"review"},"expected":"review"},
+ {"required":[],"evidence":{},"expected":"unknown"},
+ {"required":["unknown-type"],"evidence":{},"expected":"unknown"},
+ {"required":["text"],"evidence":{"text":"allow","unexpected":"allow"},"expected":"unknown"}
+]

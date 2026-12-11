@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "scope": "declared requirements and bundled wheel artifacts",
+  "requirements": [
+    {
+      "file": "requirements-models.txt",
+      "name": "transformers",
+      "constraint": ">=4.48,<5",
+      "installed_in_probe_environment": null
+    },
+    {
+      "file": "requirements-models.txt",
+      "name": "torch",
+      "constraint": ">=2.5,<3",
+      "installed_in_probe_environment": "2.10.0+cpu"
+    },
+    {
+      "file": "requirements-models.txt",
+      "name": "sentencepiece",
+      "constraint": ">=0.2,<1",
+      "installed_in_probe_environment": "0.2.1"
+    },
+    {
+      "file": "requirements-models.txt",
+      "name": "safetensors",
+      "constraint": ">=0.4,<1",
+      "installed_in_probe_environment": "0.7.0"
+    },
+    {
+      "file": "requirements-models.txt",
+      "name": "faster-whisper",
+      "constraint": ">=1.1,<2",
+      "installed_in_probe_environment": null
+    },
+    {
+      "file": "requirements-rules.txt",
+      "name": "cryptography",
+      "constraint": "==51.0.1",
+      "installed_in_probe_environment": "51.0.1"
+    },
+    {
+      "file": "requirements-rules.txt",
+      "name": "cffi",
+      "constraint": "==2.0.0",
+      "installed_in_probe_environment": "2.0.0"
+    },
+    {
+      "file": "requirements-rules.txt",
+      "name": "pycparser",
+      "constraint": "==3.0",
+      "installed_in_probe_environment": "3.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "nudenet",
+      "constraint": "==3.4.2",
+      "installed_in_probe_environment": "3.4.2"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "onnxruntime",
+      "constraint": "==1.23.2",
+      "installed_in_probe_environment": "1.23.2"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "numpy",
+      "constraint": "==2.3.5",
+      "installed_in_probe_environment": "2.3.5"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "opencv-python-headless",
+      "constraint": "==4.13.0.92",
+      "installed_in_probe_environment": "4.13.0.92"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "Pillow",
+      "constraint": "==12.3.0",
+      "installed_in_probe_environment": "12.3.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "pytesseract",
+      "constraint": "==0.3.13",
+      "installed_in_probe_environment": "0.3.13"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "cryptography",
+      "constraint": "==51.0.1",
+      "installed_in_probe_environment": "51.0.1"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "coloredlogs",
+      "constraint": "==15.0.1",
+      "installed_in_probe_environment": "15.0.1"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "flatbuffers",
+      "constraint": "==25.9.23",
+      "installed_in_probe_environment": "25.9.23"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "humanfriendly",
+      "constraint": "==10.0",
+      "installed_in_probe_environment": "10.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "packaging",
+      "constraint": "==25.0",
+      "installed_in_probe_environment": "25.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "protobuf",
+      "constraint": "==6.33.6",
+      "installed_in_probe_environment": "6.33.6"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "sympy",
+      "constraint": "==1.14.0",
+      "installed_in_probe_environment": "1.14.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "mpmath",
+      "constraint": "==1.3.0",
+      "installed_in_probe_environment": "1.3.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "cffi",
+      "constraint": "==2.0.0",
+      "installed_in_probe_environment": "2.0.0"
+    },
+    {
+      "file": "requirements-visual.txt",
+      "name": "pycparser",
+      "constraint": "==3.0",
+      "installed_in_probe_environment": "3.0"
+    },
+    {
+      "file": "requirements.txt",
+      "name": "-r",
+      "constraint": " requirements-visual.txt",
+      "installed_in_probe_environment": null
+    }
+  ],
+  "wheels": [
+    {
+      "file": "coloredlogs-15.0.1-py2.py3-none-any.whl",
+      "name": "coloredlogs",
+      "version": "15.0.1",
+      "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+      "requires_dist": [
+        "humanfriendly (>=9.1)",
+        "capturer (>=2.4) ; extra == 'cron'"
+      ]
+    },
+    {
+      "file": "cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "sha256": "aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9",
+      "requires_dist": [
+        "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+        "cffi>=2.1.1 ; python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+        "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+        "bcrypt>=3.1.5 ; extra == 'ssh'"
+      ]
+    },
+    {
+      "file": "flatbuffers-25.9.23-py2.py3-none-any.whl",
+      "name": "flatbuffers",
+      "version": "25.9.23",
+      "sha256": "255538574d6cb6d0a79a17ec8bc0d30985913b87513a01cce8bcdb6b4c44d0e2",
+      "requires_dist": []
+    },
+    {
+      "file": "humanfriendly-10.0-py2.py3-none-any.whl",
+      "name": "humanfriendly",
+      "version": "10.0",
+      "sha256": "1697e1a8a8f550fd43c2865cd84542fc175a61dcb779b6fee18cf6b6ccba1477",
+      "requires_dist": [
+        "monotonic ; python_version == \"2.7\"",
+        "pyreadline ; sys_platform == \"win32\" and python_version<\"3.8\"",
+        "pyreadline3 ; sys_platform == \"win32\" and python_version>=\"3.8\""
+      ]
+    },
+    {
+      "file": "nudenet-3.4.2-py3-none-any.whl",
+      "name": "nudenet",
+      "version": "3.4.2",
+      "sha256": "5937dbd84e5d8e5de038f08ffea5a1bb50a08475776bf2b4795914ce0eaf0331",
+      "requires_dist": [
+        "numpy",
+        "onnxruntime",
+        "opencv-python-headless"
+      ]
+    },
+    {
+      "file": "onnxruntime-1.23.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "name": "onnxruntime",
+      "version": "1.23.2",
+      "sha256": "8bace4e0d46480fbeeb7bbe1ffe1f080e6663a42d1086ff95c1551f2d39e7872",
+      "requires_dist": [
+        "coloredlogs",
+        "flatbuffers",
+        "numpy>=1.21.6",
+        "packaging",
+        "protobuf",
+        "sympy"
+      ]
+    }
+  ],
+  "vulnerability_status": "NOT_RUN",
+  "limitations": [
+    "not a full transitive platform lock",
+    "no vulnerability database consulted",
+    "native libraries not fully enumerated"
+  ]
+}

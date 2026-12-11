@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "name": "ggml-tiny.bin",
+      "bytes": 77691713,
+      "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "ggml-base.bin",
+      "bytes": 147951465,
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "ggml-tiny-q5_1.bin",
+      "bytes": 32152673,
+      "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "ggml-base-q5_1.bin",
+      "bytes": 59707625,
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "ggml-silero-v6.2.0.bin",
+      "bytes": 885098,
+      "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987",
+      "source": "https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "silero_vad.onnx",
+      "bytes": 2204103,
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "source": "https://raw.githubusercontent.com/snakers4/silero-vad/master/src/silero_vad/data/silero_vad.onnx",
+      "verification": "local SHA256 only"
+    },
+    {
+      "name": "yamnet.tflite",
+      "bytes": 4126810,
+      "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+      "source": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/resolve/main/yamnet.tflite",
+      "verification": "SHA256 matches download repository model card and independent mirror"
+    },
+    {
+      "name": "ggml-tiny-encoder.mlmodelc.zip",
+      "bytes": 15037446,
+      "sha256": "c88cbd2648e1f5415092bcf5256add463a0f19943e6938f46e8d4ffdebd47739",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-encoder.mlmodelc.zip",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "ggml-base-encoder.mlmodelc.zip",
+      "bytes": 37922638,
+      "sha256": "7e6ab77041942572f239b5b602f8aaa1c3ed29d73e3d8f20abea03a773541089",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-encoder.mlmodelc.zip",
+      "verification": "primary SHA256"
+    },
+    {
+      "name": "whisper.cpp-1.9.6.zip",
+      "bytes": 11215956,
+      "sha256": "b30a7eb598a85356d85ef31e1116b2dd22edeeb45393262cc2ee40ba64745011",
+      "source": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.zip",
+      "verification": "local SHA256; ZIP comment matches 96ec4d9823e9d0211944172da35f9f29134af990 (release tag 96ec4d9); no independent archive authentication"
+    }
+  ],
+  "activation": "private development only; no automatic activation",
+  "license": "Whisper MIT; Silero exact ONNX weight rights and YAMNet distribution terms need verification; no redistribution approval",
+  "references": [
+    "https://huggingface.co/ggerganov/whisper.cpp/tree/main",
+    "https://huggingface.co/ggml-org/whisper-vad/commit/9ffd54a1e1ee413ddf265af9913beaf518d1639b",
+    "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet",
+    "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6",
+    "https://github.com/snakers4/silero-vad/discussions/817"
+  ]
+}

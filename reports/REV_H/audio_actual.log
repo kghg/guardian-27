@@ -1,0 +1,7 @@
+[guardian] visual detector unavailable ValueError
+PASS signed dual whisper.cpp via Guardian under seccomp; public fixture recognized; transcript not logged
+PASS non-silent audio stays unknown without verified acoustic model
+PASS opt-in local domain suffix block
+PASS real ONNX VAD on silence/public speech; diagnostic only
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+PASS real YAMNet diagnostic; no safety classification

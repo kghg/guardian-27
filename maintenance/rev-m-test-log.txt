@@ -1,0 +1,39 @@
+First run: 15/16 quarantine tests passed; Git blob fixture used literal backslash-zero instead of NUL, corrected fixture and reran.
+test_candidate_quarantine.py: exit=0
+test_budget_rejected_before_open (__main__.QuarantineTests.test_budget_rejected_before_open) ... ok
+test_encoding_rejected (__main__.QuarantineTests.test_encoding_rejected) ... ok
+test_existing_artifact_not_overwritten (__main__.QuarantineTests.test_existing_artifact_not_overwritten) ... ok
+test_git_blob (__main__.QuarantineTests.test_git_blob) ... ok
+test_github_asset (__main__.QuarantineTests.test_github_asset) ... ok
+test_hf_pinned (__main__.QuarantineTests.test_hf_pinned) ... ok
+test_metadata_failure_is_not_clean (__main__.QuarantineTests.test_metadata_failure_is_not_clean) ... ok
+test_name_and_digest (__main__.QuarantineTests.test_name_and_digest) ... ok
+test_npm (__main__.QuarantineTests.test_npm) ... ok
+test_pypi_plan (__main__.QuarantineTests.test_pypi_plan) ... ok
+test_run_no_activation_and_separate_directory (__main__.QuarantineTests.test_run_no_activation_and_separate_directory) ... ok
+test_stage (__main__.QuarantineTests.test_stage) ... ok
+test_truncated_cleanup (__main__.QuarantineTests.test_truncated_cleanup) ... ok
+test_unknown_length_over_budget (__main__.QuarantineTests.test_unknown_length_over_budget) ... ok
+test_urls (__main__.QuarantineTests.test_urls) ... ok
+test_wrong_digest_cleanup (__main__.QuarantineTests.test_wrong_digest_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.042s
+
+OK
+
+test_monitor.py: exit=0
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.099s
+
+OK
+
+test_wheel_security.py: exit=0
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+OK
+
+Online probe (Guardian, shared network): failed DNS for pypi.org; no real online downloads or scheduled execution.

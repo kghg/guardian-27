@@ -1,0 +1,30 @@
+{
+  "version": "17.0.0",
+  "source": "user-supplied Unicode archives; internal headers and CRC checked, not independently authenticated against publisher digest",
+  "archives": {
+    "UCD.zip": "2066d1909b2ea93916ce092da1c0ee4808ea3ef8407c94b4f14f5b7eb263d28e",
+    "uts39-data-17.0.0.zip": "349b8d9bbb4718e6bb58a8e8ee774857762e8121742e762e1bfb7152bd4c4238"
+  },
+  "files": {
+    "UCD-NormalizationTest.txt": "5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db",
+    "ReadMe.txt": "5076eabda950a1d6c60729d13cd51acb2a4e8ef30058ad6f48dc8f1a65546b4f",
+    "IdentifierStatus.txt": "617228a16da13850bf8af28b6cd08f5e9b6595d2eb60404fe6eee2c85b4e4a35",
+    "confusablesSummary.txt": "74088535e16dd6dcd1e7398ba8fea20c1a56f8a5d95c52b314bf6458094aa3e4",
+    "confusables.txt": "091c7f82fc39ef208faf8f94d29c244de99254675e09de163160c810d13ef22a",
+    "UCD-CaseFolding.txt": "ff8d8fefbf123574205085d6714c36149eb946d717a0c585c27f0f4ef58c4183",
+    "UCD-ReadMe.txt": "9fe1a90bd32659d7953616283dc2bffaa165518aae9ace026040c42c559ba606",
+    "IdentifierType.txt": "924ac63faa97ed73420d6ac48d08279d90968c7da0502ab701e08bfbb9683c22",
+    "LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "UCD-UnicodeData.txt": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c",
+    "intentional.txt": "33738217c15c1a0df0b7a2cc0a0b50b27ebdca119ca11253440ec0102f05626b",
+    "UCD-DerivedCoreProperties.txt": "24c7fed1195c482faaefd5c1e7eb821c5ee1fb6de07ecdbaa64b56a99da22c08"
+  },
+  "counts": {
+    "confusables": 6565,
+    "ccc": 968,
+    "decomp": 2081,
+    "fold": 1585,
+    "ignore": 17,
+    "word": 825
+  }
+}

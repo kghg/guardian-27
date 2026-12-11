@@ -1,0 +1,22 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+require("../extension/live_protocol.js");
+const L=globalThis.GuardianLive,hash="a".repeat(64),sid="b".repeat(32);
+const row=(sequence,sha256=hash)=>({sequence,sha256,mime:"video/webm"});
+const m=(segments,session=sid,ended=false)=>L.manifest({version:1,session,ended,segments});
+(async()=>{
+assert.equal(L.endpoint("http://127.0.0.1:8766/live.json").port,"8766");
+for(const x of ["https://127.0.0.1:8766/live.json","http://localhost:8766/live.json","http://127.0.0.1:8766/live.json?secret=x","http://evil.invalid/live.json","http://a@127.0.0.1:8766/live.json"])assert.throws(()=>L.endpoint(x));
+assert.throws(()=>m([row(1),row(3)]));assert.throws(()=>m([{...row(1),url:"http://evil.invalid"}]));assert.throws(()=>m([row(-1)]));
+const state={session:null,next:null,last:null};assert.equal(L.select(m([row(5),row(6)]),state).sequence,5);
+state.last=row(5);state.next=6;assert.equal(L.select(m([row(5),row(6)]),state).sequence,6);
+assert.throws(()=>L.select(m([row(7)]),state));assert.throws(()=>L.select(m([row(5,"c".repeat(64)),row(6)]),state));assert.throws(()=>L.select(m([row(6)],"d".repeat(32)),state));
+assert.equal(L.segmentURL(L.endpoint("http://127.0.0.1:8766/live.json"),row(5)),"http://127.0.0.1:8766/segments/5.webm");
+const bytes=Uint8Array.of(26,69,223,163,0),good={decision:"allow",policy_id:"test",audio:"absent",frames:2,coverage:"all-decoded-frames",render_data:"data:video/webm;base64,"+Buffer.from(bytes).toString("base64")};
+assert.deepEqual(L.approved(good,"test"),bytes);
+for(const bad of [{decision:"unknown"},{policy_id:"other"},{coverage:"sampled"},{audio:"unknown"},{frames:0},{render_data:"http://127.0.0.1/raw"}])assert.throws(()=>L.approved({...good,...bad},"test"));
+assert.deepEqual(await L.bounded(new Response(bytes),5),bytes);
+await assert.rejects(L.bounded(new Response(bytes),4));await assert.rejects(L.bounded(new Response(bytes,{headers:{"Content-Length":"999"}}),5));
+assert.equal((await L.digest(bytes)).length,64);
+const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,"../extension/manifest.json")));assert.equal(manifest.declarative_net_request.rule_resources.find(r=>r.id==="adult_expansion_candidate").enabled,true);
+console.log("Live protocol, fail-closed render and provisional activation PASS");
+})().catch(e=>{console.error(e);process.exitCode=1});

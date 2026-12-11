@@ -1,0 +1,23 @@
+test_clip_pre_admission (test_rev_e.RevE.test_clip_pre_admission) ... ok
+test_decoder_symlink (test_rev_e.RevE.test_decoder_symlink) ... ok
+test_domains (test_rev_e.RevE.test_domains) ... ok
+test_hash_equivalence_and_frame_bounds (test_rev_e.RevE.test_hash_equivalence_and_frame_bounds) ... ok
+test_signal_gate_lazy_and_non_authorizing (test_rev_e.RevE.test_signal_gate_lazy_and_non_authorizing) ... FAIL
+test_speech_block_not_weakened (test_rev_e.RevE.test_speech_block_not_weakened) ... ok
+
+======================================================================
+FAIL: test_signal_gate_lazy_and_non_authorizing (test_rev_e.RevE.test_signal_gate_lazy_and_non_authorizing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rev_e_guardian/tests/test_rev_e.py", line 31, in test_signal_gate_lazy_and_non_authorizing
+    self.assertEqual(assess_audio(pcm,check,speech,acoustic,signals=gate)["decision"],"allow")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown' != 'allow'
+- unknown
++ allow
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.689s
+
+FAILED (failures=1)

@@ -1,0 +1,36 @@
+# Example only: administrator must create dedicated unprivileged account, provision private config/trust and validate.
+[Unit]
+Description=Guardian strict local runtime
+[Service]
+User=guardian
+Group=guardian
+WorkingDirectory=/opt/guardian
+ExecStart=/opt/guardian-venv/bin/python /opt/guardian/server.py /var/lib/guardian/config.json
+StateDirectory=guardian
+StateDirectoryMode=0700
+UMask=0077
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+LimitCORE=0
+MemoryMax=2G
+TasksMax=128
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2715 @@
+=== PAGE 1 ===
+# دليل جمع بيانات فلتر المحتوى الإباحي اAdult Content Filter Guideء
+هذا الملف يجمع المصادر المفتوحة، طرق التجاوز الشائعة، وتقنيات التطبيع اNormalizationء لبناء فلتر
+قوي.
+الغرض: منع الوصول للمحتوى الإباحي ابما في ذلك داخل منصات مثل Reddit و Xء.
+## 1. مصادر قوائم الكلمات المفتوحة اKeyword Listsء
+استخدم هذه المستودعات كنقطة بداية، ثم وسّعها:
+| المستودع | الوصف | الرابط |
+|----------|-------|--------|
+| LDNOOBW | قوائم متعددة اللغات ابما فيها العربيةء للكلمات البذيئة والجنسية | https://github.com/
+LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words |
+| better-profane-words | قائمة إنجليزية طويلة مع تصنيف وشدة | https://github.com/awdev1/
+better-profane-words |
+| profane-words | قائمة إنجليزية شاملة | https://github.com/zautumnz/profane-words |
+| filtered-word-lists | قوائم مخصصة للفلترة اجنسية وغيرهاء | https://github.com/BurntRouter/
+filtered-word-lists |
+| arabic-offensive-words ءأو مشابها | قوائم عربية للإساءات والكلمات الجنسية | ابحث عن
+mohammedattia/arabic-offensive-words |
+**نصيحة:**
+- ابدأ بالجذور اrootsء ثم ولّد الـ variants تلقائيًا.
+- أضف لهجات عربية محلية امصري، شامي، خليجي...ء.
+- سجّل كل محاولة تجاوز حقيقية من اختباراتك وأضفها.
+## 2. قوائم النطاقات اDomain Blocklistsء
+=== PAGE 2 ===
+مفيدة جدًا إذا كنت تفلتر روابط أو بحث:
+| المصدر | الوصف |
+|--------|-------|
+| Bon-Appetit/porn-domains | قائمة محدثة تلقائيًا للنطاقات الإباحية | https://github.com/Bon-
+Appetit/porn-domains |
+| blocklistproject/Lists ءporn.txtا | قائمة كبيرة جاهزة | https://github.com/blocklistproject/
+Lists |
+| adult-hosts-list | hosts file بسيط | https://github.com/emiliodallatorre/adult-hosts-list |
+| قوائم Pi-hole / AdGuard | ابحث عن اporn hostsا أو اNSFW blocklistا |
+**استخدام:**
+- دمجها في فلتر DNS أو في التطبيق مباشرة لفحص الروابط.
+- تحديثها دوريًا.
+## 3. طرق التجاوز الشائعة اEvasion Techniquesء وحلولها
+| التقنية | الوصف / مثال | الحل المقترح |
+|---------|---------------|--------------|
+| Leetspeak | p0rn, pr0n, s3x, @ss, $ex, p0rn0 | خريطة استبدال قبل المطابقة |
+| فواصل ورموز | p.o.r.n , p_o_r_n , p o r n , p-o-r-n | إزالة الرموز أو تطبيع المسافات |
+| تكرار حروف | poooorn , sexxx | تقليص التكرار اcollapseء |
+| Homoglyphs | حروف يونانية/سيريلية تشبه اللاتينية | Unicode normalization + خريطة |
+| إيموجي | استبدال حروف أو كلمات بإيموجي | معالجة خاصة أو تجاهل مؤقت |
+=== PAGE 3 ===
+| أحرف غير مرئية | Zero-width space / ZWJ | حذفها |
+| خلط لغات | عربي بحروف إنجليزية أو العكس | قوائم مزدوجة |
+| كلمات بديلة / Euphemisms | اnsfwا, اonlyfansا, اleakا, اnsfw artا... | إضافة يدوية مستمرة
+من المراقبة |
+| دمج كلمتين مع فاصل | crossdress/femboy , word1/word2 , word1+word2 | تقسيم على الفواصل
++ فحص التركيبات |
+### 3.1 تجاوز بدمج الكلمات مع فواصل اMulti-word with separatorsء
+مثال حقيقي لاحظته:
+`crossdress` لوحدها ما توصل للمحتوى، و`femboy` لوحدها كذلك، لكن `crossdress/femboy` أو
+`crossdress / femboy` تمر من الفلتر.
+هذي الطريقة شائعة على Reddit افي البحث أو في أسماء المساراتء وعلى X.
+**الحلول المقترحة:**
+1. **تقسيم على الفواصل الشائعة** قبل الفحص:
+فواصل: `/` , `+` , `-` , `_` , `|` , مسافات متعددة.
+2. **فحص كل جزء على حدة + فحص التركيبات**:
+- افحص كل كلمة لوحدها.
+- افحص الكلمة الأولى + الثانية مع بعض اn-gramsء.
+- إذا ظهرت كلمتان من قائمة امتوسطة الخطورةا معًا → اعتبرها عالية الخطورة.
+3. **قائمة أزواج عالية الخطورة اHigh-risk pairsء**:
+اجمع من اختباراتك أزواجًا مثل:
+- crossdress + femboy
+=== PAGE 4 ===
+- crossdress + femboy
+- onlyfans + leak
+- amateur + homemade
+- reddit + nsfw
+- وأي زوج تكتشفه لاحقًا.
+4. **بعد التطبيع**: استبدل كل الفواصل بمسافة، ثم افحص النص الكامل والـ bigrams.
+**مثال كود مبسط للتعامل مع الفواصل:**
+```python
+import re
+SEPARATORS = rا[/\+\-_|]+ا
+def extract_partsءtext: strا:
+text = text.lowerءا
+# استبدال الفواصل بمسافة
+text = re.subءSEPARATORS, ا ا, textا
+parts = [p.stripءا for p in text.splitءا if p.stripءا]
+return parts
+# استخدام:
+# parts = extract_partsءاcrossdress/femboyاا
+# → [اcrossdressا, اfemboyا]
+# ثم افحص كل جزء + افحص اcrossdress femboyا ككل
+=== PAGE 5 ===
+# ثم افحص كل جزء + افحص اcrossdress femboyا ككل
+```
+**نصيحة عملية:**
+- اجعل الفلتر يفحص الـ bigrams اكل كلمتين متتاليتينء بالإضافة للكلمات المفردة.
+- سجّل كل محاولة مثل `word1/word2` وأضف الزوج لقائمة المراقبة.
+- على Reddit تحديدًا: راقب أنماط مثل `r/something/something` أو بحث يحتوي على `/`.
+### خريطة Leetspeak أساسية مقترحة
+```
+a → @, 4, ä
+e → 3, €
+i → 1, !, í
+o → 0, ö
+s → $, 5
+t → 7, +
+b → 8
+g → 9
+l → 1, |
+```
+## 4. خطوات التطبيع اNormalization Pipelineء الموصى بها
+قبل أي مطابقة، مرر النص بهذه الخطوات:
+=== PAGE 6 ===
+قبل أي مطابقة، مرر النص بهذه الخطوات:
+1. تحويل إلى lowercase.
+2. حذف الأحرف غير المرئية اzero-width, etc.ء.
+3. تطبيق Unicode normalization ءNFKCا.
+4. استبدال الرموز والفواصل بمسافة أو حذفها.
+5. تطبيق خريطة Leetspeak + Homoglyphs.
+6. تقليص الحروف المكررة امثلاً 3+ → 2ء.
+7. إزالة المسافات الزائدة.
+8. ثم المطابقة ضد قائمة الجذور أو استخدام regex.
+**مثال مفهوم اPython-styleء:**
+```python
+import re
+import unicodedata
+LEET_MAP = str.maketransءا4301$@!ا, اaeoisaاا
+def normalizeءtext: strا -> str:
+text = text.lowerءا
+text = unicodedata.normalizeءاNFKCا, textا
+# حذف zero-width وغيرها
+text = re.subءrا[\u200b\u200c\u200d\ufeff]ا, اا, textا
+=== PAGE 7 ===
+text = text.translateءLEET_MAPا
+text = re.subءrا[^a-z0-9\u0600-\u06FF\s]ا, ا ا, textا  # احتفظ بالعربي
+text = re.subءrاء.ا\1{2,}ا, rا\1\1ا, textا  # تقليص التكرار
+text = re.subءrا\s+ا, ا ا, textا.stripءا
+return text
+```
+## 5. ملاحظات خاصة بمنصات Reddit و X
+### Reddit
+- الناس يستخدمون subreddits بأسماء مموهة أو كلمات بحث مع leet.
+- كلمات شائعة للبحث: nsfw, gonewild, onlyfans, leak, amateur, etc. + variants.
+- استخدم فلتر على مستوى البحث + حظر subreddits معروفة اقائمة قابلة للتحديثء.
+- Reddit يسمح بـ NSFW content، لذا الفلتر يجب أن يكون قويًا على مستوى المستخدم أو الجهاز.
+### X ءTwitterا
+- البحث بالهاشتاجات المموهة أو كلمات مع رموز.
+- محتوى إباحي كثير في الصور والفيديوهات االفلتر النصي وحده غير كافٍء.
+- الناس يستخدمون حسابات بديلة أو كلمات مثل اnsfwا, ا18+ا, اleakا, اonlyfans linkا.
+- ركز على تطبيع البحث + قوائم نطاقات + اإن أمكنء فحص محتوى الوسائط.
+**نصيحة عامة للمنصات:**
+- اجمع من سجلات البحث الحقيقية للمستخدمين الذين حاولوا التجاوز.
+- أضف كلمات مثل: onlyfans, fansly, pornhub, xvideos, reddit nsfw, twitter nsfw, leak,
+=== PAGE 8 ===
+- أضف كلمات مثل: onlyfans, fansly, pornhub, xvideos, reddit nsfw, twitter nsfw, leak,
+amateur, homemade... + كل variants.
+## 6. توصيات لتحسين الفلتر
+1. **هجين اHybrid Approachء:**
+- كلمات + نطاقات + تطبيع قوي.
+- إن أمكن: نموذج تصنيف بسيط اlightweight NSFW classifierء للكشف السياقي.
+2. **Allowlist:**
+استثناءات للكلمات الطبية/التعليمية لتقليل false positives.
+3. **تحديث مستمر:**
+- راقب المحاولات الفاشلة.
+- حدّث القوائم من المصادر المفتوحة دوريًا.
+- أضف مساهمات من الاختبارات الفعلية.
+4. **طبقات متعددة:**
+- فلتر نصي.
+- فلتر روابط/نطاقات.
+- فلتر بحث اإذا كان التطبيق يتدخل في البحثء.
+- امتقدمء فلتر صور إذا كان ممكنًا.
+5. **اختبار:**
+- جرب طرق التجاوز بنفسك.
+- اختبر على Reddit و X تحديدًا.
+=== PAGE 9 ===
+- راقب false positives.
+## 7. خطوات عملية تالية
+1. حمّل القوائم من المستودعات أعلاه.
+2. اكتب دالة التطبيع اكما في المثالء.
+3. ادمج قوائم النطاقات.
+4. ابدأ باختبار حقيقي على Reddit و X وسجّل كل تجاوز.
+5. أضف الـ variants الجديدة تلقائيًا أو يدويًا.
+---
+**ملاحظة:** القوائم الكاملة كبيرة جدًا ولا يمكن تضمينها هنا. استخدم الروابط أعلاه وولّد الـ variants
+برمجيًا.
+هذا الملف قابل للتوسيع حسب احتياجات تطبيقك.
+آخر تحديث: بناءً على المعلومات السابقة + ملاحظات المنصات.
+# Complete Adult Content Keyword Blocklist
+# Extracted and cleaned from provided PDF
+# December 2026 | One keyword per line
+# Includes compounds, Arabic, English, and common bypass variants
+*porn
++18
+0nlyfans
+=== PAGE 10 ===
+18 plus
+18+
+a d u l t
+adult
+adult content
+adult film
+adult video
+adult*
+adults only
+ahegao
+ai porn
+amateur
+amateur porn
+anal
+anal porn
+anime porn
+ass
+ballbusting
+bareback
+=== PAGE 11 ===
+bbc
+bds m
+bdsm
+bdsm porn
+bj
+blow job
+blowjob
+bondage
+bondage porn
+boobs
+boyish
+boyxboy
+bukkake
+bull
+bulling
+c@mgirl
+camgirl
+cartoon porn
+cd
+=== PAGE 12 ===
+cd porn
+chastity
+chastity cage
+chaturb@te
+chaturbate
+cnc
+cock
+cosplay crossdress
+cosplay porn
+cr0ssdress
+cr0ssplay
+creampie
+cross play
+cross-play
+crossdress
+crossdress sissy
+crossdresser
+crossdresser porn
+crossdressing
+=== PAGE 13 ===
+crossdressing porn
+crossplay
+cuck
+cuck0ld
+cucking
+cuckold
+cuckold porn
+cuckquean
+cum
+cum shot
+cumshot
+curvy
+deepfake
+deepthroat
+degradation
+dick
+dilf
+dom
+dominant
+=== PAGE 14 ===
+electro
+erotic
+erotic video
+erotica
+exhibitionism
+exhibitionist
+facesitting
+facial
+fansly
+female dominant
+female domination
+femb0y
+femboy
+femboy crossdress
+femboy hentai
+femboy porn
+femboy sissy
+femboy trap
+femboy video
+=== PAGE 15 ===
+femdom
+femdom porn
+femdom video
+feminization
+feminization porn
+ff
+financial domination
+findom
+forced fem
+forced feminization
+forced femme
+forced sissy
+free porn
+ftm
+furry
+futa
+futa porn
+futanari
+futanari hentai
+=== PAGE 16 ===
+gangbang
+gay
+gay porn
+gay sex
+gay video
+gender bender
+genderbend
+genderbend porn
+girlxgirl
+glory hole
+gloryhole
+goddess
+handjob
+hardcore
+hardcore porn
+hentai
+homemade
+homemade porn
+homosexual
+=== PAGE 17 ===
+hot wife
+hotwife
+hotwife porn
+hotwifing
+humiliation
+impact play
+kink
+kink porn
+kinky
+leak
+lesbian
+lesbian porn
+lesbian sex
+lesbian video
+live sex
+male to female
+masculine woman
+masochism
+masochist
+=== PAGE 18 ===
+master
+milf
+milf porn
+mistress
+mistress porn
+mm
+mm porn
+monster
+monster porn
+mtf
+mtf porn
+n u d e
+n00d
+n00ds
+n00dz
+naked
+netorare
+not safe for work
+nsfw
+=== PAGE 19 ===
+nsfw content
+ntr
+ntr hentai
+nude
+nude leak
+nude photos
+nude pics
+nudes
+nudes*
+nudez
+omegle
+onlyf@ns
+onlyfans
+onlyfans leak
+open relationship
+oral
+oral sex
+orgasm
+p o r n
+=== PAGE 20 ===
+p*rn
+p-o-r-n
+p.o.r.n
+p0rn
+p0rn video
+p0rno
+pain play
+pawg
+pegging
+pegging porn
+pegging video
+por n
+porn
+porn movie
+porn video
+porn videos
+porn*
+pornhub
+porno
+=== PAGE 21 ===
+pornography
+pr0n
+pr0n hub
+public
+public sex
+pussy
+queen
+r34
+redtube
+roleplay
+rope
+rough
+rough sex
+rp
+rule34
+s e x
+s&m
+s*x
+s.e.x
+=== PAGE 22 ===
+s1ssy
+s3x
+s3x video
+s3xy
+sadist
+sadomasochism
+same sex
+same sex porn
+scissoring
+se x
+sex
+sex chat
+sex movie
+sex video
+sexual
+sexy
+shared wife
+sharing
+sharing wife
+=== PAGE 23 ===
+shemale
+shemale porn
+shemale video
+shibari
+shibari rope
+sissy
+sissy boyfriend
+sissy caption
+sissy crossdress
+sissy crossdresser
+sissy femboy
+sissy girlfriend
+sissy husband
+sissy hypno
+sissy hypno porn
+sissy hypnosis
+sissy maid
+sissy porn
+sissy slave
+=== PAGE 24 ===
+sissy training
+sissy video
+sissy wife
+sissywife
+slave
+smothering
+softcore
+spanking
+spanking video
+step family
+step mom
+step sister
+stepmom porn
+strap-on
+sub
+submissive
+swinger
+swinging
+t girl
+=== PAGE 25 ===
+t-girl
+taboo
+taboo porn
+tentacle
+tentacle hentai
+tg1rl
+tgirl
+tgirl porn
+tgirl video
+thick
+third party
+threesome
+threesome porn
+tits
+tomboy
+trans girl
+transformation
+transformation porn
+trap
+=== PAGE 26 ===
+trap porn
+tribbing
+voyeur
+voyeur porn
+voyeurism
+vr porn
+vr sex
+watch porn
+watching
+wax play
+webcam sex
+wife sharing
+wife sharing porn
+x x x
+x*x*x
+xnxx
+xvideos
+xxx
+xxx movie
+=== PAGE 27 ===
+xxx video
+xxx*
+xxxx
+yaoi
+yaoi porn
+youporn
+yuri
+yuri porn
+# Arabic terms ءcleaned where possible from OCRا
+أخت بديلة
+أفلام إباحية
+أفلام للكبار
+أم بديلة
+أنثى أنثى
+إباحي
+إباحي عربي
+إباحي*
+إباحية
+إثارة
+إذلال
+=== PAGE 28 ===
+إذلال
+استعراض
+الأنثى تسيطر
+بتفرج
+بنت تتصرف كشب
+تحول
+تحول إلى أنثى
+تحول جنسي
+تسرب نودز
+تسريب إباحي
+تغيير جنس
+جنسي
+خاضع
+خشن
+خضوع
+خلاعة
+خلاعي
+ديانة
+ديانة عربي
+ديانة
+=== PAGE 29 ===
+ديانة
+دياني
+ديوث
+ديوثية
+ذكر ذكر
+ربة
+ربط
+زوجة مشتركة
+سادي
+سادية
+ست
+سحاقي
+سحاق
+سحقيات
+سكس
+سكس سيسي
+سكس عربي
+سكس مثلي
+سكس مجاني
+سكس*
+=== PAGE 30 ===
+سكس*
+سيكسي
+سيسي
+سيسي هيبيو
+سيطرة أنثوية
+سيطرة نسائية
+صور جنسية
+صور عارية
+ضرب
+طرف ثالث
+عائلة بديلة
+عاري
+عارية
+عبودية
+عبور جنس
+علاقات مثلية
+علي
+فامبوي
+فتاة متحول
+فوتا
+=== PAGE 31 ===
+فوتا
+فيديو إباحي
+فيديو جنسي
+فيديو فامبوي
+فيديوهات جنسية
+فيلم سكس
+لعب أدوار
+لعب ألم
+لواط
+مازوح
+مازوخية
+مثلي
+مثلي الجنس
+مثليات
+مثير
+محتوى +18
+محتوى للكبار
+محرمات
+مسيطرة
+مشاركة الزوجة
+=== PAGE 32 ===
+مشاركة الزوجة
+مشاهدة الزوجة
+مشاهدة سكس
+نود
+نودز
+نودز عربي
+نودز*
+وحوش
+ينصرف كبنت
+يلبس أنثوي
+يلبس ملابس نساء
+# Complete Adult Content Keyword Blocklist
+# Extracted and cleaned from provided PDF
+# December 2026 | One keyword per line
+# Includes compounds, Arabic, English, and common bypass variants
+*porn
++18
+0nlyfans
+18 plus
+=== PAGE 33 ===
+18+
+a d u l t
+adult
+adult content
+adult film
+adult video
+adult*
+adults only
+ahegao
+ai porn
+amateur
+amateur porn
+anal
+anal porn
+anime porn
+ass
+ballbusting
+bareback
+bbc
+=== PAGE 34 ===
+bds m
+bdsm
+bdsm porn
+bj
+blow job
+blowjob
+bondage
+bondage porn
+boobs
+boyish
+boyxboy
+bukkake
+bull
+bulling
+c@mgirl
+camgirl
+cartoon porn
+cd
+cd porn
+=== PAGE 35 ===
+chastity
+chastity cage
+chaturb@te
+chaturbate
+cnc
+cock
+cosplay crossdress
+cosplay porn
+cr0ssdress
+cr0ssplay
+creampie
+cross play
+cross-play
+crossdress
+crossdress sissy
+crossdresser
+crossdresser porn
+crossdressing
+crossdressing porn
+=== PAGE 36 ===
+crossplay
+cuck
+cuck0ld
+cucking
+cuckold
+cuckold porn
+cuckquean
+cum
+cum shot
+cumshot
+curvy
+deepfake
+deepthroat
+degradation
+dick
+dilf
+dom
+dominant
+electro
+=== PAGE 37 ===
+erotic
+erotic video
+erotica
+exhibitionism
+exhibitionist
+facesitting
+facial
+fansly
+female dominant
+female domination
+femb0y
+femboy
+femboy crossdress
+femboy hentai
+femboy porn
+femboy sissy
+femboy trap
+femboy video
+femdom
+=== PAGE 38 ===
+femdom porn
+femdom video
+feminization
+feminization porn
+ff
+financial domination
+findom
+forced fem
+forced feminization
+forced femme
+forced sissy
+free porn
+ftm
+furry
+futa
+futa porn
+futanari
+futanari hentai
+gangbang
+=== PAGE 39 ===
+gay
+gay porn
+gay sex
+gay video
+gender bender
+genderbend
+genderbend porn
+girlxgirl
+glory hole
+gloryhole
+goddess
+handjob
+hardcore
+hardcore porn
+hentai
+homemade
+homemade porn
+homosexual
+hot wife
+=== PAGE 40 ===
+hotwife
+hotwife porn
+hotwifing
+humiliation
+impact play
+kink
+kink porn
+kinky
+leak
+lesbian
+lesbian porn
+lesbian sex
+lesbian video
+live sex
+male to female
+masculine woman
+masochism
+masochist
+master
+=== PAGE 41 ===
+milf
+milf porn
+mistress
+mistress porn
+mm
+mm porn
+monster
+monster porn
+mtf
+mtf porn
+n u d e
+n00d
+n00ds
+n00dz
+naked
+netorare
+not safe for work
+nsfw
+nsfw content
+=== PAGE 42 ===
+ntr
+ntr hentai
+nude
+nude leak
+nude photos
+nude pics
+nudes
+nudes*
+nudez
+omegle
+onlyf@ns
+onlyfans
+onlyfans leak
+open relationship
+oral
+oral sex
+orgasm
+p o r n
+p*rn
+=== PAGE 43 ===
+p-o-r-n
+p.o.r.n
+p0rn
+p0rn video
+p0rno
+pain play
+pawg
+pegging
+pegging porn
+pegging video
+por n
+porn
+porn movie
+porn video
+porn videos
+porn*
+pornhub
+porno
+pornography
+=== PAGE 44 ===
+pr0n
+pr0n hub
+public
+public sex
+pussy
+queen
+r34
+redtube
+roleplay
+rope
+rough
+rough sex
+rp
+rule34
+s e x
+s&m
+s*x
+s.e.x
+s1ssy
+=== PAGE 45 ===
+s3x
+s3x video
+s3xy
+sadist
+sadomasochism
+same sex
+same sex porn
+scissoring
+se x
+sex
+sex chat
+sex movie
+sex video
+sexual
+sexy
+shared wife
+sharing
+sharing wife
+shemale
+=== PAGE 46 ===
+shemale porn
+shemale video
+shibari
+shibari rope
+sissy
+sissy boyfriend
+sissy caption
+sissy crossdress
+sissy crossdresser
+sissy femboy
+sissy girlfriend
+sissy husband
+sissy hypno
+sissy hypno porn
+sissy hypnosis
+sissy maid
+sissy porn
+sissy slave
+sissy training
+=== PAGE 47 ===
+sissy video
+sissy wife
+sissywife
+slave
+smothering
+softcore
+spanking
+spanking video
+step family
+step mom
+step sister
+stepmom porn
+strap-on
+sub
+submissive
+swinger
+swinging
+t girl
+t-girl
+=== PAGE 48 ===
+taboo
+taboo porn
+tentacle
+tentacle hentai
+tg1rl
+tgirl
+tgirl porn
+tgirl video
+thick
+third party
+threesome
+threesome porn
+tits
+tomboy
+trans girl
+transformation
+transformation porn
+trap
+trap porn
+=== PAGE 49 ===
+tribbing
+voyeur
+voyeur porn
+voyeurism
+vr porn
+vr sex
+watch porn
+watching
+wax play
+webcam sex
+wife sharing
+wife sharing porn
+x x x
+x*x*x
+xnxx
+xvideos
+xxx
+xxx movie
+xxx video
+=== PAGE 50 ===
+xxx*
+xxxx
+yaoi
+yaoi porn
+youporn
+yuri
+yuri porn
+# Arabic terms ءcleaned where possible from OCRا
+أخت بديلة
+أفلام إباحية
+أفلام للكبار
+أم بديلة
+أنثى أنثى
+إباحي
+إباحي عربي
+إباحي*
+إباحية
+إثارة
+إذلال
+استعراض
+=== PAGE 51 ===
+استعراض
+الأنثى تسيطر
+بتفرج
+بنت تتصرف كشب
+تحول
+تحول إلى أنثى
+تحول جنسي
+تسرب نودز
+تسريب إباحي
+تغيير جنس
+جنسي
+خاضع
+خشن
+خضوع
+خلاعة
+خلاعي
+ديانة
+ديانة عربي
+ديانة
+دياني
+=== PAGE 52 ===
+دياني
+ديوث
+ديوثية
+ذكر ذكر
+ربة
+ربط
+زوجة مشتركة
+سادي
+سادية
+ست
+سحاقي
+سحاق
+سحقيات
+سكس
+سكس سيسي
+سكس عربي
+سكس مثلي
+سكس مجاني
+سكس*
+سيكسي
+=== PAGE 53 ===
+سيكسي
+سيسي
+سيسي هيبيو
+سيطرة أنثوية
+سيطرة نسائية
+صور جنسية
+صور عارية
+ضرب
+طرف ثالث
+عائلة بديلة
+عاري
+عارية
+عبودية
+عبور جنس
+علاقات مثلية
+علي
+فامبوي
+فتاة متحول
+فوتا
+فيديو إباحي
+=== PAGE 54 ===
+فيديو إباحي
+فيديو جنسي
+فيديو فامبوي
+فيديوهات جنسية
+فيلم سكس
+لعب أدوار
+لعب ألم
+لواط
+مازوح
+مازوخية
+مثلي
+مثلي الجنس
+مثليات
+مثير
+محتوى +18
+محتوى للكبار
+محرمات
+مسيطرة
+مشاركة الزوجة
+مشاهدة الزوجة
+=== PAGE 55 ===
+مشاهدة الزوجة
+مشاهدة سكس
+نود
+نودز
+نودز عربي
+نودز*
+وحوش
+ينصرف كبنت
+يلبس أنثوي
+يلبس ملابس نساء
+# === Added: Pegging & variants ===
+peg
+pegged
+pegging
+pegging porn
+pegging video
+pegging sex
+strap on
+strap-on
+=== PAGE 56 ===
+strapon
+strapon porn
+strap on sex
+femdom pegging
+# === Added: Non-traditional / LGBTQ+ adult content terms ===
+bisexual
+bisexual porn
+bi
+bi porn
+trans
+transgender
+trans porn
+transgender porn
+trans woman
+trans man
+shemale
+ladyboy
+ladyboy porn
+twink
+=== PAGE 57 ===
+twink porn
+bear
+bear porn
+lesbian
+gay
+homo
+homosexual
+homosexual porn
+same sex
+same-sex
+yaoi
+yuri
+futa
+futanari
+crossdresser
+sissy
+femboy
+trap
+gender fluid
+=== PAGE 58 ===
+non binary
+nonbinary
+queer porn
+lgbt porn
+lgbtq porn
+# Arabic additions
+مثلي
+مثلية
+سحاق
+لواط
+تحول جنسي
+متحول
+متحولة
+فامبوي
+سيسي
+لواط
+شاذ
+شذوذ
+شذوذ جنسي
+=== PAGE 59 ===
+# === Added: Group sex ءfemale with multiple menا ===
+gangbang
+gang bang
+gangbang porn
+gangbang video
+threesome
+threesome porn
+threesome video
+foursome
+orgy
+orgy porn
+mmf
+mmf porn
+double penetration
+dp
+dp porn
+spitroast
+spit roast
+airtight
+=== PAGE 60 ===
+bukkake
+bukkake porn
+creampie gangbang
+reverse gangbang
+# === Added: Taboo / relatives ءstep family, incest themesا ===
+step mom
+stepmom
+step mom porn
+stepmom porn
+step mother
+stepmother
+step sister
+stepsister
+step sister porn
+stepsister porn
+step brother
+stepbrother
+step dad
+stepdad
+=== PAGE 61 ===
+step daughter
+stepdaughter
+step family
+stepfamily
+step family porn
+taboo
+taboo porn
+taboo family
+family taboo
+incest
+incest porn
+mother son
+mom son
+father daughter
+dad daughter
+brother sister
+sis
+bro
+aunt nephew
+=== PAGE 62 ===
+uncle niece
+cousin
+taboo sex
+forbidden
+forbidden porn
+# Arabic additions for these categories
+ثلاثي
+رباعي
+جماعي
+سكس جماعي
+عصابة
+سكس عصابة
+أم بديلة
+أخت بديلة
+عائلة بديلة
+محرم
+محرمات
+سكس محرم
+علاقة محرمة
+=== PAGE 63 ===
+# Complete Adult Content Keyword Blocklist
+# Extracted and cleaned from provided PDF
+# December 2026 | One keyword per line
+# Includes compounds, Arabic, English, and common bypass variants
+*porn
++18
+0nlyfans
+18 plus
+18+
+a d u l t
+adult
+adult content
+adult film
+adult video
+adult*
+adults only
+ahegao
+ai porn
+amateur
+=== PAGE 64 ===
+amateur porn
+anal
+anal porn
+anime porn
+ass
+ballbusting
+bareback
+bbc
+bds m
+bdsm
+bdsm porn
+bj
+blow job
+blowjob
+bondage
+bondage porn
+boobs
+boyish
+boyxboy
+=== PAGE 65 ===
+bukkake
+bull
+bulling
+c@mgirl
+camgirl
+cartoon porn
+cd
+cd porn
+chastity
+chastity cage
+chaturb@te
+chaturbate
+cnc
+cock
+cosplay crossdress
+cosplay porn
+cr0ssdress
+cr0ssplay
+creampie
+=== PAGE 66 ===
+cross play
+cross-play
+crossdress
+crossdress sissy
+crossdresser
+crossdresser porn
+crossdressing
+crossdressing porn
+crossplay
+cuck
+cuck0ld
+cucking
+cuckold
+cuckold porn
+cuckquean
+cum
+cum shot
+cumshot
+curvy
+=== PAGE 67 ===
+deepfake
+deepthroat
+degradation
+dick
+dilf
+dom
+dominant
+electro
+erotic
+erotic video
+erotica
+exhibitionism
+exhibitionist
+facesitting
+facial
+fansly
+female dominant
+female domination
+femb0y
+=== PAGE 68 ===
+femboy
+femboy crossdress
+femboy hentai
+femboy porn
+femboy sissy
+femboy trap
+femboy video
+femdom
+femdom porn
+femdom video
+feminization
+feminization porn
+ff
+financial domination
+findom
+forced fem
+forced feminization
+forced femme
+forced sissy
+=== PAGE 69 ===
+free porn
+ftm
+furry
+futa
+futa porn
+futanari
+futanari hentai
+gangbang
+gay
+gay porn
+gay sex
+gay video
+gender bender
+genderbend
+genderbend porn
+girlxgirl
+glory hole
+gloryhole
+goddess
+=== PAGE 70 ===
+handjob
+hardcore
+hardcore porn
+hentai
+homemade
+homemade porn
+homosexual
+hot wife
+hotwife
+hotwife porn
+hotwifing
+humiliation
+impact play
+kink
+kink porn
+kinky
+leak
+lesbian
+lesbian porn
+=== PAGE 71 ===
+lesbian sex
+lesbian video
+live sex
+male to female
+masculine woman
+masochism
+masochist
+master
+milf
+milf porn
+mistress
+mistress porn
+mm
+mm porn
+monster
+monster porn
+mtf
+mtf porn
+n u d e
+=== PAGE 72 ===
+n00d
+n00ds
+n00dz
+naked
+netorare
+not safe for work
+nsfw
+nsfw content
+ntr
+ntr hentai
+nude
+nude leak
+nude photos
+nude pics
+nudes
+nudes*
+nudez
+omegle
+onlyf@ns
+=== PAGE 73 ===
+onlyfans
+onlyfans leak
+open relationship
+oral
+oral sex
+orgasm
+p o r n
+p*rn
+p-o-r-n
+p.o.r.n
+p0rn
+p0rn video
+p0rno
+pain play
+pawg
+pegging
+pegging porn
+pegging video
+por n
+=== PAGE 74 ===
+porn
+porn movie
+porn video
+porn videos
+porn*
+pornhub
+porno
+pornography
+pr0n
+pr0n hub
+public
+public sex
+pussy
+queen
+r34
+redtube
+roleplay
+rope
+rough
+=== PAGE 75 ===
+rough sex
+rp
+rule34
+s e x
+s&m
+s*x
+s.e.x
+s1ssy
+s3x
+s3x video
+s3xy
+sadist
+sadomasochism
+same sex
+same sex porn
+scissoring
+se x
+sex
+sex chat
+=== PAGE 76 ===
+sex movie
+sex video
+sexual
+sexy
+shared wife
+sharing
+sharing wife
+shemale
+shemale porn
+shemale video
+shibari
+shibari rope
+sissy
+sissy boyfriend
+sissy caption
+sissy crossdress
+sissy crossdresser
+sissy femboy
+sissy girlfriend
+=== PAGE 77 ===
+sissy husband
+sissy hypno
+sissy hypno porn
+sissy hypnosis
+sissy maid
+sissy porn
+sissy slave
+sissy training
+sissy video
+sissy wife
+sissywife
+slave
+smothering
+softcore
+spanking
+spanking video
+step family
+step mom
+step sister
+=== PAGE 78 ===
+stepmom porn
+strap-on
+sub
+submissive
+swinger
+swinging
+t girl
+t-girl
+taboo
+taboo porn
+tentacle
+tentacle hentai
+tg1rl
+tgirl
+tgirl porn
+tgirl video
+thick
+third party
+threesome
+=== PAGE 79 ===
+threesome porn
+tits
+tomboy
+trans girl
+transformation
+transformation porn
+trap
+trap porn
+tribbing
+voyeur
+voyeur porn
+voyeurism
+vr porn
+vr sex
+watch porn
+watching
+wax play
+webcam sex
+wife sharing
+=== PAGE 80 ===
+wife sharing porn
+x x x
+x*x*x
+xnxx
+xvideos
+xxx
+xxx movie
+xxx video
+xxx*
+xxxx
+yaoi
+yaoi porn
+youporn
+yuri
+yuri porn
+# Arabic terms ءcleaned where possible from OCRا
+أخت بديلة
+أفلام إباحية
+أفلام للكبار
+أم بديلة
+=== PAGE 81 ===
+أم بديلة
+أنثى أنثى
+إباحي
+إباحي عربي
+إباحي*
+إباحية
+إثارة
+إذلال
+استعراض
+الأنثى تسيطر
+بتفرج
+بنت تتصرف كشب
+تحول
+تحول إلى أنثى
+تحول جنسي
+تسرب نودز
+تسريب إباحي
+تغيير جنس
+جنسي
+خاضع
+=== PAGE 82 ===
+خاضع
+خشن
+خضوع
+خلاعة
+خلاعي
+ديانة
+ديانة عربي
+ديانة
+دياني
+ديوث
+ديوثية
+ذكر ذكر
+ربة
+ربط
+زوجة مشتركة
+سادي
+سادية
+ست
+سحاقي
+سحاق
+=== PAGE 83 ===
+سحاق
+سحقيات
+سكس
+سكس سيسي
+سكس عربي
+سكس مثلي
+سكس مجاني
+سكس*
+سيكسي
+سيسي
+سيسي هيبيو
+سيطرة أنثوية
+سيطرة نسائية
+صور جنسية
+صور عارية
+ضرب
+طرف ثالث
+عائلة بديلة
+عاري
+عارية
+=== PAGE 84 ===
+عارية
+عبودية
+عبور جنس
+علاقات مثلية
+علي
+فامبوي
+فتاة متحول
+فوتا
+فيديو إباحي
+فيديو جنسي
+فيديو فامبوي
+فيديوهات جنسية
+فيلم سكس
+لعب أدوار
+لعب ألم
+لواط
+مازوح
+مازوخية
+مثلي
+مثلي الجنس
+=== PAGE 85 ===
+مثلي الجنس
+مثليات
+مثير
+محتوى +18
+محتوى للكبار
+محرمات
+مسيطرة
+مشاركة الزوجة
+مشاهدة الزوجة
+مشاهدة سكس
+نود
+نودز
+نودز عربي
+نودز*
+وحوش
+ينصرف كبنت
+يلبس أنثوي
+يلبس ملابس نساء
+# === Added: Pegging & variants ===
+=== PAGE 86 ===
+peg
+pegged
+pegging
+pegging porn
+pegging video
+pegging sex
+strap on
+strap-on
+strapon
+strapon porn
+strap on sex
+femdom pegging
+# === Added: Non-traditional / LGBTQ+ adult content terms ===
+bisexual
+bisexual porn
+bi
+bi porn
+trans
+transgender
+=== PAGE 87 ===
+trans porn
+transgender porn
+trans woman
+trans man
+shemale
+ladyboy
+ladyboy porn
+twink
+twink porn
+bear
+bear porn
+lesbian
+gay
+homo
+homosexual
+homosexual porn
+same sex
+same-sex
+yaoi
+=== PAGE 88 ===
+yuri
+futa
+futanari
+crossdresser
+sissy
+femboy
+trap
+gender fluid
+non binary
+nonbinary
+queer porn
+lgbt porn
+lgbtq porn
+# Arabic additions
+مثلي
+مثلية
+سحاق
+لواط
+تحول جنسي
+متحول
+=== PAGE 89 ===
+متحول
+متحولة
+فامبوي
+سيسي
+لواط
+شاذ
+شذوذ
+شذوذ جنسي
+# === Added: Group sex ءfemale with multiple menا ===
+gangbang
+gang bang
+gangbang porn
+gangbang video
+threesome
+threesome porn
+threesome video
+foursome
+orgy
+orgy porn
+=== PAGE 90 ===
+mmf
+mmf porn
+double penetration
+dp
+dp porn
+spitroast
+spit roast
+airtight
+bukkake
+bukkake porn
+creampie gangbang
+reverse gangbang
+# === Added: Taboo / relatives ءstep family, incest themesا ===
+step mom
+stepmom
+step mom porn
+stepmom porn
+step mother
+stepmother
+=== PAGE 91 ===
+step sister
+stepsister
+step sister porn
+stepsister porn
+step brother
+stepbrother
+step dad
+stepdad
+step daughter
+stepdaughter
+step family
+stepfamily
+step family porn
+taboo
+taboo porn
+taboo family
+family taboo
+incest
+incest porn
+=== PAGE 92 ===
+mother son
+mom son
+father daughter
+dad daughter
+brother sister
+sis
+bro
+aunt nephew
+uncle niece
+cousin
+taboo sex
+forbidden
+forbidden porn
+# Arabic additions for these categories
+ثلاثي
+رباعي
+جماعي
+سكس جماعي
+عصابة
+سكس عصابة
+=== PAGE 93 ===
+سكس عصابة
+أم بديلة
+أخت بديلة
+عائلة بديلة
+محرم
+محرمات
+سكس محرم
+علاقة محرمة
+# === Added: Multi-word bypass combinations ءfrom Reddit & Xا ===
+femboy dating
+femboy date
+femboy relationship
+femboy looking for
+femboy hookup
+femboy onlyfans
+femboy of
+femboy leak
+femboy nsfw
+sissy dating
+=== PAGE 94 ===
+sissy date
+sissy looking for
+sissy relationship
+sissy personals
+sissy hookup
+crossdress dating
+crossdresser dating
+crossdress relationship
+crossdresser relationship
+crossdress looking for
+dating femboy
+dating sissy
+dating crossdresser
+looking for femboy
+looking for sissy
+looking for crossdresser
+femboy gf
+sissy gf
+femboy boyfriend
+=== PAGE 95 ===
+sissy boyfriend
+femboy wife
+sissy wife
+femboy meet
+sissy meet
+femboy chat
+sissy chat
+femboy dm
+sissy dm
+onlyfans femboy
+onlyfans sissy
+fansly femboy
+fansly sissy
+nsfw femboy
+nsfw sissy
+nsfw crossdress
+femboy porn
+sissy porn
+crossdress porn
+=== PAGE 96 ===
+femboy video
+sissy video
+# Arabic multi-word
+فامبوي مواعدة
+سيسي مواعدة
+تحول مواعدة
+فامبوي علاقة
+سيسي علاقة
+# ============================================================
+# Complete Adult Content Keyword Blocklist
+# For content filtering systems ءbrowser, DNS, proxy, appا
+# Purpose: Prevent youth from accessing adult/pornographic content
+# Includes original list + expansions + implementation notes
+# Last updated: December 2026
+# ============================================================
+#
+# IMPORTANT IMPLEMENTATION NOTES ءاقرأ هذه الملاحظات قبل الاستخداما:
+#
+# 1. NORMALIZATION REQUIRED ءإلزاميا:
+#    - حول النص إلى lowercase
+=== PAGE 97 ===
+#    - حول النص إلى lowercase
+#    - طبق Leetspeak mapping ء0→o, 1→i, 3→e, 4→a, 5→s, 7→t, @→a, $→s...ا
+#    - أزل كل الرموز والمسافات والنقاط والشرطات اابقِ فقط a-z و 0-9 والحروف العربيةء
+#    - اضغط التكرار الزائد اpornnn → pornء
+#    بدون التطبيع، معظم التحايلات ستنجح.
+#
+# 2. RISK LEVELS ءمستويات الخطورةا:
+#    - HIGH: حجب فوري حتى لو ظهرت الكلمة وحدها
+#    - MEDIUM: يفضل حجبها فقط مع سياق أو بعد التطبيع القوي
+#    - SHORT/GENERAL: كلمات قصيرة أو عامة ءass, gay, public...ا تسبب إيجابيات خاطئة عالية
+#      → ضعها في قائمة منفصلة أو اطلب وجود كلمة أخرى معها
+#
+# 3. PLATFORMS:
+#    - Reddit و X/Twitter من أخطر المنافذ. يُفضل حجبهما أو تطبيق فلتر أقوى داخلهما.
+#    - أضف فحص خاص إذا كان الرابط يحتوي reddit.com أو x.com أو twitter.com
+#
+# 4. ARABIC:
+#    - طبق نفس التطبيع على النص العربي
+#    - الشباب العرب يستخدمون كلمات عامية مباشرة بكثرة
+=== PAGE 98 ===
+#
+# 5. RECOMMENDED EXTRA LAYERS:
+#    - حجب نطاقات المواقع الإباحية مباشرة اpornhub, xvideos, xnxx, onlyfans...ء
+#    - تصنيف الصور/الفيديو اNSFW detectionء لأن الكلمات وحدها لا تكفي
+# ============================================================
+# ==================== HIGH RISK - CORE TERMS ====================
+# حجب فوري. هذه الكلمات الأساسية الأكثر استخداماً
+porn
+porno
+pornography
+sex
+sexy
+xxx
+xxxx
+nude
+nudes
+naked
+adult
+erotic
+=== PAGE 99 ===
+erotica
+hentai
+nsfw
+onlyfans
+pornhub
+xnxx
+xvideos
+redtube
+youporn
+chaturbate
+fansly
+# ==================== HIGH RISK - ACTS & BODY ====================
+blowjob
+blow job
+bj
+handjob
+hj
+anal
+oral
+=== PAGE 100 ===
+creampie
+cum
+cumshot
+cum shot
+facial
+deepthroat
+masturbation
+masturbate
+jerkoff
+jerk off
+wank
+wanking
+orgasm
+pussy
+cock
+dick
+ass
+tits
+boobs
+=== PAGE 101 ===
+clit
+vagina
+penis
+# ==================== LEETSPEAK & COMMON BYPASS VARIANTS
+====================
+# هذه التنويعات تُلتقط تلقائياً إذا طبقت التطبيع الصحيح
+p0rn
+pr0n
+p*rn
+p.o.r.n
+p-o-r-n
+p o r n
+s3x
+s*x
+s.e.x
+se x
+n00d
+n00ds
+n00dz
+0nlyfans
+=== PAGE 102 ===
+onlyf@ns
+chaturb@te
+c@mgirl
+# ==================== SITES & PLATFORMS ====================
+# يُفضل حجب النطاقات نفسها أيضاً
+pornhub
+xvideos
+xnxx
+redtube
+youporn
+xhamster
+spankbang
+eporner
+tnaflix
+youjizz
+stripchat
+bongacams
+livejasmin
+myfreecams
+=== PAGE 103 ===
+chaturbate
+onlyfans
+fansly
+rule34
+r34
+# ==================== FETISH & NICHE ءHIGHا ====================
+bdsm
+bondage
+femdom
+sissy
+femboy
+crossdress
+crossdresser
+crossdressing
+pegging
+strap-on
+strapon
+gangbang
+bukkake
+=== PAGE 104 ===
+cuckold
+hotwife
+milf
+dilf
+tentacle
+ahegao
+yaoi
+yuri
+futa
+futanari
+shemale
+trap
+tgirl
+# ==================== TABOO / STEP ءHIGH - شائع جداًا ====================
+stepmom
+step mom
+stepmom porn
+stepsister
+step sister
+=== PAGE 105 ===
+stepbrother
+stepdad
+step family
+taboo
+taboo porn
+incest
+# ==================== GROUP & MULTI ====================
+threesome
+foursome
+orgy
+mmf
+dp
+double penetration
+spitroast
+# ==================== ARABIC - HIGH RISK ====================
+# كلمات عربية أساسية وعامية امهمة جداًء
+سكس
+سيكس
+بورن
+=== PAGE 106 ===
+بورنو
+اباحي
+اباحية
+نيك
+نيكات
+كس
+طيز
+زب
+عاري
+عارية
+عري
+جنسي
+جنس
+فيديو سكس
+افلام سكس
+مقاطع سكس
+سكس عربي
+سكس اجنبي
+سكس مجاني
+=== PAGE 107 ===
+محتوى اباحي
+صور عارية
+نودز
+نود
+# ==================== ARABIC - ADDITIONAL COMMON
+====================
+خلاعة
+خلاعي
+مثير
+ديوث
+ديوثية
+سحاق
+سحاقي
+مثلي
+لواط
+سيسي
+فامبوي
+تحول جنسي
+متحول
+محرم
+=== PAGE 108 ===
+محرم
+محرمات
+عائلة بديلة
+أم بديلة
+أخت بديلة
+# ==================== LGBTQ+ ADULT TERMS ====================
+gay
+gay porn
+lesbian
+lesbian porn
+bisexual
+trans
+transgender
+trans porn
+shemale
+ladyboy
+twink
+homosexual
+# ==================== MEDIUM RISK / CONTEXTUAL ====================
+# هذه الكلمات عامة نسبياً. يفضل عدم حجبها وحدها أو طلب سياق إضافي
+=== PAGE 109 ===
+# هذه الكلمات عامة نسبياً. يفضل عدم حجبها وحدها أو طلب سياق إضافي
+# أمثلة: amateur, homemade, public, rough, watching, leak, curvy, thick
+amateur
+homemade
+public
+rough
+kink
+kinky
+roleplay
+voyeur
+exhibitionist
+camgirl
+webcam
+# ==================== REDDIT & X SPECIFIC ====================
+# منصات عالية الخطورة - طبق فلتر أقوى أو احجبها
+nsfw
+gonewild
+onlyfans
+rule34
+=== PAGE 110 ===
+#nsfw
+#onlyfans
+#porn
+#nudes
+r/nsfw
+r/gonewild
+r/porn
+r/OnlyFans
+# ==================== MULTI-WORD COMBINATIONS ====================
+# مفيدة ضد البحث المركب
+porn video
+sex video
+xxx video
+nude photos
+nude pics
+onlyfans leak
+femboy porn
+sissy porn
+stepmom porn
+=== PAGE 111 ===
+gangbang porn
+free porn
+watch porn
+live sex
+sex chat
+# ============================================================
+# END OF BLOCKLIST
+#
+# ============================================================
+# كيف تستخدمه في الكود اHow to use in codeء:
+# ============================================================
+# 1. اقرأ الملف.
+# 2. طبّق دالة normalizeاء على كل كلمة قبل وضعها في الـ Set.
+# 3. عند فحص أي نص ابحث أو عنوان أو محتوىء:
+#    • طبّق نفس normalizeاء على النص.
+#    • تحقق إذا كان يحتوي أي كلمة من القائمة.
+#
+# الملف جاهز للتنزيل والاستخدام المباشر.
+# إذا أردت نسخة Python/JavaScript كاملة تقرأ هذا الملف وتطبق الفلتر،
+# أو توسيع إضافي لقائمة معينة، قل لي.
+=== PAGE 112 ===
+# أو توسيع إضافي لقائمة معينة، قل لي.
+# ============================================================
+#
+# USAGE TIP ءEnglishا:
+# 1. Load this list into a Set or HashSet AFTER applying normalizeءا to every keyword.
+# 2. When checking any text ءsearch query, title, page contentا:
+#    - Apply the same normalizeءا function to the text.
+#    - Check if the normalized text contains any normalized keyword ءsubstring /
+includesا.
+# 3. Be careful with very short words ء< 4 charactersا to avoid false positives.
+# ============================================================
+#!/usr/bin/env python3
+ااا
+adult_filter.py v2 - فلتر صارم ضد التحايل ءمصمم لسيناريوهات ريديت و Xا
+الاستخدام:
+python adult_filter.py blocklist.txt اSissyDating #femb0yا
+from adult_filter import Filter; f = Filter.from_fileءاblocklist.txtاا; f.checkءtextا
+طبقات الكشف:
+1ء تطبيع: خطوط زخرفية، حروف مشابهة اسيريلي/يوناني/small-capsء، leet، حروف غير مرئية، تشكيل
+عربي
+2ء تفكيك: فواصل، حروف متباعدة، CamelCase ءSissyDatingا، هاشتاغ، _ ، أسماء مستخدمين، روابط
+=== PAGE 113 ===
+🔞
+2ء تفكيك: فواصل، حروف متباعدة، CamelCase ءSissyDatingا، هاشتاغ، _ ، أسماء مستخدمين، روابط
+3ء مطابقة: جذور قوية داخل أي كلمة، كلمات كاملة، عبارات، دمج كلمتين، تمطيط، نص معكوس، تشابه
+اخطأ حرفء
+4ء سياق: كلمات عادية لا تُحظر وحدها لكن تُحظر مع مؤشرات اdating, dm, link in bio ...ء
+5ء إيموجي:  وما شابه
+ااا
+import base64
+import binascii
+import codecs
+import html
+import re
+import sys
+import unicodedata
+import urllib.parse
+# ============================================================ تطبيع
+_INVISIBLE = dict.fromkeysءmapءord,
+ا\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202eا
+ا\u2060\u2066\u2067\u2068\u2069\ufeff\u00ad\u034f\u180eاا,
+Noneا
+_AR_MARKS = re.compileءrا[\u0610-\u061A\u064B-\u065F\u0670\u06D6-
+\u06ED\u0640]اا
+_AR_MAP = str.maketransء{اأا: ااا, اإا: ااا, اآا: ااا, اٱا: ااا, اىا: ايا, ائا: ايا, ایا: ايا,
+=== PAGE 114 ===
+🍆🍑💦👅🥵🌽
+_AR_MAP = str.maketransء{اأا: ااا, اإا: ااا, اآا: ااا, اٱا: ااا, اىا: ايا, ائا: ايا, ایا: ايا,
+اؤا: اوا, اةا: اها, اکا: اكا, اگا: اكا, اپا: ابا, اڤا: افا, اچا: اجا{ء
+_DIGITS = str.maketransءا٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹ا, ا01234567890123456789اا
+_HOMOGLYPH = str.maketransء{
+اаا: اaا, اеا: اeا, اоا: اoا, اрا: اpا, اсا: اcا, اхا: اxا, اуا: اyا, اіا: اiا, اјا: اjا,
+اĸا: اkا, اмا: اmا, اтا: اtا, اвا: اbا, اѕا: اsا, اԁ": اdا, اɡا: اgا, اıا: اiا, اοا: اoا,
+اαا: اaا, اεا: اeا, اρا: اpا, اνا: اvا, اιا: اiا, اκا: اkا, اτا: اtا, اυا: اuا, اѵا: اvا,
+اɑا: اaا, اʏا: اyا, اɴا: اnا}ا
+_HOMOGLYPH.updateءstr.maketransءاɐɔǝɟƃɥᴉɾʞɯɹʇʌʍʎا, اacefghijkmrtvwyااا  # نص
+مقلوب ʎssıs
+_SMALLCAPS = str.maketransءاᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢا,
+اabcdefghijklmnoprstuvwyzاا
+_LEET = str.maketransءا0134@5$7!+¥€£ا, اoieaasstityelاا
+_SPLIT = re.compileءrا[^\w@$!+*]+|_اا
+_CAMEL = re.compileءrاء?<=[a-z]اء?=[A-Z]ااا
+_AGE = re.compileءrاء?<!\dا\+\s?18ء?!\dا|ء?<!\dا18\s?ء\+|plus|فما فوقاا, re.Iا
+_EMOJI_STRONG = re.compileءا\U0001F51E|\U0001F3F3\ufe0f?
+\u200d[\U0001F308\u26A7]\ufe0f?اا
+_EMOJI_SEXUAL =
+setءا\U0001F346\U0001F351\U0001F4A6\U0001F445\U0001F975\U0001F33Dاا  #
+def normalizeءtext: strا -> str:
+=== PAGE 115 ===
+t = unicodedata.normalizeءاNFKCا, textا.translateء_INVISIBLEا.lowerءا
+t = اا.joinءc for c in t if unicodedata.categoryءcا != اCfاا  # أي حرف تنسيق مخفي
+t = t.translateء_SMALLCAPSا
+t = unicodedata.normalizeءاNFKDا, tا
+t = اا.joinءc for c in t if not unicodedata.categoryءcا.startswithءاMnاا or ا\u0610ا <= c
+<= ا\u06ffاا
+return _AR_MARKS.subءاا,
+tا.translateء_AR_MAPا.translateء_DIGITSا.translateء_HOMOGLYPHا
+def deleetءtok: strا -> str:
+return tok.translateء_LEETا if re.searchءrا[a-z]ا, tokا else tok
+def ml_prepءtext: strا -> str:
+اااتطبيع موحّد للنموذج ايجب أن يبقى هنا ليُحفظ النموذج بشكل صحيحء.ااا
+return ا ا.joinءdeleetءwا for w in normalizeءtextا.splitءاا
+def collapse1ءs: strا -> str:
+return re.subءrاء.ا\1+ا, rا\1ا, sا
+def _within1ءa: str, b: strا -> bool:
+if absءlenءaا - lenءbاا > 1:
+return False
+if lenءaا > lenءbا:
+a, b = b, a
+=== PAGE 116 ===
+i = j = d = 0
+while i < lenءaا and j < lenءbا:
+if a[i] == b[j]:
+i += 1; j += 1
+continue
+d += 1
+if d > 1:
+return False
+if lenءaا == lenءbا:
+i += 1
+j += 1
+return d + ءlenءbا - jا + ءlenءaا - iا <= 1
+_AR_PREFIX = ءاوالا, ابالا, اللا, االا, اوا, اباا
+def _variantsءtok: strا:
+bases = {tok, tok.stripءا!+*@$اا}
+for b in listءbasesا:  # الشذوذ -< شذوذ
+for pre in _AR_PREFIX:
+if b.startswithءpreا and lenءbا - lenءpreا >= 3 and re.matchءrا[\u0600-\u06ff]ا,
+bا:
+=== PAGE 117 ===
+bases.addءb[lenءpreا:]ا
+out, stretched = setءا, setءا
+for b in bases:
+if not b:
+continue
+cands = [b.replaceءا*ا, v, 1ا for v in اaeiouا] if b.countءا*اا == 1 else [b]  # p*rn
+for c in cands:
+d = deleetءcا
+out.addءdا
+if re.searchءrاء.ا\1\1ا, dا:  # تمطيط حقيقي فقط ا3 تكراراتء
+stretched.addءcollapse1ءdاا
+return out, stretched
+_ESC = re.compileءrا\\uء[0-9a-fA-F]{4}ا|\\xء[0-9a-fA-F]{2}ااا
+_B64 = re.compileءrا^[A-Za-z0-9+/]{12,}={0,2}$اا
+_HEX = re.compileءrا^ء?:[0-9a-fA-F]{2}ا{5,}$اا
+_TAGS = re.compileءrا<[^>]{0,80}>اا
+def _printableءb: bytesا:
+try:
+t = b.decodeءاutf-8اا
+=== PAGE 118 ===
+except UnicodeDecodeError:
+return None
+return t if t and allءc.isprintableءا or c.isspaceءا for c in tا else None
+def deobfuscateءtext: str, limit: int = 10000ا:
+ااايرجع ]انص, strong_onlyء[: النص الأصلي + نسخ مفكوكة اHTML, %xx, \\u, base64, hex,
+punycode, rot13, markdownء.ااا
+text = text[:limit]
+out = [ءtext, Falseا]
+def addءx, strong_only=Falseا:
+if x and allءx != o[0] for o in outا and lenءoutا < 12:
+out.appendءءx, strong_onlyاا
+addءhtml.unescapeءtextاا
+u = text
+for _ in rangeء2ا:
+u = urllib.parse.unquoteءuا
+addءuا
+addء_ESC.subءlambda m: chrءintءm.groupء1ا or m.groupء2ا, 16اا, textاا
+addء_TAGS.subءاا, textاا                                  # s<b></b>issy
+addءre.subءrا[*_~`|]ا, اا, _TAGS.subءاا, textااا         # s*i*s*s*y  ||spoiler||
+addءcodecs.encodeءtext, اrot13اا, strong_only=Trueا       # rot13: جذور قوية فقط اتقليل
+الإيجابيات الكاذبةء
+=== PAGE 119 ===
+الإيجابيات الكاذبةء
+for tok in re.splitءrا\s+ا, textا:
+t = tok.stripءا\اا.,;ءا[]اا
+if _HEX.matchءtا:
+addء_printableءbytes.fromhexءtااا
+elif _B64.matchءtا:
+try:
+addء_printableءbase64.b64decodeءt + ا=ا * ء-lenءtا % 4اااا
+except ءbinascii.Error, ValueErrorا:
+pass
+elif t.lowerءا.startswithءاxn--اا or ا.xn--ا in t.lowerءا:
+try:
+addءt.encodeءاasciiاا.decodeءاidnaااا
+except UnicodeError:
+pass
+return out
+def tokenizeءnorm: strا:
+toks = [t for t in _SPLIT.splitءnormا if t]
+merged, run = [], []
+for t in toks + [اا]:  # p o r n / s.e.x / س ك س
+=== PAGE 120 ===
+for t in toks + [اا]:  # p o r n / s.e.x / س ك س
+if lenءtا == 1 and t.isalnumءا:
+run.appendءtا
+continue
+if lenءrunا >= 3 and anyءc.isalphaءا for c in runا:
+merged.appendءاا.joinءrunاا
+run = []
+# si.ssy / fem b oy : تجميع كلمات قصيرة متتالية ا>=3 أحرفء
+i = 0
+while i < lenءtoksا:
+j = i
+while j < lenءtoksا and lenءtoks[j]ا <= 3 and toks[j].isalnumءا and j - i < 6:
+j += 1
+if j - i >= 2 and 5 <= lenءاا.joinءtoks[i:j]اا <= 14:
+merged.appendءاا.joinءtoks[i:j]اا
+i = maxءj, i + 1ا
+return toks + merged
+# ============================================================
+القوائم
+# تُحذف تماماً اكلمات عادية جداً أو مختصرات تحظر محتوى بريئاًء
+=== PAGE 121 ===
+NEVER_BLOCK = {اعليا, اديانها, اديانه عربيا, اديانيا, استا, اضربا, اربها, اربطا, اpublicا,
+اmasterا,
+اsubا, اqueenا, اbullا, اropeا, اroughا, اwatchingا, اsharingا, اthird partyا,
+اthickا,
+اcurvyا, اcousinا, اbroا, اsisا, اcdا, اffا, اmmا, اrpا, اbjا, اdpا, اpegا, اpeggedا,
+اforbiddenا, اboyishا, اmonsterا, اelectroا, اtransformationا, اopen
+relationshipا,
+اhomemadeا, اamateurا, اgoddessا, اleakا, اcncا, اتحولا, اطرف ثالثا, اوحوشا,
+اخشنا,
+ااستعراضا, اعصابها, اثلاثيا, ارباعيا, اجماعيا{
+# كلمات تحتاج سياقاً الأن لها معاني بريئة شائعةء
+CONTEXT_ONLY = {اassا, اbiا, اbearا, اdomا, اdominantا, اtrapا, اoralا, اfacialا,
+اroleplayا,
+اsexyا, اswingingا, اswingerا, اbbcا, اcumا, اyuriا, اcrossplayا, اcrosplayا,
+اcross playا, اcross playا, اكروس بلايا, اكروسبلايا, اسيسيا}
+STRICT_KEEP_CONTEXT = setءCONTEXT_ONLYا
+# جذور تُطابق داخل أي كلمة: SissyDating, femboyx, freepornhd ...
+STRONG_SUB = {اpornا, اpornhubا, اxvideosا, اxnxxا, اxhamsterا, اonlyfansا,
+اhentaiا, اchaturbateا,
+اblowjobا, اhandjobا, اcreampieا, اbukkakeا, اgangbangا, اdeepthroatا,
+اcumshotا,
+اcamgirlا, اredtubeا, اyoupornا, اspankbangا, اbrazzersا, اbangbrosا, اrule34ا,
+=== PAGE 122 ===
+اnhentaiا, اfapelloا, اsexcamا, اlivesexا, اpornstarا, اgonewildا, اnsfwا, اbdsmا,
+اsissyا, اsissifا, اfemboyا, اfembyا, اfemboiا, اcrossdressا, اhotwifeا,
+اcuckoldا,
+اfemdomا, اfutanariا, اshemaleا, اladyboyا, اeroticaا,
+اسكسا, ااباحيا, ااباحيها, انودزا, اشرموطها, امنيوكا, افامبويا, افيمبويا, افمبويا{
+FUZZY_ROOTS = {اfemboyا, اcrossdressا, اcrossdresserا, اcuckoldا, اonlyfansا,
+اchaturbateا, اfutanariا}
+# كلمات تعزز السياق: لا تعني شيئاً وحدها، لكن مع كلمة مشبوهة تُحظر
+MODIFIERS = {اdatingا, اhookupا, اhookupsا, اgfا, اbfا, اboyfriendا, اgirlfriendا,
+اcrossplayا,
+اcrosplayا, اcosplayا, اleakا, اleaksا, اcaptionا, اcaptionsا, اtrainingا, اhypnoا,
+اmaidا, اpicsا, اvideosا, اvideoا, اchatا, اdmا, اdmsا, امواعدها, اعلاقها}
+CONTEXT_PHRASES = {اlink in bioا, اdms openا, اdm meا, اdm forا, اsnap meا, اadd me
+on snapا, اkik meا,
+اt meا, اlinktr eeا, اlink in my bioا}
+CONTEXT_WORDS_EXTRA = {ا69ا, اkikا, اlinktreeا}
+# كلمات تُحظر وحدها في الوضع الصارم
+STRICT_EXTRA = {اadultا, اadults onlyا, اtabooا, اlgbtا, اlgbtqا, اlgbtq+ا, اpride
+monthا, اslaveا, اslavesا,
+اmistressا, اsubmissiveا, اشواذا, امثليينا, الوطيا, االلواطا, اسحاقياتا, اترانسا,
+اجندرا,
+اميول جنسيها, اعلاقه جنسيها, ااباحياتا, اللكبارا, اعراها, اعريا{
+=== PAGE 123 ===
+ADDITIONS_EXACT = {
+# تعابير الفئة المحظورة + صيغ بديلة/أخطاء إملائية شائعة على X وريديت
+اsissyا, اsissiesا, اsisyا, اsissieا, اsissifiedا, اsissificationا, اfemboyا, اfemboysا,
+اfembyا,
+اfemboisا, اfemboiا, اcrossdressا, اcrossdresserا, اcrossdressingا, اcrossdressersا,
+اcd girlا,
+اtgirlا, اtgirlsا, اt girlا, اtrans girlا, اtransgirlا, اladyboyا, اtrap hentaiا, اslaveا,
+اfeminizationا, اfeminisationا, اforced femا, اforced femmeا, اbimboficationا, اsissy
+datingا,
+اsissy crossplayا, اsissy crosplayا, اfemboy crossdressا, اfemboy datingا,
+اcrossdress datingا,
+# عام
+اhornyا, اmasturbateا, اmasturbationا, اfapا, اfappingا, اjerk offا, اjackoffا,
+اsquirtا, اsquirtingا,
+اtittyا, اtittiesا, اnipplesا, اnippleا, اbonerا, اerectionا, اdildoا, اfleshlightا, اfetishا,
+اlewdا,
+اlewdsا, اsextا, اsextingا, اnudityا, اescortا, اhookupا, اthotا, اthothubا, اcoomerا,
+اeromeا,
+اmotherlessا, اpornstarا, اporn starا, اsex tapeا, اsex camا, اsex tubeا, اporn tubeا,
+اadult tubeا,
+اnsfw redditا, اtelegram leaksا, اonly fansا, اof leaksا, اecchiا, اdoujinا, اdoujinshiا,
+اe-hentaiا,
+اehentaiا, اhqpornerا, اpornpicsا, اslutا, اwhoreا, اfuckا, اfuckingا, اfuckedا,
+اmotherfuckerا,
+=== PAGE 124 ===
+اcummingا, اcumslutا, اfacefuckا, اrimjobا, اrimmingا, اfistingا, اgayا, اlesbianا,
+اbisexualا, اtransا,
+اtransgenderا, اqueerا, اhomoا, اhomosexualا, اtwinkا, اnon binaryا, اnonbinaryا,
+اgender fluidا,
+# عربي
+انيكا, انياكها, اينيكا, امنيوكها, اطيزا, اكسا, ازبا, ابزازا, اممحونها, اممحونا, اشرموطها,
+اقحبها,
+اعاهرها, امتناكها, اسكسيا, اقصص سكسا, اقصص جنسيها, اافلام نيكا, انيك عربيا, اسكس
+محارما, اجنسا,
+ااستمناءا, اعادة سريها, امصا, الحسا, اتسريباتا, افضايحا, افيديو مسربا, امثليا, امثليها,
+امثلياتا,
+اشاذا, اشذوذا, اشذوذ جنسيا, اسحاقا, الواطا, اديوثا, امتحولا, امتحولها, اكروس دريسا,
+اكروسدريسا,
+اتي جيرلا, اتيجيرلا, اشيميلا, اليدي بويا, اسيسي بويا, اعبد جنسيا, اعبده جنسيها, افامبوي
+مواعدها,
+# عربيزي
+اneekا, اnayekا, اsharmoutaا, اsharmotaا, اsharmootaا, اmanyakا, اmamhoonا,
+اkosا, اzebbا, اtizا,
+اsex3ا, اsksا, اsxا, اnykا,
+}
+ADDITIONS_EXACT |= {
+# خوارزمية التفادي اalgospeakء + أدوات الذكاء الاصطناعي + مواعدة استغلالية
+اseggsا, اprnا, اnudifyا, اnudifierا, اdeepnudeا, اundress aiا, اai undressا,
+اclothoffا,
+=== PAGE 125 ===
+اsugar daddyا, اsugar babyا, اsugar mommyا, اfwbا,
+# لغات أخرى اوسّعها حسب جمهوركء
+اпорноا, اсеĸсا, اэротиĸаا, اшлюхаا, اголыеا, اsexoا, اdesnudaا, اdesnudosا,
+اputasا, اseksا,
+اsikisا, اbokepا, اngentotا, اchudaiا, اrandiا, اfickenا, اsexfilmeا, اجندها,
+}
+EXTRA_CONTEXT_WORDS = {اppvا}
+EXTRA_CONTEXT_PHRASES = {اspicy contentا, اmature contentا, ا18 upا, اgrown up
+contentا, اnot for kidsا,
+اprivate showا, اexclusive contentا, اcustom contentا, اpremium snapا,
+اhappy endingا, اpay per viewا, اcasual encountersا, اone night standا,
+اfriends with benefitsا, اuncensored aiا, اunfiltered aiا, اai girlfriendا,
+اai companionا, اcharacter aiا, اjailbreakا}
+# محاولات تجاوز الفلتر نفسه: لا تُحظر تلقائياً، بل تُسجََّل/تُنبََّه لولي الأمر
+CIRCUMVENTION_WORDS = {اvpnا, اproxyا, اproxiesا, اunblockا, اunblockedا,
+اbypassا, اbypassingا, اdohا}
+CIRCUMVENTION_PHRASES = {اdns over httpsا, اprivate dnsا, اtor browserا, اhide ipا,
+اmirror siteا,
+اweb proxyا, اdisable filterا, اremove parentalا, اfactory resetا, اparental
+controlا}
+SHORTENERS = {اbit.lyا, اt.coا, اtinyurl.comا, اgoo.glا, اow.lyا, اis.gdا, اbuff.lyا,
+اcutt.lyا, اrb.gyا,
+=== PAGE 126 ===
+اshorturl.atا, اt.meا, اlinktr.eeا, اlnkd.inا, اtiny.ccا, اs.idا, اbit.doا,
+اrebrand.lyا}
+def _prep_termءterm: strا -> str:
+return ا ا.joinءdeleetءwا for w in _SPLIT.splitءnormalizeءtermاا if wا
+class Filter:
+def __init__ءself, exact, context, strong=STRONG_SUB, threshold=2ا:
+self.exact_words = {t for t in exact if ا ا not in t}
+self.exact_phrases = {t for t in exact if ا ا in t}
+self.context_words = {t for t in context if ا ا not in t} | CONTEXT_WORDS_EXTRA |
+EXTRA_CONTEXT_WORDS
+self.context_phrases = {t for t in context if ا ا in t} | {_prep_termءpا for p in
+CONTEXT_PHRASES | EXTRA_CONTEXT_PHRASES}
+self.strong = {_prep_termءtا for t in strong}
+self.strong5 = {s for s in self.strong if lenءsا >= 5}
+roots = {collapse1ءtا for t in self.exact_words | self.strong if lenءcollapse1ءtاا >= 3}
+self.stretch_roots = roots
+self.stretch_sub = {r for r in roots if lenءrا >= 5}
+self.fuzzy = {_prep_termءtا for t in FUZZY_ROOTS}
+self.modifiers = {_prep_termءmا for m in MODIFIERS}
+self.threshold = threshold
+=== PAGE 127 ===
+@classmethod
+def from_fileءcls, path, extra_exact=ADDITIONS_EXACT, threshold=2, strict=Trueا:
+never = {_prep_termءtا for t in NEVER_BLOCK}
+ctx = {_prep_termءtا for t in CONTEXT_ONLY}
+with openءpath, encoding=اutf-8اا as fh:
+lines = [ln.stripءا for ln in fh if ln.stripءا and not ln.startswithءا#اا]
+exact = setءا
+for raw in listءlinesا + listءextra_exactا + ءlistءSTRICT_EXTRAا if strict else []ا:
+if ا*ا in raw or re.fullmatchءrا[\W\d_]+ا, rawا:
+continue
+t = _prep_termءrawا
+if t and t not in never and t not in ctx:
+exact.addءtا
+if not strict:  # الوضع المخفف: كلمات الهوية تحتاج سياقاً
+soft = {اgayا, اlesbianا, اtransا, اtransgenderا, اqueerا, اbisexualا, اhomoا,
+امثليا, امثليها}
+ctx |= {_prep_termءtا for t in soft}
+exact -= ctx
+return clsءexact, ctx, threshold=thresholdا
+# ------------------------------------------------------------
+=== PAGE 128 ===
+def _scanءself, norm, foundا:
+toks = tokenizeءnormا
+var_list = [_variantsءtا for t in toks]
+plain_all = setءا
+for plain, stretched in var_list:
+plain_all |= plain
+for v in plain:
+for s in self.strong:
+if s in v:
+found[ءاstrongا, sا] = 3
+if lenءvا >= 5:
+r = v[::-1]  # نص معكوس
+for s in self.strong5:
+if s in r:
+found[ءاreversedا, sا] = 3
+if v in self.exact_words or ءlenءvا > 3 and v[-1] in اszا and v[:-1] in
+self.exact_wordsا:
+found[ءاexactا, vا] = 2
+elif v in self.context_words:
+=== PAGE 129 ===
+found[ءاcontextا, vا] = 1
+if 6 <= lenءvا <= 14 and v not in self.exact_words:  # خطأ حرف واحد: femboi,
+fembooy
+for r_ in self.fuzzy:
+if _within1ءv, r_ا:
+found[ءاfuzzyا, r_ا] = 2
+for v in stretched:
+if v in self.stretch_roots:
+found[ءاstretchedا, vا] = 2
+else:
+for r_ in self.stretch_sub:
+if r_ in v:
+found[ءاstretchedا, r_ا] = 2
+for ءa, _ا, ءb, _ا in zipءvar_list, var_list[1:]ا:  # only fans / porn hub
+for x in a:
+for y in b:
+j = x + y
+if lenءjا >= 6 and ءj in self.exact_words or anyءs in j for s in self.strong5اا:
+found[ءاjoinedا, jا] = 2
+ptxt = ا ا + ا ا.joinءdeleetءtا for t in _SPLIT.splitءnormا if tا + ا ا
+=== PAGE 130 ===
+for p in self.exact_phrases:
+if fا {p} ا in ptxt:
+found[ءاphraseا, pا] = 2
+for p in self.context_phrases:
+if fا {p} ا in ptxt:
+found[ءاcontext-phraseا, pا] = 1
+return plain_all
+def checkءself, text: strا:
+raw = unicodedata.normalizeءاNFKCا, textا
+found, plain_all = {}, setءا
+for cand, strong_only in deobfuscateءrawا:
+cand = unicodedata.normalizeءاNFKCا, candا
+for seg in {normalizeءcandا, normalizeء_CAMEL.subءا ا, candاا}:  # SissyDating ->
+sissy dating
+tmp = {}
+plain_all |= self._scanءseg, tmpا
+found.updateء{k: v for k, v in tmp.itemsءا if not strong_only or k[0] in ءاstrongا,
+اreversedاا}ا
+if _EMOJI_STRONG.searchءtextا:
+found[ءاemojiا, اstrongاا] = 3
+=== PAGE 131 ===
+sexual = {c for c in text if c in _EMOJI_SEXUAL}
+if sexual:
+found[ءاemojiا, اا.joinءsortedءsexualااا] = lenءsexualا
+if _AGE.searchءnormalizeءrawاا:
+found[ءاage-markerا, ا+18اا] = 1
+if found:  # المعززات تُحتسب فقط إذا وُجد مؤشر آخر
+used = {k[1] for k in found}
+mods = sortedءءplain_all & self.modifiersا - usedا[:2]
+for m in mods:
+found[ءاmodifierا, mا] = 1
+score = sumءfound.valuesءاا
+return {اblockedا: score >= self.threshold, اscoreا: score, اhitsا: sortedءfoundا}
+def circumventionءself, text: strا:
+ااايكشف محاولة تجاوز الفلتر نفسه اVPN, proxy...ء. للتنبيه فقط.ااا
+norm = normalizeءunicodedata.normalizeءاNFKCا, textاا
+ptxt = ا ا + ا ا.joinءdeleetءtا for t in _SPLIT.splitءnormا if tا + ا ا
+hits = [w for w in CIRCUMVENTION_WORDS if fا {w} ا in ptxt]
+hits += [p for p in CIRCUMVENTION_PHRASES if fا {p} ا in ptxt]
+return sortedءhitsا
+=== PAGE 132 ===
+def check_urlءself, url: strا:
+ااافحص رابط: كلمات الرابط والمعاملات + حيل ااختصار، IP، punycode، user@hostء.ااا
+u = url.stripءا
+p = urllib.parse.urlsplitءu if ا://ا in u else اhttp://ا + uا
+host = ءp.hostname or ااا.lowerءا
+flags = []
+if host.removeprefixءاwww.اا in SHORTENERS:
+flags.appendءاshortener: افتح الرابط وفك التحويل قبل الفحصاا
+if re.fullmatchءrا[\d.]+|0x[0-9a-f]+|\[.*\]ا, hostا:
+flags.appendءاip-hostاا
+if اxn--ا in host:
+flags.appendءاpunycode/IDN homographاا
+if p.username:
+flags.appendءاuserinfo-trick ءuser@hostااا
+res = self.checkءurllib.parse.unquoteءuا + ا ا + host.replaceءا.ا, ا ااا
+res[اflagsا] = flags
+res[اblockedا] = res[اblockedا] or اip-hostا in flags or اuserinfo-trick ءuser@hostاا
+in flags
+return res
+=== PAGE 133 ===
+if __name__ == ا__main__ا:
+if lenءsys.argvا < 3:
+sys.exitءاusage: adult_filter.py blocklist.txt اtext to checkااا
+printءFilter.from_fileءsys.argv[1]ا.checkءا ا.joinءsys.argv[2:]ااا
+كمان ضيف كل العلامات والاشارات ياي تستخدم للشذوذ والاباحية.

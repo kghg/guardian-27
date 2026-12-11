@@ -1,0 +1,926 @@
+{
+  "scope": "syntax only, not semantic or security proof; vendor assets excluded",
+  "counts": {
+    "python_ast": 91,
+    "node_syntax": 31,
+    "json_parse": 61
+  },
+  "failed": [],
+  "files": [
+    {
+      "path": "adult_filter.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "contracts/policy.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "contracts/policy_cases.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "contracts/regions_cases.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "deploy/chrome_policy.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/adapters.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/admin_guard.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/background.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/blocked.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/content.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/device_vault.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/domain_rules.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/locked_search.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/locked_search_data.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/locked_search_dnr.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/manifest.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/options.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/personal_topic.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/search_guard.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/search_routes.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "extension/secure_ipc.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "guardian.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "local_models.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "local_player.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "manifests/TEST_ENVIRONMENT.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "manifests/nudenet-wheel.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "manifests/runtime-downloads.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "media_scan.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "model_trust.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "models/visual-dual.manifest.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "models/visual.manifest.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "native_egress.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/icu_confusables.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/integrity.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/portable_contract.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/search_aliases_v17.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/search_contract_v2.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/search_contract_v3.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/search_contract_v4.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/source_records.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/unicode17/provenance.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "policy/unicode17_runtime.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "portable_policy.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "process_lock.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "profiles.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "provider_contract.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/DUAL_MODEL_EVIDENCE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/UNICODE17_BENCHMARK.cjs",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/UNICODE17_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V10_REAL_INFERENCE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V10_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V11_NUDENET_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V11_REAL_INFERENCE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V11_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V12_REAL_LONG_VIDEO.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V13_SBOM_PARTIAL.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V14_ISOLATED_SMOKE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V14_REGION_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V15_DEPENDENCY_INVENTORY.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V15_RULES_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V15_SOURCE_AUDIT.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V16_SEARCH_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V16_SHARED_SHA256.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V17_REAL_ISOLATED_SMOKE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V17_SEARCH_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V19_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V19_REAL_MODEL.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V20_MEDIA.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V5_API_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V5_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V6_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V7_API_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V7_BASELINE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V7_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V7_VERIFICATION_FAILED_RUN.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V8_BASELINE.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V8_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V8_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V9_SEARCH_BENCHMARK.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/V9_VERIFICATION.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/environment.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/performance-budgets.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/text-after.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/text-before.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/v4-environment.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/v4-text-after.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "reports/v4-text-before.json",
+      "check": "json_parse",
+      "status": "PASS"
+    },
+    {
+      "path": "rule_catalog.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "run_rules.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "runtime_privacy.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "search_redirect.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "secure_ipc.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "segmented_video.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "server.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "signed_updates.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "singleflight.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "start_guardian.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "stream_guard.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "temporal.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "terms_v3.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_fixture.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_locked_search.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_offline.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_personal_topic.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_rules.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_search_v16.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_v12.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/browser_v14.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_adapters.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_admin_broker.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_admin_guard.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_admin_v15.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_filter.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_ipc_v20.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_local_player.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_locked_dnr.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_locked_search.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_personal_topic.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_policy.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_privacy_broker.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_search_broker.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_search_routes.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_search_v16.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_search_v17.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_search_v19.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_server.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_stream_v17.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_supply_chain.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_text_batch.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_unicode_v18.js",
+      "check": "node_syntax",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v10.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v12.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v13_security.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v14.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v15_security.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v19_ipc.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v22_hardening.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v3.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v4.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v5.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v6.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v7.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_v8.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tests/test_visual_cascade.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "text_ml.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/bench_api.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/bench_dual_models.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/bench_postprocess_v22.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/bench_rules_v8.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/bench_text.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/bench_v14_regions.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/build_domain_rules.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/build_locked_policy.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/build_unicode17.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/check_hybrid.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/check_locked_policy.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/check_long_video.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/check_native_contracts.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/cost.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/enroll_origin.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/evaluate.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/import_unicode_confusables.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/init_config.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/install_local.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/model_manifest.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/perf_probe.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/preflight.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/prepare_models.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/prepare_visual.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/real_isolated_smoke.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/scan_local.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/scan_long_video.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/security_verify.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/setup_hybrid.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/smoke_models.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/verify.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/verify_release.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/verify_runtime_wheels.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/verify_wheel.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/wheel_lock.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "visual_cascade.py",
+      "check": "python_ast",
+      "status": "PASS"
+    },
+    {
+      "path": "visual_regions.py",
+      "check": "python_ast",
+      "status": "PASS"
+    }
+  ]
+}

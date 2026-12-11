@@ -1,0 +1,2 @@
+/* Pre-hide supported mirror units pending text evidence; selectors are best effort. */
+html:not([data-gd-disabled]) :is(.timeline-item,.tweet-content,.tweet-body,article):not([data-gd-clear]){visibility:hidden!important;opacity:0!important;pointer-events:none!important}

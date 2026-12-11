@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+guardian_config.json
+*.private
+*.key
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+models/
+*.joblib
+*.csv
+wheels/

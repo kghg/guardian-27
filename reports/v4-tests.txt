@@ -1,0 +1,25 @@
+test_animation_final_frame (__main__.V4.test_animation_final_frame) ... ok
+test_animation_render_contract (__main__.V4.test_animation_render_contract) ... ok
+test_audio_missing_model (__main__.V4.test_audio_missing_model) ... ok
+test_audio_nonverbal_not_allowed (__main__.V4.test_audio_nonverbal_not_allowed) ... ok
+test_bad_container (__main__.V4.test_bad_container) ... ok
+test_deadline (__main__.V4.test_deadline) ... ok
+test_model_hash (__main__.V4.test_model_hash) ... ok
+test_real_ocr (__main__.V4.test_real_ocr) ... ok
+test_semantic_escalation_mock (__main__.V4.test_semantic_escalation_mock) ... ok
+test_semantic_required_missing (__main__.V4.test_semantic_required_missing) ... ok
+test_signed_active_tamper (__main__.V4.test_signed_active_tamper) ... ok
+test_signed_guardian_load (__main__.V4.test_signed_guardian_load) ... ok
+test_signed_replay_and_upgrade (__main__.V4.test_signed_replay_and_upgrade) ... ok
+test_signed_tamper (__main__.V4.test_signed_tamper) ... ok
+test_signed_wrong_key (__main__.V4.test_signed_wrong_key) ... ok
+test_video_duration_budget (__main__.V4.test_video_duration_budget) ... ok
+test_video_final_frame (__main__.V4.test_video_final_frame) ... ok
+test_video_silent_exact_bytes (__main__.V4.test_video_silent_exact_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.780s
+
+OK
+[guardian] كاشف العري غير متاح (No module named 'nudenet') - فحص الوسائط غير متاح
+[guardian] كاشف العري غير متاح (No module named 'nudenet') - فحص الوسائط غير متاح

@@ -1,0 +1,39 @@
+Actual verification command: PYTHONPATH=/mnt/data/g11deps python tools/verify.py --browser --output reports/V12_VERIFICATION.json
+External tool timeout before final job/report write; observed stdout:
+historical-rules PASS
+http PASS
+v3 PASS
+v4 PASS
+v5 PASS
+adapter-contracts PASS
+v6-privacy PASS
+privacy-broker PASS
+v7 PASS
+portable-policy PASS
+v8-rules PASS
+search-routes PASS
+search-broker PASS
+locked-search PASS
+locked-dnr PASS
+v10-hybrid PASS
+v12-long-video PASS
+v12-local-player PASS
+admin-guard PASS
+admin-broker PASS
+locked-integrity PASS
+syntax:adapters.js PASS
+syntax:admin_guard.js PASS
+syntax:background.js PASS
+syntax:blocked.js PASS
+syntax:content.js PASS
+syntax:locked_search.js PASS
+syntax:locked_search_data.js PASS
+syntax:options.js PASS
+syntax:search_guard.js PASS
+syntax:search_routes.js PASS
+offline-browser PASS
+rules-browser PASS
+locked-search-browser PASS
+Separate observed test: browser_v12.py PASS strict CSS background/SVG/input gate; explicit reduced-coverage mode restores background.
+Separate first local viewer navigation attempt: file:// ERR_BLOCKED_BY_ADMINISTRATOR. Local player JS tested in simulated DOM with real SHA-256, not actual installed/file browser.
+Clean extraction verification (separate directory): 27/27 policy file digests PASS; four segmented video tests PASS; admin guard PASS; local player contract PASS; actual NudeNet long-video export PASS (60 frames, five clips, 1.547 s, neutral static synthetic source); rules-only with python -S PASS; interactive launcher exit PASS. These checks were run on the first packaged source; final repack adds only this report text.

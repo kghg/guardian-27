@@ -1,0 +1,1 @@
+PASS Chromium shared DOM guard: multiple search fields, click, Enter, direct result link, neutral submission, sensitive forms/comments excluded, no query payload. Mock bridge, not installed extension.

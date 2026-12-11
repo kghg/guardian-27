@@ -1,0 +1,19 @@
+test_conflicting_pins (__main__.MonitorTests.test_conflicting_pins) ... ok
+test_hf_hash_change (__main__.MonitorTests.test_hf_hash_change) ... ok
+test_hf_no_hash_is_not_match (__main__.MonitorTests.test_hf_no_hash_is_not_match) ... ok
+test_integrity_and_tamper (__main__.MonitorTests.test_integrity_and_tamper) ... ok
+test_manual_source_not_pass (__main__.MonitorTests.test_manual_source_not_pass) ... ok
+test_nonapproved_hosts_rejected_before_network (__main__.MonitorTests.test_nonapproved_hosts_rejected_before_network) ... ok
+test_normalized_python_names (__main__.MonitorTests.test_normalized_python_names) ... ok
+test_osv_advisories_and_incomplete (__main__.MonitorTests.test_osv_advisories_and_incomplete) ... ok
+test_packages_and_ranges (__main__.MonitorTests.test_packages_and_ranges) ... ok
+test_path_escape_and_symlink (__main__.MonitorTests.test_path_escape_and_symlink) ... ok
+test_pypi_exact_release (__main__.MonitorTests.test_pypi_exact_release) ... ok
+test_pypi_identity (__main__.MonitorTests.test_pypi_identity) ... ok
+test_redirect_rejected (__main__.MonitorTests.test_redirect_rejected) ... ok
+test_untrusted_identifiers_rejected (__main__.MonitorTests.test_untrusted_identifiers_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+OK

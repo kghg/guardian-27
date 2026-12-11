@@ -1,0 +1,8 @@
+[Unit]
+Description=Weekly Guardian update check
+[Timer]
+OnCalendar=Mon *-*-* 03:43:00
+RandomizedDelaySec=1h
+Persistent=true
+[Install]
+WantedBy=timers.target

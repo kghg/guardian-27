@@ -1,0 +1,10 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./wheelhouse/coloredlogs-15.0.1-py2.py3-none-any.whl
+Processing ./wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./wheelhouse/flatbuffers-25.9.23-py2.py3-none-any.whl
+Processing ./wheelhouse/humanfriendly-10.0-py2.py3-none-any.whl
+Processing ./wheelhouse/nudenet-3.4.2-py3-none-any.whl
+Processing ./wheelhouse/onnxruntime-1.23.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Installing collected packages: flatbuffers, onnxruntime, nudenet, humanfriendly, cryptography, coloredlogs
+
+Successfully installed coloredlogs-15.0.1 cryptography-51.0.1 flatbuffers-25.9.23 humanfriendly-10.0 nudenet-3.4.2 onnxruntime-1.23.2

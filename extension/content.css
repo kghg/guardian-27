@@ -1,0 +1,46 @@
+/* document_start gate. Never blur as a security boundary. Geometry is retained. */
+img:not([data-gd-ok]), video:not([data-gd-ok]), audio:not([data-gd-ok]), canvas, object, embed,
+[data-gd-bg], [data-gd-hold], [data-gd-unit-block] {
+  opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+}
+html[data-gd-disabled] img, html[data-gd-disabled] video, html[data-gd-disabled] audio,
+html[data-gd-disabled] canvas, html[data-gd-disabled] object, html[data-gd-disabled] embed,
+html[data-gd-disabled] [data-gd-bg], html[data-gd-disabled] [data-gd-hold], html[data-gd-disabled] [data-gd-unit-block] {
+  opacity: revert !important; visibility: revert !important; pointer-events: revert !important;
+}
+
+/* Explicit reduced-coverage mode: no pixel or audio approval is implied. */
+html[data-gd-media-mode="metadata"] img:not([data-gd-ok]),html[data-gd-media-mode="metadata"] video:not([data-gd-ok]),html[data-gd-media-mode="metadata"] audio:not([data-gd-ok]),html[data-gd-media-mode="metadata"] canvas,html[data-gd-media-mode="metadata"] object,html[data-gd-media-mode="metadata"] embed,html[data-gd-media-mode="metadata"] [data-gd-bg]{opacity:revert!important;visibility:revert!important;pointer-events:revert!important}
+
+/* Strict unsupported raster surfaces: keep geometry; do not interpret CSS pixels as approved.
+   This intentionally suppresses decorative background images in strict mode. */
+html:not([data-gd-disabled]):not([data-gd-media-mode="metadata"]) :is(svg image,svg foreignObject,input[type="image"]) {
+  opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+}
+html:not([data-gd-disabled]):not([data-gd-media-mode="metadata"]) *,
+html:not([data-gd-disabled]):not([data-gd-media-mode="metadata"]) *::before,
+html:not([data-gd-disabled]):not([data-gd-media-mode="metadata"]) *::after,
+html:not([data-gd-disabled]):not([data-gd-media-mode="metadata"]) *::marker {
+  background-image: none !important; list-style-image: none !important; border-image-source: none !important;
+}
+
+/* Policy transition: invalidate previous visual approvals while awaiting current broker state. */
+html[data-gd-pending][data-gd-pending] :is(img,video,audio,canvas,object,embed,svg image,svg foreignObject,input[type="image"]) {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+
+html[data-gd-pending] *,html[data-gd-pending] *::before,html[data-gd-pending] *::after,html[data-gd-pending] *::marker {background-image:none!important;list-style-image:none!important;border-image-source:none!important;}
+
+/* Private topic exclusion: independent of media classification and pause. */
+html:is([data-guardian-topic-state="pending"],[data-guardian-topic-state="blocked"]) body {
+  opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+}
+html[data-guardian-topic-state="blocked"]::before {
+  content: "تم حجب الصفحة حسب قائمة المواضيع الشخصية" !important;
+  display: block !important; position: fixed !important; inset: 0 !important;
+  z-index: 2147483647 !important; padding: 3rem !important; background: #ffffff !important;
+  color: #172b25 !important; font: 18px system-ui !important; direction: rtl !important;
+}
+
+/* V26: initial fail-closed topic gate; hardened by USER-origin CSS where supported. */
+html:not([data-guardian-topic-state="ready"]):not([data-guardian-topic-state="blocked"]) { opacity:0!important; visibility:hidden!important; pointer-events:none!important; }
+html[data-guardian-topic-state="blocked"] :is(body,frameset) { display:none!important; }
+html[data-guardian-topic-state="blocked"] { background-image:none!important; }

@@ -1,0 +1,10 @@
+{
+  "name": "NudeNet-320n",
+  "version": "3.4.2",
+  "source": "https://pypi.org/project/nudenet/3.4.2/",
+  "license": "MIT (PyPI package metadata; review weight rights separately)",
+  "files": {
+    "320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+  },
+  "wheel_sha256": "5937dbd84e5d8e5de038f08ffea5a1bb50a08475776bf2b4795914ce0eaf0331"
+}

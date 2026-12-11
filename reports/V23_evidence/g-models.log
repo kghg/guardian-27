@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "visual_mode": "320n",
+  "actual_model": true,
+  "kernel_filter": true,
+  "synthetic_neutral_only": true,
+  "results": {
+    "image": {
+      "decision": "allow",
+      "ms": 513.97,
+      "render_present": true
+    },
+    "gif": {
+      "decision": "allow",
+      "ms": 494.31,
+      "render_present": true
+    },
+    "video": {
+      "decision": "allow",
+      "ms": 977.25,
+      "render_present": true
+    }
+  }
+}
+{
+  "status": "PASS",
+  "visual_mode": "dual",
+  "actual_model": true,
+  "kernel_filter": true,
+  "synthetic_neutral_only": true,
+  "results": {
+    "image": {
+      "decision": "allow",
+      "ms": 876.17,
+      "render_present": true
+    },
+    "gif": {
+      "decision": "allow",
+      "ms": 1417.79,
+      "render_present": true
+    },
+    "video": {
+      "decision": "allow",
+      "ms": 1379.96,
+      "render_present": true
+    }
+  }
+}

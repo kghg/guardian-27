@@ -1,0 +1,70 @@
+[
+  {
+    "file": "tests/test_adapters.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_admin_broker.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_admin_guard.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_admin_v15.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_ipc_v23.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_local_player.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_locked_search.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_personal_topic.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_policy.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_privacy_broker.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_search_broker.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_search_routes.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_search_v16.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_search_v17.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_search_v19.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_text_batch.js",
+    "exit": 0
+  },
+  {
+    "file": "tests/test_unicode_v18.js",
+    "exit": 0
+  }
+]

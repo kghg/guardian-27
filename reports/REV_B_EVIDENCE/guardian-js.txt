@@ -1,0 +1,210 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+6 adapter contracts PASS
+test_adapters.js EXIT 0
+PASS trusted options sender; site/content script and other extension denied
+test_admin_broker.js EXIT 0
+PASS enrollment, salted PBKDF2, no plaintext, rate limits, recovery, config authorization, fixed video, cooldown, cancellation, expiry, re-enable, legacy migration
+test_admin_guard.js EXIT 0
+PASS: approval cannot be reused for a different downgrade
+test_admin_v15.js EXIT 0
+V23 bounded IPC response tests PASS
+test_ipc_v23.js EXIT 0
+PASS simulated DOM, real SHA-256, approved bytes only, tamper rejected, stop
+test_local_player.js EXIT 0
+PASS all source terms, variants, neutral controls, fixed target, tampered storage, disabled general protection, stale navigation; no network
+test_locked_search.js EXIT 0
+TAP version 13
+# Subtest: personal topic rules also apply to cultural contexts without NSFW classification
+ok 1 - personal topic rules also apply to cultural contexts without NSFW classification
+  ---
+  duration_ms: 1.821111
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9.625402
+test_personal_topic.js EXIT 0
+9 portable policy vectors passed
+test_policy.js EXIT 0
+PASS: broker denies ALL external media refetch even if stale settings opt in; local endpoint; data URL; no credentials/referrer
+test_privacy_broker.js EXIT 0
+PASS local-only redirect, fixed destination, stale navigation ignored
+test_search_broker.js EXIT 0
+PASS known and generic search routes, canonical destination validation
+test_search_routes.js EXIT 0
+nested checks: [33m2610[39m
+1000 neutral evaluations ms: [33m77[39m
+TAP version 13
+# Subtest: mandatory data and 919 direct matches remain intact
+ok 1 - mandatory data and 919 direct matches remain intact
+  ---
+  duration_ms: 57.111096
+  type: 'test'
+  ...
+# Subtest: all 919 entries: 5 transformations each (4595 checks)
+ok 2 - all 919 entries: 5 transformations each (4595 checks)
+  ---
+  duration_ms: 208.947479
+  type: 'test'
+  ...
+# Subtest: bounded composed encodings and normalization
+ok 3 - bounded composed encodings and normalization
+  ---
+  duration_ms: 291.068872
+  type: 'test'
+  ...
+# Subtest: Unicode ignorable and transposition guards
+ok 4 - Unicode ignorable and transposition guards
+  ---
+  duration_ms: 0.634992
+  type: 'test'
+  ...
+# Subtest: limits and URL scope
+ok 5 - limits and URL scope
+  ---
+  duration_ms: 1.405568
+  type: 'test'
+  ...
+# Subtest: benign controls and resource boundary
+ok 6 - benign controls and resource boundary
+  ---
+  duration_ms: 82.887747
+  type: 'test'
+  ...
+# Subtest: real manifest references shared assets and privacy contract
+ok 7 - real manifest references shared assets and privacy contract
+  ---
+  duration_ms: 1.261282
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 651.345682
+test_search_v16.js EXIT 0
+TAP version 13
+# Subtest: reviewed aliases and ICU table loaded in actual matcher
+ok 1 - reviewed aliases and ICU table loaded in actual matcher
+  ---
+  duration_ms: 54.351568
+  type: 'test'
+  ...
+# Subtest: normal controls and unrelated Arabic remain permitted
+ok 2 - normal controls and unrelated Arabic remain permitted
+  ---
+  duration_ms: 4.965045
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.655838
+test_search_v17.js EXIT 0
+TAP version 13
+# Subtest: bounded recognized URL query and prototype-safe route
+ok 1 - bounded recognized URL query and prototype-safe route
+  ---
+  duration_ms: 10.379474
+  type: 'test'
+  ...
+# Subtest: matcher failure holds recognized search and does not publish partial initialization
+ok 2 - matcher failure holds recognized search and does not publish partial initialization
+  ---
+  duration_ms: 2.881811
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20.651055
+test_search_v19.js EXIT 0
+PASS 12 texts / 1 encrypted broker call, stale batch rejected (mock IPC)
+test_text_batch.js EXIT 0
+normalization rows: [33m20034[39m
+TAP version 13
+# Subtest: all official mappings exact in runtime
+ok 1 - all official mappings exact in runtime
+  ---
+  duration_ms: 24.315159
+  type: 'test'
+  ...
+# Subtest: Unicode 17 NFD official normalization conformance vectors
+ok 2 - Unicode 17 NFD official normalization conformance vectors
+  ---
+  duration_ms: 147.340882
+  type: 'test'
+  ...
+# Subtest: internal skeleton examples and default ignorable
+ok 3 - internal skeleton examples and default ignorable
+  ---
+  duration_ms: 41.825035
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.461524
+test_unicode_v18.js EXIT 0
+TAP version 13
+# Subtest: generated maps are populated and all direct source terms still match
+ok 1 - generated maps are populated and all direct source terms still match
+  ---
+  duration_ms: 51.309136
+  type: 'test'
+  ...
+# Subtest: existing topic vocabulary supports bounded morphology and common textual variation without inspecting values
+ok 2 - existing topic vocabulary supports bounded morphology and common textual variation without inspecting values
+  ---
+  duration_ms: 1.010395
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.28811
+test_v25_matching.js EXIT 0
+PASS USER CSS broker sender/document checks (mock API, not actual injection)
+test_v26_gate.js EXIT 0
+PASS full lossless table equivalence; ASCII query does not expand ICU table
+test_v26_unicode.js EXIT 0
+scripts 20 failed 0

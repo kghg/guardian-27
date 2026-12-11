@@ -1,0 +1,13 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /mnt/data/nudenet-3.4.2-py3-none-any.whl
+ERROR: Could not find a version that satisfies the requirement onnxruntime==1.23.2 (from versions: none)
+ERROR: No matching distribution found for onnxruntime==1.23.2
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+ERROR: Could not find a version that satisfies the requirement coloredlogs==15.0.1 (from versions: none)
+ERROR: No matching distribution found for coloredlogs==15.0.1
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+ERROR: Could not find a version that satisfies the requirement flatbuffers==25.9.23 (from versions: none)
+ERROR: No matching distribution found for flatbuffers==25.9.23
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+ERROR: Could not find a version that satisfies the requirement humanfriendly==10.0 (from versions: none)
+ERROR: No matching distribution found for humanfriendly==10.0

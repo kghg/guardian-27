@@ -1,0 +1,172 @@
+=== tests/test_adapters.js
+6 adapter contracts PASS
+=== tests/test_admin_broker.js
+PASS trusted options sender; site/content script and other extension denied
+=== tests/test_admin_guard.js
+PASS enrollment, salted PBKDF2, no plaintext, rate limits, recovery, config authorization, fixed video, cooldown, cancellation, expiry, re-enable, legacy migration
+=== tests/test_admin_v15.js
+PASS: approval cannot be reused for a different downgrade
+=== tests/test_ipc_v23.js
+V23 bounded IPC response tests PASS
+=== tests/test_local_player.js
+PASS simulated DOM, real SHA-256, approved bytes only, tamper rejected, stop
+=== tests/test_locked_search.js
+PASS all source terms, variants, neutral controls, fixed target, tampered storage, disabled general protection, stale navigation; no network
+=== tests/test_personal_topic.js
+TAP version 13
+# Subtest: personal topic rules also apply to cultural contexts without NSFW classification
+ok 1 - personal topic rules also apply to cultural contexts without NSFW classification
+  ---
+  duration_ms: 0.989784
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7.711862
+=== tests/test_policy.js
+9 portable policy vectors passed
+=== tests/test_privacy_broker.js
+PASS: broker denies ALL external media refetch even if stale settings opt in; local endpoint; data URL; no credentials/referrer
+=== tests/test_search_broker.js
+PASS local-only redirect, fixed destination, stale navigation ignored
+=== tests/test_search_routes.js
+PASS known and generic search routes, canonical destination validation
+=== tests/test_search_v16.js
+nested checks: 2610
+1000 neutral evaluations ms: 116
+TAP version 13
+# Subtest: mandatory data and 919 direct matches remain intact
+ok 1 - mandatory data and 919 direct matches remain intact
+  ---
+  duration_ms: 61.5994
+  type: 'test'
+  ...
+# Subtest: all 919 entries: 5 transformations each (4595 checks)
+ok 2 - all 919 entries: 5 transformations each (4595 checks)
+  ---
+  duration_ms: 262.618126
+  type: 'test'
+  ...
+# Subtest: bounded composed encodings and normalization
+ok 3 - bounded composed encodings and normalization
+  ---
+  duration_ms: 815.942903
+  type: 'test'
+  ...
+# Subtest: Unicode ignorable and transposition guards
+ok 4 - Unicode ignorable and transposition guards
+  ---
+  duration_ms: 0.661028
+  type: 'test'
+  ...
+# Subtest: limits and URL scope
+ok 5 - limits and URL scope
+  ---
+  duration_ms: 1.870504
+  type: 'test'
+  ...
+# Subtest: benign controls and resource boundary
+ok 6 - benign controls and resource boundary
+  ---
+  duration_ms: 123.16024
+  type: 'test'
+  ...
+# Subtest: real manifest references shared assets and privacy contract
+ok 7 - real manifest references shared assets and privacy contract
+  ---
+  duration_ms: 1.200002
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1276.492163
+=== tests/test_search_v17.js
+TAP version 13
+# Subtest: reviewed aliases and ICU table loaded in actual matcher
+ok 1 - reviewed aliases and ICU table loaded in actual matcher
+  ---
+  duration_ms: 39.992177
+  type: 'test'
+  ...
+# Subtest: normal controls and unrelated Arabic remain permitted
+ok 2 - normal controls and unrelated Arabic remain permitted
+  ---
+  duration_ms: 4.776802
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.440352
+=== tests/test_search_v19.js
+TAP version 13
+# Subtest: bounded recognized URL query and prototype-safe route
+ok 1 - bounded recognized URL query and prototype-safe route
+  ---
+  duration_ms: 12.627444
+  type: 'test'
+  ...
+# Subtest: matcher failure holds recognized search and does not publish partial initialization
+ok 2 - matcher failure holds recognized search and does not publish partial initialization
+  ---
+  duration_ms: 3.31175
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21.848767
+=== tests/test_text_batch.js
+PASS 12 texts / 1 encrypted broker call, stale batch rejected (mock IPC)
+=== tests/test_unicode_v18.js
+normalization rows: 20034
+TAP version 13
+# Subtest: all official mappings exact in runtime
+ok 1 - all official mappings exact in runtime
+  ---
+  duration_ms: 26.087516
+  type: 'test'
+  ...
+# Subtest: Unicode 17 NFD official normalization conformance vectors
+ok 2 - Unicode 17 NFD official normalization conformance vectors
+  ---
+  duration_ms: 201.18046
+  type: 'test'
+  ...
+# Subtest: internal skeleton examples and default ignorable
+ok 3 - internal skeleton examples and default ignorable
+  ---
+  duration_ms: 74.914532
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 319.129895

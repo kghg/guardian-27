@@ -1,0 +1,520 @@
+{
+  "audio_originals": [
+    {
+      "bytes": 77691713,
+      "name": "ggml-tiny.bin",
+      "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 147951465,
+      "name": "ggml-base.bin",
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 32152673,
+      "name": "ggml-tiny-q5_1.bin",
+      "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 59707625,
+      "name": "ggml-base-q5_1.bin",
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 885098,
+      "name": "ggml-silero-v6.2.0.bin",
+      "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987",
+      "source": "https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 2204103,
+      "name": "silero_vad.onnx",
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "source": "https://raw.githubusercontent.com/snakers4/silero-vad/master/src/silero_vad/data/silero_vad.onnx",
+      "verification": "local SHA256 only"
+    },
+    {
+      "bytes": 4126810,
+      "name": "yamnet.tflite",
+      "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+      "source": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/resolve/main/yamnet.tflite",
+      "verification": "SHA256 matches download repository model card and independent mirror"
+    },
+    {
+      "bytes": 15037446,
+      "name": "ggml-tiny-encoder.mlmodelc.zip",
+      "sha256": "c88cbd2648e1f5415092bcf5256add463a0f19943e6938f46e8d4ffdebd47739",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-encoder.mlmodelc.zip",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 37922638,
+      "name": "ggml-base-encoder.mlmodelc.zip",
+      "sha256": "7e6ab77041942572f239b5b602f8aaa1c3ed29d73e3d8f20abea03a773541089",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-encoder.mlmodelc.zip",
+      "verification": "primary SHA256"
+    },
+    {
+      "bytes": 11215956,
+      "name": "whisper.cpp-1.9.6.zip",
+      "sha256": "b30a7eb598a85356d85ef31e1116b2dd22edeeb45393262cc2ee40ba64745011",
+      "source": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.zip",
+      "verification": "local SHA256; ZIP comment matches 96ec4d9823e9d0211944172da35f9f29134af990 (release tag 96ec4d9); no independent archive authentication"
+    }
+  ],
+  "baseline": "Rev B",
+  "local_assets": [
+    {
+      "bytes": 21128416,
+      "path": "models/audio-candidate/ai_edge_litert-2.4.1-cp313-cp313-manylinux_2_27_x86_64.whl",
+      "sha256": "2cc6f0f2bb17e45c169c074d9e20a76b2c9f537ac3c865a995ef169a711d45b8"
+    },
+    {
+      "bytes": 37922638,
+      "path": "models/audio-candidate/ggml-base-encoder.mlmodelc.zip",
+      "sha256": "7e6ab77041942572f239b5b602f8aaa1c3ed29d73e3d8f20abea03a773541089"
+    },
+    {
+      "bytes": 59707625,
+      "path": "models/audio-candidate/ggml-base-q5_1.bin",
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+    },
+    {
+      "bytes": 147951465,
+      "path": "models/audio-candidate/ggml-base.bin",
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    },
+    {
+      "bytes": 885098,
+      "path": "models/audio-candidate/ggml-silero-v6.2.0.bin",
+      "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
+    },
+    {
+      "bytes": 15037446,
+      "path": "models/audio-candidate/ggml-tiny-encoder.mlmodelc.zip",
+      "sha256": "c88cbd2648e1f5415092bcf5256add463a0f19943e6938f46e8d4ffdebd47739"
+    },
+    {
+      "bytes": 32152673,
+      "path": "models/audio-candidate/ggml-tiny-q5_1.bin",
+      "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+    },
+    {
+      "bytes": 77691713,
+      "path": "models/audio-candidate/ggml-tiny.bin",
+      "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+    },
+    {
+      "bytes": 2204103,
+      "path": "models/audio-candidate/silero_vad.onnx",
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+    },
+    {
+      "bytes": 11215956,
+      "path": "models/audio-candidate/whisper.cpp-1.9.6.zip",
+      "sha256": "b30a7eb598a85356d85ef31e1116b2dd22edeeb45393262cc2ee40ba64745011"
+    },
+    {
+      "bytes": 4126810,
+      "path": "models/audio-candidate/yamnet.tflite",
+      "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+    },
+    {
+      "bytes": 12150158,
+      "path": "models/visual-dual/320n.onnx",
+      "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+    },
+    {
+      "bytes": 103538690,
+      "path": "models/visual-dual/640m.onnx",
+      "sha256": "04fe3d77980780c1f8297dc6d7f942fd5b3abe6942a188f742a85241e4f634eb"
+    },
+    {
+      "bytes": 12150158,
+      "path": "models/visual/320n.onnx",
+      "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+    },
+    {
+      "bytes": 3515411,
+      "path": "policy/domain_candidate/domains.txt",
+      "sha256": "7f860e63970a49e7e38f3814d681da3bb4906e2fb541276004e48daf49d46927"
+    },
+    {
+      "bytes": 146393,
+      "path": "policy/unicode17_runtime.json",
+      "sha256": "379658c028f64dcb8ac70c5ed7ef9313f3afe84d3924a11b15bde11a58447c43"
+    },
+    {
+      "bytes": 46018,
+      "path": "wheelhouse/coloredlogs-15.0.1-py2.py3-none-any.whl",
+      "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934"
+    },
+    {
+      "bytes": 4884956,
+      "path": "wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9"
+    },
+    {
+      "bytes": 30869,
+      "path": "wheelhouse/flatbuffers-25.9.23-py2.py3-none-any.whl",
+      "sha256": "255538574d6cb6d0a79a17ec8bc0d30985913b87513a01cce8bcdb6b4c44d0e2"
+    },
+    {
+      "bytes": 86794,
+      "path": "wheelhouse/humanfriendly-10.0-py2.py3-none-any.whl",
+      "sha256": "1697e1a8a8f550fd43c2865cd84542fc175a61dcb779b6fee18cf6b6ccba1477"
+    },
+    {
+      "bytes": 10595223,
+      "path": "wheelhouse/nudenet-3.4.2-py3-none-any.whl",
+      "sha256": "5937dbd84e5d8e5de038f08ffea5a1bb50a08475776bf2b4795914ce0eaf0331"
+    },
+    {
+      "bytes": 17382518,
+      "path": "wheelhouse/onnxruntime-1.23.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8bace4e0d46480fbeeb7bbe1ffe1f080e6663a42d1086ff95c1551f2d39e7872"
+    },
+    {
+      "bytes": 7142544,
+      "path": "wheelhouse/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"
+    }
+  ],
+  "packages": [
+    {
+      "ecosystem": "PyPI",
+      "name": "ai-edge-litert",
+      "source": "bundled Linux diagnostic wheel",
+      "version": "2.4.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "backports.strenum",
+      "source": "LiteRT transitive dependency unresolved",
+      "version": null
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tqdm",
+      "source": "LiteRT transitive dependency unresolved",
+      "version": null
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "typing-extensions",
+      "source": "LiteRT transitive dependency unresolved",
+      "version": null
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ml_dtypes",
+      "source": "LiteRT transitive dependency unresolved",
+      "version": null
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nudenet",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "3.4.2"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "onnxruntime",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "1.32.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "numpy",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "2.5.5"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opencv-python-headless",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "5.1.0.95"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pillow",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "13.0.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pytesseract",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "0.3.13"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "cryptography",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "51.0.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "coloredlogs",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "15.0.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "flatbuffers",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "25.12.19"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "packaging",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "26.4"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "protobuf",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "7.37.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "sympy",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "1.14.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "cffi",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "2.1.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "humanfriendly",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "10.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mpmath",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "1.3.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pycparser",
+      "source": "Rev N wheelhouse (PyPI SHA-256 verified)",
+      "version": "3.12"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "Brotli",
+      "source": "monitor only: Rev N Pillow build links no Brotli; keep watching for an official Pillow wheel with Brotli >= 1.2.1",
+      "version": "1.2.0"
+    }
+  ],
+  "project": "Guardian",
+  "protected_policy": "Original exact-baseline manifest covers all existing source and protection files; updates require reviewed new baseline; never auto-edit policy.",
+  "requirement_files": [
+    "requirements-models.txt",
+    "requirements-rules.txt",
+    "requirements-visual.txt",
+    "requirements.txt"
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "assets": [
+        {
+          "name": "ggml-tiny.bin",
+          "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+        },
+        {
+          "name": "ggml-base.bin",
+          "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+        },
+        {
+          "name": "ggml-tiny-q5_1.bin",
+          "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+        },
+        {
+          "name": "ggml-base-q5_1.bin",
+          "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+        },
+        {
+          "name": "ggml-tiny-encoder.mlmodelc.zip",
+          "sha256": "c88cbd2648e1f5415092bcf5256add463a0f19943e6938f46e8d4ffdebd47739"
+        },
+        {
+          "name": "ggml-base-encoder.mlmodelc.zip",
+          "sha256": "7e6ab77041942572f239b5b602f8aaa1c3ed29d73e3d8f20abea03a773541089"
+        }
+      ],
+      "id": "hf-ggerganov-whisper.cpp",
+      "kind": "hf",
+      "repo": "ggerganov/whisper.cpp"
+    },
+    {
+      "assets": [
+        {
+          "name": "ggml-silero-v6.2.0.bin",
+          "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
+        }
+      ],
+      "id": "hf-ggml-org-whisper-vad",
+      "kind": "hf",
+      "repo": "ggml-org/whisper-vad"
+    },
+    {
+      "assets": [
+        {
+          "name": "yamnet.tflite",
+          "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+        }
+      ],
+      "id": "hf-litert-community-MediaPipe-AudioClassifier-YAMNet",
+      "kind": "hf",
+      "repo": "litert-community/MediaPipe-AudioClassifier-YAMNet"
+    },
+    {
+      "id": "whisper.cpp",
+      "kind": "github_release",
+      "repo": "ggml-org/whisper.cpp",
+      "version": "v1.9.6"
+    },
+    {
+      "id": "silero-onnx",
+      "kind": "github_commit",
+      "path": "src/silero_vad/data/silero_vad.onnx",
+      "repo": "snakers4/silero-vad"
+    },
+    {
+      "id": "NudeNet-weights",
+      "kind": "github_release",
+      "repo": "notAI-tech/NudeNet",
+      "version": "v3.4-weights"
+    },
+    {
+      "id": "Unicode-UCD-and-UTS39",
+      "kind": "unicode",
+      "version": "17.0.0"
+    },
+    {
+      "id": "Unicode-security",
+      "kind": "github_release",
+      "repo": "unicode-org/unicodetools"
+    },
+    {
+      "id": "ICU",
+      "kind": "github_release",
+      "repo": "unicode-org/icu",
+      "version": "76.1"
+    },
+    {
+      "id": "domain-corpus",
+      "kind": "github_commit",
+      "path": "Lists/Adult",
+      "repo": "ShadowWhisperer/BlockLists"
+    },
+    {
+      "id": "public-suffix-list",
+      "kind": "github_commit",
+      "path": "public_suffix_list.dat",
+      "repo": "publicsuffix/list"
+    },
+    {
+      "id": "libpsl",
+      "kind": "github_release",
+      "repo": "rockdaboot/libpsl"
+    },
+    {
+      "id": "FFmpeg",
+      "kind": "github_commit",
+      "path": "RELEASE",
+      "repo": "FFmpeg/FFmpeg"
+    },
+    {
+      "id": "Tesseract",
+      "kind": "github_release",
+      "repo": "tesseract-ocr/tesseract"
+    },
+    {
+      "id": "ONNXRuntime",
+      "kind": "github_release",
+      "repo": "microsoft/onnxruntime",
+      "version": "1.32.0"
+    },
+    {
+      "assets": [],
+      "id": "semantic-candidate",
+      "kind": "hf",
+      "repo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+    },
+    {
+      "assets": [],
+      "id": "faster-whisper-candidate",
+      "kind": "hf",
+      "repo": "Systran/faster-whisper-tiny"
+    },
+    {
+      "id": "checkout-action",
+      "kind": "github_release",
+      "repo": "actions/checkout",
+      "version": "v7.0.1"
+    },
+    {
+      "id": "specialized-acoustic",
+      "kind": "manual",
+      "reason": "Publisher limits use to dataset filtering; custom code; default threshold misses about half of explicit clips on publisher evaluation; no approved independent calibration. Do not download or execute; no authorization based on this model."
+    },
+    {
+      "id": "native-transitive-sbom",
+      "kind": "manual",
+      "reason": "Resolve exact platform lock, bundled codec/libjpeg/libtiff/OpenSSL/native transitive versions and CVEs"
+    },
+    {
+      "id": "protection-code",
+      "kind": "manual",
+      "reason": "Run original F1-F10, release gates, policy equivalence, real installed browser and performance tests for every candidate"
+    },
+    {
+      "id": "license-and-provenance",
+      "kind": "manual",
+      "reason": "Review model/corpus exact license and publisher revision/hash before staging"
+    },
+    {
+      "id": "Brotli",
+      "kind": "github_release",
+      "repo": "google/brotli",
+      "version": "v1.2.0"
+    },
+    {
+      "id": "Pillow",
+      "kind": "github_release",
+      "repo": "python-pillow/Pillow",
+      "version": "13.0.0"
+    },
+    {
+      "id": "OpenCV",
+      "kind": "github_release",
+      "repo": "opencv/opencv-python",
+      "version": "5.1.0.95"
+    },
+    {
+      "id": "Node.js",
+      "kind": "github_release",
+      "repo": "nodejs/node",
+      "version": "v22.16.0"
+    }
+  ]
+}

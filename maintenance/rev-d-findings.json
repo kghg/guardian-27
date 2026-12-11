@@ -1,0 +1,28 @@
+{
+  "pillow": {
+    "status": "CANDIDATE_NOT_RELEASE_APPROVED",
+    "version": "13.0.0",
+    "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+    "source": "https://pypi.org/project/pillow/13.0.0/",
+    "known_remaining_native_advisory": "CVE-2026-111497",
+    "native_brotli": "1.2.0",
+    "issue": "https://github.com/python-pillow/Pillow/issues/10337"
+  },
+  "acoustic": {
+    "status": "BLOCKED",
+    "candidate": "laion/audio-data-filter",
+    "source": "https://huggingface.co/laion/audio-data-filter",
+    "reason": "Publisher limits use to dataset filtering; custom code; default threshold misses about half of explicit clips on publisher evaluation; no approved independent calibration. Do not download or execute; no authorization based on this model."
+  },
+  "isolation": {
+    "status": "PARTIAL",
+    "guardian": "required-mode encoder command added; bubblewrap not installed; in-process codecs and native ML not isolated",
+    "basar": "native device validation unavailable"
+  },
+  "dependency_review": {
+    "status": "PARTIAL",
+    "opencv_report": "https://github.com/opencv/opencv-python/issues/1212",
+    "protobuf_advisory": "https://github.com/advisories/GHSA-7gcm-g887-7qv7",
+    "note": "Specific protobuf advisory range does not include 6.33.6; not a clean bill of health."
+  }
+}

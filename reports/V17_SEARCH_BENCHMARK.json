@@ -1,0 +1,26 @@
+{
+  "scope": "Node local matcher only; 300 measurements per group; selected synthetic nonpersonal cases; not browser/device latency or general performance",
+  "groups": {
+    "neutral": {
+      "n": 300,
+      "p50": 0.0906659999999988,
+      "p95": 0.15975999999999146,
+      "p99": 0.26813200000000137,
+      "max": 0.864136000000002
+    },
+    "aliases": {
+      "n": 300,
+      "p50": 0.0026540000000068176,
+      "p95": 0.002944999999996867,
+      "p99": 0.005798999999996113,
+      "max": 0.13529300000000433
+    },
+    "nested": {
+      "n": 300,
+      "p50": 0.07264899999999841,
+      "p95": 0.14432600000000662,
+      "p99": 0.20604899999999304,
+      "max": 0.2595590000000101
+    }
+  }
+}

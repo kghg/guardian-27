@@ -1,0 +1,13 @@
+{
+  "name": "nudenet",
+  "version": "3.4.2",
+  "license": "MIT (PyPI package metadata; review weight rights separately)",
+  "source": "https://pypi.org/project/nudenet/3.4.2/",
+  "wheel": "nudenet-3.4.2-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/1c/ee/1aa02d44ba958cc77e16ff1e41a0aac5e721037db7bf62b9c9d124917f87/nudenet-3.4.2-py3-none-any.whl",
+  "sha256": "5937dbd84e5d8e5de038f08ffea5a1bb50a08475776bf2b4795914ce0eaf0331",
+  "verified_download": true,
+  "metadata_checked": "2026-12-05",
+  "metadata_evidence": "PyPI release file details, size 10.6 MB, SHA-256 matched",
+  "verification_note": "User supplied exact official wheel; SHA-256 checked and weight extracted; real inference requires runtime."
+}

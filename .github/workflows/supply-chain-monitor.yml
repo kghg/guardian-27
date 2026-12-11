@@ -1,0 +1,46 @@
+name: Development supply-chain monitor
+'on':
+  schedule:
+    - cron: '23 2 * * *'
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supply-chain-monitor
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Offline updater tests
+        run: python3 maintenance/test_monitor.py
+      - name: Inventory bundled native dependencies (offline)
+        run: python3 maintenance/native_inventory.py . > "$RUNNER_TEMP/native-inventory.json"
+      - name: Review public metadata
+        shell: bash
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          mode=daily
+          if [[ "$SCHEDULE" == '43 3 * * 1' || "$EVENT_NAME" == workflow_dispatch ]]; then mode=weekly; fi
+          set +e
+          python3 maintenance/monitor.py --mode "$mode" --online > "$RUNNER_TEMP/dependency-review.json"
+          rc=$?
+          set -e
+          # JSON in code fence prevents remote metadata from becoming workflow instructions.
+          {
+            echo '### Review-only update monitor'
+            echo '```json'
+            cat "$RUNNER_TEMP/dependency-review.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - name: Weekly or manual release integrity check
+        if: ${{ always() && (github.event.schedule == '43 3 * * 1' || github.event_name == 'workflow_dispatch') }}
+        run: python3 maintenance/monitor.py --mode integrity

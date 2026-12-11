@@ -1,0 +1,10 @@
+{
+  "before": {
+    "median_ms": 0.8917499999938627,
+    "peak_python_bytes": 1843395
+  },
+  "after": {
+    "median_ms": 0.8080090000248674,
+    "peak_python_bytes": 674
+  }
+}

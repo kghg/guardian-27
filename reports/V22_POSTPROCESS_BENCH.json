@@ -1,0 +1,83 @@
+{
+  "scope": "synthetic postprocessing only; exact candidate outputs compared; not inference or E2E",
+  "results": [
+    {
+      "resolution": 320,
+      "candidate_columns": 0,
+      "iterations": 50,
+      "old": {
+        "median_ms": 4.310232,
+        "p95_ms": 7.89386565
+      },
+      "new": {
+        "median_ms": 0.0082675,
+        "p95_ms": 0.011904699999999992
+      }
+    },
+    {
+      "resolution": 320,
+      "candidate_columns": 16,
+      "iterations": 50,
+      "old": {
+        "median_ms": 4.398521000000001,
+        "p95_ms": 5.020091749999999
+      },
+      "new": {
+        "median_ms": 0.106601,
+        "p95_ms": 0.1336827
+      }
+    },
+    {
+      "resolution": 320,
+      "candidate_columns": 100,
+      "iterations": 50,
+      "old": {
+        "median_ms": 4.848866,
+        "p95_ms": 5.3636802999999995
+      },
+      "new": {
+        "median_ms": 1.149235,
+        "p95_ms": 1.1986004
+      }
+    },
+    {
+      "resolution": 640,
+      "candidate_columns": 0,
+      "iterations": 50,
+      "old": {
+        "median_ms": 17.8499695,
+        "p95_ms": 21.638289099999994
+      },
+      "new": {
+        "median_ms": 0.020361,
+        "p95_ms": 0.03362569999999995
+      }
+    },
+    {
+      "resolution": 640,
+      "candidate_columns": 16,
+      "iterations": 50,
+      "old": {
+        "median_ms": 17.835383,
+        "p95_ms": 32.09991159999999
+      },
+      "new": {
+        "median_ms": 0.12903399999999998,
+        "p95_ms": 0.18028924999999996
+      }
+    },
+    {
+      "resolution": 640,
+      "candidate_columns": 100,
+      "iterations": 50,
+      "old": {
+        "median_ms": 18.047293,
+        "p95_ms": 31.009470849999996
+      },
+      "new": {
+        "median_ms": 1.0920990000000002,
+        "p95_ms": 1.15735085
+      }
+    }
+  ]
+}

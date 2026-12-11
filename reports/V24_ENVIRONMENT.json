@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cryptography": "51.0.1",
+  "cffi": "2.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "onnxruntime": "1.23.2",
+  "crypto_path": "lib/python3.13/site-packages/cryptography/__init__.py",
+  "method": "separate installed wheel overlay with existing dependencies; not clean full lock"
+}

@@ -1,0 +1,4 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+cold ms 181.1
+warm ms median/max 15.64 21.5
+PASS verified signal gate local inference, non-silent remains unknown without acoustic model

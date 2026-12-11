@@ -1,0 +1,154 @@
+6 adapter contracts PASS
+PASS trusted options sender; site/content script and other extension denied
+PASS enrollment, salted PBKDF2, no plaintext, rate limits, recovery, config authorization, fixed video, cooldown, cancellation, expiry, re-enable, legacy migration
+PASS: approval cannot be reused for a different downgrade
+PASS simulated DOM, real SHA-256, approved bytes only, tamper rejected, stop
+PASS all source terms, variants, neutral controls, fixed target, tampered storage, disabled general protection, stale navigation; no network
+TAP version 13
+# Subtest: personal topic rules also apply to cultural contexts without NSFW classification
+ok 1 - personal topic rules also apply to cultural contexts without NSFW classification
+  ---
+  duration_ms: 0.778886
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6.811069
+9 portable policy vectors passed
+PASS: broker denies ALL external media refetch even if stale settings opt in; local endpoint; data URL; no credentials/referrer
+PASS local-only redirect, fixed destination, stale navigation ignored
+PASS known and generic search routes, canonical destination validation
+nested checks: 2610
+1000 neutral evaluations ms: 106
+TAP version 13
+# Subtest: mandatory data and 919 direct matches remain intact
+ok 1 - mandatory data and 919 direct matches remain intact
+  ---
+  duration_ms: 53.407379
+  type: 'test'
+  ...
+# Subtest: all 919 entries: 5 transformations each (4595 checks)
+ok 2 - all 919 entries: 5 transformations each (4595 checks)
+  ---
+  duration_ms: 279.258476
+  type: 'test'
+  ...
+# Subtest: bounded composed encodings and normalization
+ok 3 - bounded composed encodings and normalization
+  ---
+  duration_ms: 920.877737
+  type: 'test'
+  ...
+# Subtest: Unicode ignorable and transposition guards
+ok 4 - Unicode ignorable and transposition guards
+  ---
+  duration_ms: 1.142656
+  type: 'test'
+  ...
+# Subtest: limits and URL scope
+ok 5 - limits and URL scope
+  ---
+  duration_ms: 2.055145
+  type: 'test'
+  ...
+# Subtest: benign controls and resource boundary
+ok 6 - benign controls and resource boundary
+  ---
+  duration_ms: 112.076105
+  type: 'test'
+  ...
+# Subtest: real manifest references shared assets and privacy contract
+ok 7 - real manifest references shared assets and privacy contract
+  ---
+  duration_ms: 1.979921
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1379.901011
+TAP version 13
+# Subtest: reviewed aliases and ICU table loaded in actual matcher
+ok 1 - reviewed aliases and ICU table loaded in actual matcher
+  ---
+  duration_ms: 40.226247
+  type: 'test'
+  ...
+# Subtest: normal controls and unrelated Arabic remain permitted
+ok 2 - normal controls and unrelated Arabic remain permitted
+  ---
+  duration_ms: 4.430664
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.637856
+TAP version 13
+# Subtest: bounded recognized URL query and prototype-safe route
+ok 1 - bounded recognized URL query and prototype-safe route
+  ---
+  duration_ms: 7.451006
+  type: 'test'
+  ...
+# Subtest: matcher failure holds recognized search and does not publish partial initialization
+ok 2 - matcher failure holds recognized search and does not publish partial initialization
+  ---
+  duration_ms: 3.392705
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.136918
+PASS 12 texts / 1 encrypted broker call, stale batch rejected (mock IPC)
+normalization rows: 20034
+TAP version 13
+# Subtest: all official mappings exact in runtime
+ok 1 - all official mappings exact in runtime
+  ---
+  duration_ms: 20.053032
+  type: 'test'
+  ...
+# Subtest: Unicode 17 NFD official normalization conformance vectors
+ok 2 - Unicode 17 NFD official normalization conformance vectors
+  ---
+  duration_ms: 168.505469
+  type: 'test'
+  ...
+# Subtest: internal skeleton examples and default ignorable
+ok 3 - internal skeleton examples and default ignorable
+  ---
+  duration_ms: 31.514808
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.959847

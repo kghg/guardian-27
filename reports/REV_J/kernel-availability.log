@@ -1,0 +1,8 @@
+uid=1000
+landlock ABI query: -1 errno=38
+Bubblewrap: None
+unshare result: unshare: unshare failed: Invalid argument
+
+acceptance rc=2
+{"status": "NOT_RUN", "reason": "reviewed rootfs or Bubblewrap unavailable"}
+

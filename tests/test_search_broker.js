@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const ev={addListener(){}};let calls=[],updates=[],current='https://www.google.com/search?q=neutral+sentinel',pending=null;
+const storage={redirectTerms:['neutral sentinel'],redirectVideo:'https://youtu.be/abcdefghijk?si=private',token:'test'};
+const chrome={storage:{local:{setAccessLevel:async()=>{},get:async()=>storage},onChanged:ev},runtime:{onMessage:ev,getURL:p=>'chrome-extension://test/'+p},webNavigation:{onCommitted:ev,onHistoryStateUpdated:ev},tabs:{onRemoved:ev,get:async()=>({url:current}),update:async(id,x)=>updates.push(x.url)},alarms:{create(){},onAlarm:ev}};
+const ctx=vm.createContext({URL,Uint8Array,AbortSignal,chrome,fetch:async(u,o)=>{calls.push([u,JSON.parse(o.body)]);return {ok:true,json:async()=>{if(pending)await pending;return {decision:u.endsWith('/search-redirect')?'redirect':'allow',policy_id:'test'};}};}});
+ctx.GuardianIPC={request:async(base,token,path,body)=>{calls.push([base+path,body]);if(pending)await pending;return {decision:path.endsWith('/search-redirect')?'redirect':'allow',policy_id:'test'};}};
+vm.runInContext(fs.readFileSync('extension/search_routes.js','utf8'),ctx);vm.runInContext(fs.readFileSync('extension/background.js','utf8'),ctx);
+(async()=>{const run=(s)=>vm.runInContext(s,ctx);await run(`navCheck({tabId:1,frameId:0,url:${JSON.stringify(current)}})`);assert.deepEqual(updates,['https://www.youtube.com/watch?v=abcdefghijk']);assert.equal(calls.length,1);assert.equal(calls[0][0],'http://127.0.0.1:8765/check/search-redirect');assert.equal(calls[0][1].query,'neutral sentinel');
+updates=[];let resolve;pending=new Promise(r=>resolve=r);const old=run(`navCheck({tabId:1,frameId:0,url:${JSON.stringify(current)}})`);await new Promise(r=>setImmediate(r));current='https://example.invalid/';resolve();pending=null;await old;assert.equal(updates.length,0);
+console.log('PASS local-only redirect, fixed destination, stale navigation ignored');})().catch(e=>{console.error(e);process.exitCode=1});

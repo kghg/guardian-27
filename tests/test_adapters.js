@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict');const a=require('../extension/adapters.js');
+assert.equal(a.get('www.reddit.com').name,'reddit');assert.equal(a.get('x.com').name,'x');assert.equal(a.get('mobile.twitter.com').name,'x');assert.equal(a.get('notreddit.com').name,'generic');assert.equal(a.get('x.com.example.test').name,'generic');assert(a.get('x.com').unit.endsWith(',article'));console.log('6 adapter contracts PASS');

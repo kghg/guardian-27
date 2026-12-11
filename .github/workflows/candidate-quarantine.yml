@@ -1,0 +1,46 @@
+name: Development candidate quarantine
+'on':
+  schedule:
+    - cron: '31 4 * * *'
+    - cron: '51 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: candidate-quarantine
+  cancel-in-progress: false
+jobs:
+  candidate-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # inherited from supply-chain monitor
+        with:
+          persist-credentials: false
+      - name: Offline quarantine tests
+        run: python3 -S maintenance/test_candidate_quarantine.py
+      - name: Discover or quarantine public candidate files
+        shell: bash
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$SCHEDULE" == '51 5 * * 1' || "$EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--weekly --download)
+          fi
+          out="$RUNNER_TEMP/candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          set +e
+          timeout 720 python3 -S maintenance/candidate_quarantine.py --online --output "$out" "${args[@]}"
+          rc=$?
+          set -e
+          if [[ -f "$out/report.json" ]]; then
+            {
+              echo '### Candidate quarantine — never production approval'
+              echo '```json'
+              cat "$out/report.json"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"

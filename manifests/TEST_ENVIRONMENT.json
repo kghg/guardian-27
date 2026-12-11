@@ -1,0 +1,20 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "observed_packages": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "opencv-python": "4.13.0.92",
+    "opencv-python-headless": "4.13.0.92",
+    "pillow": "12.3.0",
+    "pytesseract": "0.3.13",
+    "nudenet": "NOT INSTALLED",
+    "cryptography": "46.0.4",
+    "transformers": "NOT INSTALLED",
+    "torch": "2.10.0+cpu",
+    "faster-whisper": "NOT INSTALLED",
+    "playwright": "1.57.0"
+  },
+  "note": "Observed test environment only, not an audited lock or full SBOM."
+}

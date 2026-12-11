@@ -1,0 +1,12 @@
+exit=1; home_created=False
+Traceback (most recent call last):
+  File [35m"/mnt/data/rev_l_guardian/tools/install_local.py"[0m, line [35m42[0m, in [35m<module>[0m
+    if __name__=='__main__':[31mmain[0m[1;31m()[0m
+                            [31m~~~~[0m[1;31m^^[0m
+  File [35m"/mnt/data/rev_l_guardian/tools/install_local.py"[0m, line [35m15[0m, in [35mmain[0m
+    [31m_security.reject_known_affected[0m[1;31m(lock,a.wheel_dir)[0m
+    [31m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/mnt/data/rev_l_guardian/maintenance/wheel_security.py"[0m, line [35m82[0m, in [35mreject_known_affected[0m
+    if BROKEN_HASH in hashes:[1;31mraise ValueError("CVE-2026-111497: affected Pillow wheel is quarantined; use a verified corrected artifact")[0m
+                             [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mValueError[0m: [35mCVE-2026-111497: affected Pillow wheel is quarantined; use a verified corrected artifact[0m

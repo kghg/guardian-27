@@ -1,0 +1,13 @@
+# Guardian 9.0 — Locked search policy / Rules-Only
+
+Scope: Chrome MV3 source and local tests, not native apps or live deployment. Release candidate for independent validation of the new search feature only; full production acceptance remains PARTIAL.
+
+- Original attached PDF preserved byte-for-byte; glyph-level Arabic reconstruction produced 2,348 records including duplicates, 919 distinct strings. All distinct strings match in portable JS. Code keyword-set counts cross-checked against existing source where corresponding sets exist. Full visual review by an independent Arabic reader NOT RUN. Source provenance per record. Guide examples included; prose/code syntax not indiscriminately turned into rules.
+- Fixed target `https://www.youtube.com/shorts/HLHFiUS-UGM`, no tracking query. The policy is independent of writable browser settings, general enable switch and server availability. Local submit capture and post-navigation fallback. 400 native rules tested as patterns (4,595 exact literal URL cases); actual Chrome DNR admission/execution NOT RUN.
+- Local real Chromium DOM fixture with mocked transport passed click, Enter, neutral search, no typing redirect, and password exclusion. Initial navigation to fixture domain was blocked by environment; local set_content test uses protocol guard bypass only in fixture. Real Reddit/X/YouTube, installed-extension network traffic, playback, pre-request enforcement and browser suggestion traffic NOT RUN.
+- Benchmark 1,000 warm calls on two repeated fixture queries: P50 0.0539 ms; P95 0.11429 ms; P99 0.205375 ms. Cold first call ~19.796 ms. No claims about real browsing or battery; DNR overhead not measured.
+- 27 verification groups PASS; four target-environment/model/performance groups NOT RUN (see V9_VERIFICATION.json). Older reports are historical.
+- The exact search destination video has not been viewed/verified. Strict mode can still hide its player; no blanket exception was added. Broad custom search terms may redirect benign searches, per owner instruction; not classifications of sexual content. Native apps, unidentified forms and oversized queries remain coverage gaps.
+- SHA-256 integrity manifest checked offline. Does not prevent an authorized device owner from replacing code or uninstalling; managed deployment and trusted signed package needed. No system policies changed.
+
+G1 PARTIAL, G2 PARTIAL, G3 PARTIAL, G4 N/A for rules-only AI accuracy (rule accuracy NOT RUN), G5/G5+/G5++ PARTIAL/NOT RUN, G6 PARTIAL, G7 PARTIAL, G8 PASS for available groups only, G9 PASS after archive validation. Full 43-section historical requirements remain tracked; no claim that native ports/AI or all production gates are finished.

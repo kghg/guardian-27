@@ -1,0 +1,10 @@
+{
+  "name": "NudeNet-320n-640m",
+  "version": "3.4-weights+3.4.2-runtime",
+  "source": "https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights",
+  "license": "ONNX embedded metadata: AGPL-3.0; package MIT separate; weight redistribution rights require independent review",
+  "files": {
+    "320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "640m.onnx": "04fe3d77980780c1f8297dc6d7f942fd5b3abe6942a188f742a85241e4f634eb"
+  }
+}

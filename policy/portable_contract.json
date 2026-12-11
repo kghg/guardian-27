@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "source": "source_records.json",
+  "source_record_count": 2348,
+  "distinct_terms": 919,
+  "mandatory": true,
+  "decision_contract": {
+    "input": "explicit search query, local only",
+    "match": "redirect",
+    "destination": "https://www.youtube.com/shorts/HLHFiUS-UGM",
+    "no_match": "continue with existing policy",
+    "limit_or_unsupported": "report coverage limitation, do not claim protected"
+  },
+  "invariants": [
+    "ordinary settings cannot change baseline or destination",
+    "preserve every source record including duplicates",
+    "match source terms and bounded obfuscation variants locally",
+    "do not log or forward search query to destination",
+    "do not inspect passwords or unrelated typing",
+    "enforce before submit when platform permits",
+    "keep existing protection policy separate",
+    "validate platform-specific scope and performance before claiming support"
+  ]
+}

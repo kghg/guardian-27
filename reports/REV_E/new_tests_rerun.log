@@ -1,0 +1,11 @@
+test_clip_pre_admission (test_rev_e.RevE.test_clip_pre_admission) ... ok
+test_decoder_symlink (test_rev_e.RevE.test_decoder_symlink) ... ok
+test_domains (test_rev_e.RevE.test_domains) ... ok
+test_hash_equivalence_and_frame_bounds (test_rev_e.RevE.test_hash_equivalence_and_frame_bounds) ... ok
+test_signal_gate_lazy_and_non_authorizing (test_rev_e.RevE.test_signal_gate_lazy_and_non_authorizing) ... ok
+test_speech_block_not_weakened (test_rev_e.RevE.test_speech_block_not_weakened) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.391s
+
+OK

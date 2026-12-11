@@ -1,0 +1,10 @@
+{
+  "name": "ai_edge_litert-2.4.1-cp313-cp313-manylinux_2_27_x86_64.whl",
+  "bytes": 21128416,
+  "sha256": "2cc6f0f2bb17e45c169c074d9e20a76b2c9f537ac3c865a995ef169a711d45b8",
+  "publisher_checksum_source": "https://pypi.org/project/ai-edge-litert/2.4.1/",
+  "wheel_record_entries": 106,
+  "verified_hashed_entries": 105,
+  "production_activation": false,
+  "purpose": "Linux diagnostics only"
+}

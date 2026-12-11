@@ -1,0 +1,1 @@
+PASS full lossless table equivalence; ASCII query does not expand ICU table

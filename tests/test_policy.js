@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const {decide}=require('../contracts/policy.js');const cases=require('../contracts/policy_cases.json');for(const x of cases)assert.equal(decide(x.required,x.evidence),x.expected);console.log(`${cases.length} portable policy vectors passed`);

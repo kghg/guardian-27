@@ -1,0 +1,437 @@
+{
+  "status": "INCOMPLETE_SECURITY_REVIEW",
+  "wheels": [
+    {
+      "path": "models/audio-candidate/ai_edge_litert-2.4.1-cp313-cp313-manylinux_2_27_x86_64.whl",
+      "name": "ai-edge-litert",
+      "version": "2.4.1",
+      "sha256": "2cc6f0f2bb17e45c169c074d9e20a76b2c9f537ac3c865a995ef169a711d45b8",
+      "record_files": 105,
+      "requires_dist": [
+        "backports.strenum",
+        "flatbuffers",
+        "numpy>=1.23.2",
+        "tqdm",
+        "typing-extensions",
+        "protobuf",
+        "ml_dtypes",
+        "ai-edge-litert-sdk-intel-nightly; extra == \"npu-intel\"",
+        "ai-edge-litert-sdk-intel-nightly; extra == \"npu-sdk\"",
+        "ai-edge-litert-sdk-qualcomm~=0.2.0; (sys_platform != \"win32\" or platform_machine != \"ARM64\") and extra == \"npu-sdk\"",
+        "ai-edge-litert-sdk-qualcomm>=2.4.0; (sys_platform == \"win32\" and platform_machine == \"ARM64\") and extra == \"npu-sdk\"",
+        "ai-edge-litert-sdk-mediatek~=0.2.0; extra == \"npu-sdk\"",
+        "lark; extra == \"model-utils\"",
+        "xdsl==0.28.0; extra == \"model-utils\""
+      ],
+      "native": [
+        {
+          "path": "ai_edge_litert/_pywrap_analyzer_wrapper.so",
+          "sha256": "20691497120071b918921521c121ab3fe1079f09c0e0de3672868ac9a22692b6",
+          "bytes": 3808
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_litert_compiled_model_wrapper.so",
+          "sha256": "2166333b33d34a5c8f0d08f135688f765edf7281acfabce2cb534cdd956ba010",
+          "bytes": 3832
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_litert_converter.so",
+          "sha256": "58e77bee50e68646a366ac46b37b9dd6b1c78f04bd9a71e25e4bd07a409f3898",
+          "bytes": 3792
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_litert_environment_wrapper.so",
+          "sha256": "a44e6deb73b44603790df13c52b4677e961919ba0f0d2d5942e4de6a933f7e23",
+          "bytes": 3832
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_litert_interpreter_wrapper.so",
+          "sha256": "b8436ca29c4c38c551e44624267c072027daef310f2709ea2908c53d8559d953",
+          "bytes": 3848
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_litert_model.so",
+          "sha256": "001e8c41ca1c293f9765a9a78a6bfbd2884cead265377709306fd6120a11115c",
+          "bytes": 3768
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_litert_tensor_buffer_wrapper.so",
+          "sha256": "c58b4cbf399c522a90dd0b7fec214fe9d6191afd6611e5c074649b204fc15a6b",
+          "bytes": 3832
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_modify_model_interface.so",
+          "sha256": "8865f5d4fa8bac0cfcc5d594340ffc00760a037e2ce3cf55a5e0cfdf0dcb0440",
+          "bytes": 3856
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_string_util.so",
+          "sha256": "ae7ca712c85a2fa9f57813e33f4508568d629551cdd70d724af15bbdc487023b",
+          "bytes": 3784
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_tensorflow_lite_calibration_wrapper.so",
+          "sha256": "15836b9d3ff7f6d994e51ab5ed3af4188e48790f8389688d57736a20b7ff7a81",
+          "bytes": 3896
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_tensorflow_lite_metrics_wrapper.so",
+          "sha256": "02fa75ee1d1c49bb5adf014487a4a3eebee7a3955a51a20c52ab711671abea67",
+          "bytes": 3872
+        },
+        {
+          "path": "ai_edge_litert/_pywrap_tfl_calibration.so",
+          "sha256": "d833b35208fded04eb229ab5770f74c87a4316f75efa8b8ff5332053c381b049",
+          "bytes": 3760
+        },
+        {
+          "path": "ai_edge_litert/format_converter_wrapper_pybind11.so",
+          "sha256": "ec0a8629415c244446da395a6271eb97bca08435069f3883f2ce99d0aa70455f",
+          "bytes": 3872
+        },
+        {
+          "path": "ai_edge_litert/libLiteRt.so",
+          "sha256": "adb69308d4b2ff5d3116b3b7dd738802de3144f460dae2afb17790f031e24f0e",
+          "bytes": 8658680
+        },
+        {
+          "path": "ai_edge_litert/libLiteRtWebGpuAccelerator.so",
+          "sha256": "c4343e7fa26a382432a48add27339f7a4b5d30502b3cca65a474bf6bcfc22d1e",
+          "bytes": 17353968
+        },
+        {
+          "path": "ai_edge_litert/libpywrap_litert_common.so",
+          "sha256": "3b3e5bb1bae497ef9f9c28856dc8e9aa8250c9f727ca485291dc6892b12a331d",
+          "bytes": 14580432
+        },
+        {
+          "path": "ai_edge_litert/pywrap_genai_ops.so",
+          "sha256": "64587e6ef2fb32044e2eba43ceb15c1cadf10bf6f0a8ba6013f1317ad5e592b9",
+          "bytes": 3792
+        },
+        {
+          "path": "ai_edge_litert/vendors/google_tensor/compiler/libLiteRtCompilerPlugin_google_tensor.so",
+          "sha256": "2078d7adbc8384d9e6cfd8d266de28b3a572a57f5aa4f95208edfcb89bfa5953",
+          "bytes": 2572648
+        },
+        {
+          "path": "ai_edge_litert/vendors/intel_openvino/compiler/libLiteRtCompilerPlugin_IntelOpenvino.so",
+          "sha256": "a6aa13ae095c8433ad6e1465cec0e4682018a72e5f58d7889a98561a3a5dc47b",
+          "bytes": 783408
+        },
+        {
+          "path": "ai_edge_litert/vendors/intel_openvino/dispatch/libLiteRtDispatch_IntelOpenvino.so",
+          "sha256": "77e232b0ac2518d6c4cd989faba4bd4f7aa7d805e1d61bfd32bdffb19d4b2516",
+          "bytes": 329032
+        },
+        {
+          "path": "ai_edge_litert/vendors/mediatek/compiler/libLiteRtCompilerPlugin_MediaTek.so",
+          "sha256": "a75bda6c36e3b0e93d346056e5a0e80aea7f8acfc3cba343e5134659bbf651fe",
+          "bytes": 503464
+        },
+        {
+          "path": "ai_edge_litert/vendors/qualcomm/compiler/libLiteRtCompilerPlugin_Qualcomm.so",
+          "sha256": "dfbe4d3ee005e4e6f213f982404e03b42d87093763c37db836fcb1cac59c93e6",
+          "bytes": 1273480
+        }
+      ],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/coloredlogs-15.0.1-py2.py3-none-any.whl",
+      "name": "coloredlogs",
+      "version": "15.0.1",
+      "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+      "record_files": 13,
+      "requires_dist": [
+        "humanfriendly (>=9.1)",
+        "capturer (>=2.4) ; extra == 'cron'"
+      ],
+      "native": [],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "sha256": "aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9",
+      "record_files": 120,
+      "requires_dist": [
+        "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+        "cffi>=2.1.1 ; python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+        "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+        "bcrypt>=3.1.5 ; extra == 'ssh'"
+      ],
+      "native": [
+        {
+          "path": "cryptography/hazmat/bindings/_rust.abi3.so",
+          "sha256": "1de0c3cb586aab379f6576df75f3854a703cc714628315470e03a304ad56e6b5",
+          "bytes": 14793312
+        }
+      ],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/flatbuffers-25.9.23-py2.py3-none-any.whl",
+      "name": "flatbuffers",
+      "version": "25.9.23",
+      "sha256": "255538574d6cb6d0a79a17ec8bc0d30985913b87513a01cce8bcdb6b4c44d0e2",
+      "record_files": 14,
+      "requires_dist": [],
+      "native": [],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/humanfriendly-10.0-py2.py3-none-any.whl",
+      "name": "humanfriendly",
+      "version": "10.0",
+      "sha256": "1697e1a8a8f550fd43c2865cd84542fc175a61dcb779b6fee18cf6b6ccba1477",
+      "record_files": 21,
+      "requires_dist": [
+        "monotonic ; python_version == \"2.7\"",
+        "pyreadline ; sys_platform == \"win32\" and python_version<\"3.8\"",
+        "pyreadline3 ; sys_platform == \"win32\" and python_version>=\"3.8\""
+      ],
+      "native": [],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/nudenet-3.4.2-py3-none-any.whl",
+      "name": "nudenet",
+      "version": "3.4.2",
+      "sha256": "5937dbd84e5d8e5de038f08ffea5a1bb50a08475776bf2b4795914ce0eaf0331",
+      "record_files": 9,
+      "requires_dist": [
+        "numpy",
+        "onnxruntime",
+        "opencv-python-headless"
+      ],
+      "native": [],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/onnxruntime-1.23.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "name": "onnxruntime",
+      "version": "1.23.2",
+      "sha256": "8bace4e0d46480fbeeb7bbe1ffe1f080e6663a42d1086ff95c1551f2d39e7872",
+      "record_files": 319,
+      "requires_dist": [
+        "coloredlogs",
+        "flatbuffers",
+        "numpy>=1.21.6",
+        "packaging",
+        "protobuf",
+        "sympy"
+      ],
+      "native": [
+        {
+          "path": "onnxruntime/capi/libonnxruntime.so.1.23.2",
+          "sha256": "718c3fb0785d5ea06061b92c32ce4ad35be1bd4c71ae6192efe06f1ab21f0f8a",
+          "bytes": 22326072
+        },
+        {
+          "path": "onnxruntime/capi/libonnxruntime_providers_shared.so",
+          "sha256": "086ec1d5388f64153d9c63470d126693db9a182c8ce236d3a1119068471b8a0d",
+          "bytes": 14632
+        },
+        {
+          "path": "onnxruntime/capi/onnxruntime_pybind11_state.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "52d1c5754d9e92894081281931c315323c95c3dd0246264c0b9ffca4b374a979",
+          "bytes": 23264280
+        }
+      ],
+      "findings": []
+    },
+    {
+      "path": "wheelhouse/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "name": "pillow",
+      "version": "13.0.0",
+      "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+      "record_files": 138,
+      "requires_dist": [
+        "furo; extra == \"docs\"",
+        "olefile; extra == \"docs\"",
+        "sphinx>=8.2; extra == \"docs\"",
+        "sphinx-autobuild; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-inline-tabs; extra == \"docs\"",
+        "sphinxext-opengraph; extra == \"docs\"",
+        "olefile; extra == \"fpx\"",
+        "olefile; extra == \"mic\"",
+        "arro3-compute; extra == \"test-arrow\"",
+        "arro3-core; extra == \"test-arrow\"",
+        "nanoarrow; extra == \"test-arrow\"",
+        "pyarrow; extra == \"test-arrow\"",
+        "coverage>=7.4.2; extra == \"tests\"",
+        "defusedxml; extra == \"tests\"",
+        "markdown2; extra == \"tests\"",
+        "olefile; extra == \"tests\"",
+        "packaging; extra == \"tests\"",
+        "psutil; (sys_platform == \"linux\" or sys_platform == \"darwin\") and extra == \"tests\"",
+        "pytest; extra == \"tests\"",
+        "pytest-cov; extra == \"tests\"",
+        "pytest-timeout; extra == \"tests\"",
+        "pytest-xdist; extra == \"tests\"",
+        "setuptools; extra == \"tests\"",
+        "trove-classifiers>=2024.10.12; extra == \"tests\"",
+        "defusedxml; extra == \"xmp\""
+      ],
+      "native": [
+        {
+          "path": "PIL/_avif.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "f1426a708f1a8bb0d628699273aa6880f59ada4cce51c18402b172c1981b4c1c",
+          "bytes": 97873
+        },
+        {
+          "path": "PIL/_imaging.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "aa20bb5fab466c4db237ad073a363318709a4b6f4bde820f64504b0af6ed0f7c",
+          "bytes": 3481969
+        },
+        {
+          "path": "PIL/_imagingcms.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "3d778f43bc8ee2b228b3873b9755a2b13a8bd0d51f43fb0d7ef8f61b6ce551bb",
+          "bytes": 163721
+        },
+        {
+          "path": "PIL/_imagingft.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "ce658b476c3173b41ea8953830f55de41932dc5eaa1704c14e34a4f255788626",
+          "bytes": 345257
+        },
+        {
+          "path": "PIL/_imagingmath.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "cf21beac4c82e19474e429889201d9febb8688bd4e88795134b3600d04dbe2e8",
+          "bytes": 142344
+        },
+        {
+          "path": "PIL/_imagingmorph.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "9d16da72ab9057ab22295f692d6a2c36bd67a7ab35b8225e1c9ed99bad9b9222",
+          "bytes": 39424
+        },
+        {
+          "path": "PIL/_imagingtk.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "e008ad389b405e5be3815a4d141c3e4bc34a442ff09d47f48c0e094a49e25ffe",
+          "bytes": 47296
+        },
+        {
+          "path": "PIL/_webp.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "482648d1e6b1dd76dec2d605fd96b91af419a4d6d7059d96085294b2da0e9c61",
+          "bytes": 106505
+        },
+        {
+          "path": "pillow.libs/libXau-154567c4.so.6.0.0",
+          "sha256": "8b5a93469805d3550471766696d4755f05bc6ca0587f22c03037ca7d12545c8b",
+          "bytes": 2100545
+        },
+        {
+          "path": "pillow.libs/libavif-c6062d5f.so.16.4.2",
+          "sha256": "d12ec0b696860b292114b130ecac6082fc75c198c1b4fa57b26089e9b0a7eb6a",
+          "bytes": 4918457
+        },
+        {
+          "path": "pillow.libs/libbrotlicommon-53534446.so.1.2.0",
+          "sha256": "72c1ab487e4bd44c906336747bf1926cbf5f164f9d05e0b4fd18b7d8d113b7fe",
+          "bytes": 146089
+        },
+        {
+          "path": "pillow.libs/libbrotlidec-7e5462ba.so.1.2.0",
+          "sha256": "1b497acc3d8d8e1fc286088f0c288be7c0c54bf5a8fa94b12b23e54de205d48c",
+          "bytes": 68105
+        },
+        {
+          "path": "pillow.libs/libfreetype-57f805ba.so.6.20.6",
+          "sha256": "5be086dea47fd1c3fadd431ee79fe0b5e5a0c6c38e78f1db55cf2dad17dea430",
+          "bytes": 1179825
+        },
+        {
+          "path": "pillow.libs/libharfbuzz-fb49c9fc.so.0.61450.0",
+          "sha256": "4a30b9e3a12a72691b70b14945f3e8adaa8c2bc191bd8b706aae6ed0f0fa9fc0",
+          "bytes": 1529553
+        },
+        {
+          "path": "pillow.libs/libjpeg-6dc8d115.so.62.4.0",
+          "sha256": "cc04bc42fd6296e81d24d13955fb95bd829624f6c74105eaf4a7fcf2ce42e048",
+          "bytes": 859489
+        },
+        {
+          "path": "pillow.libs/liblcms2-88eaba2f.so.2.0.19",
+          "sha256": "4cf9f69016c7804bcb4fa56f5bbc55640cb1b7196ac7b93ba29ed9df9bd9ff4d",
+          "bytes": 422689
+        },
+        {
+          "path": "pillow.libs/liblzma-de26b416.so.5.8.4",
+          "sha256": "ab4d2f260d6777088cc4bd96ce4997a5199d20b94e146a764b02c37d42477ce9",
+          "bytes": 202625
+        },
+        {
+          "path": "pillow.libs/libopenjp2-e530e1bf.so.2.5.4",
+          "sha256": "eea7a2058e0f2084d41ba88c561bddc866bd38e74f76b5ca4fccb965e2fb1c24",
+          "bytes": 476905
+        },
+        {
+          "path": "pillow.libs/libpng16-1d1ba958.so.16.58.0",
+          "sha256": "38d5a01026f61afba1bb94698846722840067fc87b2ee9003fe8dcccf1bc155f",
+          "bytes": 226481
+        },
+        {
+          "path": "pillow.libs/libsharpyuv-0066295b.so.0.1.2",
+          "sha256": "8abd5c39ee3b26330288b2e833d4d9b5d4b5ed4c881649057354df17326b6996",
+          "bytes": 47841
+        },
+        {
+          "path": "pillow.libs/libtiff-20b7e810.so.6.3.0",
+          "sha256": "729883f61144533eb3215d405e4daad528a68f89e9a1fccf51e9862819f30020",
+          "bytes": 617449
+        },
+        {
+          "path": "pillow.libs/libwebp-51b0b3f7.so.7.2.0",
+          "sha256": "6a97159a7c36acacb112618eb74720c97bbab4ecc499a8bfeb495dd726285259",
+          "bytes": 745233
+        },
+        {
+          "path": "pillow.libs/libwebpdemux-9fe2abcc.so.2.0.17",
+          "sha256": "5d728787db553c48c74dccd93d2763ec88234850a5f2f821df11483c8d28d2a7",
+          "bytes": 35985
+        },
+        {
+          "path": "pillow.libs/libwebpmux-8fb1c9f6.so.3.1.2",
+          "sha256": "6bdb41f738f088e7420374d67a4a6523cc4786f340d355d2bf4f124dcf3d5820",
+          "bytes": 65921
+        },
+        {
+          "path": "pillow.libs/libxcb-9065bb12.so.1.1.0",
+          "sha256": "f3707868b0b2e78dbdac0994d2977b0ec4303c9c6250f03576b1bd93c42cad63",
+          "bytes": 228569
+        },
+        {
+          "path": "pillow.libs/libzstd-40ad5e7e.so.1.5.7",
+          "sha256": "95a5af7845018639470635243c36b428f90af32b728804af6d951e7fcb08bbea",
+          "bytes": 815025
+        }
+      ],
+      "findings": [
+        "CVE-2026-111497: known affected Pillow reference wheel",
+        "CVE-2026-111497: bundled Brotli version label requires review: pillow.libs/libbrotlicommon-53534446.so.1.2.0",
+        "CVE-2026-111497: bundled Brotli version label requires review: pillow.libs/libbrotlidec-7e5462ba.so.1.2.0"
+      ]
+    }
+  ],
+  "errors": [],
+  "declarations": [
+    {
+      "path": "requirements-models.txt",
+      "sha256": "e3f9343127058f1929e5546363dbf681a9251f9d12b95b90b651b614bbe00859"
+    },
+    {
+      "path": "requirements-rules.txt",
+      "sha256": "88af9186cfb0139ffaa7b71cb1c734bf555dc47e20ac1dd2ba0c63d2a94d2a73"
+    },
+    {
+      "path": "requirements-visual.txt",
+      "sha256": "b05fdc832c215ed9c620c04d6ca2f4388d12c67b7878a0c54527e3d67519f659"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "e3a56d5977d1b6dfe716b9099f0c26eaec4b64911be28ca0d783d6b001426d44"
+    }
+  ]
+}

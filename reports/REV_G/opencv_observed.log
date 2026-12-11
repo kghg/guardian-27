@@ -1,0 +1,6 @@
+4.13.0
+    FFMPEG:                      YES
+      avcodec:                   YES (62.11.100)
+      avformat:                  YES (62.3.100)
+      avutil:                    YES (60.8.100)
+      swscale:                   YES (9.1.100)

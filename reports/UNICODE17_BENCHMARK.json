@@ -1,0 +1,8 @@
+{
+  "operations_per_version": 3000,
+  "baseline_p95_ms": 0.049865,
+  "new_p95_ms": 0.068272,
+  "baseline_p99_ms": 0.141592,
+  "new_p99_ms": 0.144306,
+  "scope": "selected mixed corpus, Node Linux, no device/browser evidence"
+}

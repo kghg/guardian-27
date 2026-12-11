@@ -1,0 +1,16 @@
+......F.....
+======================================================================
+FAIL: test_normalized_python_names (__main__.MonitorTests.test_normalized_python_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rev_e_guardian/maintenance/test_monitor.py", line 31, in test_normalized_python_names
+    self.assertEqual(pkgs[0]["version"],"1.2.3")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '1.2.3'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.006s
+
+FAILED (failures=1)
+
+exit=1

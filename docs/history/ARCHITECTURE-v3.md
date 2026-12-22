@@ -1,6 +1,0 @@
-# معمارية التنفيذ الحالي
-Chrome document_start CSS → content.js (استخراج وحدة Reddit/X، generation، bounded queues) → background.js (حدود الطلب، broker محلي) → server.py (token/Host/Origin/حدود مدخلات) → Guardian (قواعد أو وسائط) → decision → تحقق من revision ثم عرض PNG canonical أو احتجاز. التوجيه URL لاحق للتنقل. البيانات تنتقل عبر loopback؛ لا خادم تصنيف خارجي. جلب CDN محدود وغير مصادق وبدون تحويلات؛ هو طلب إضافي للناشر وليس نقلًا إلى خدمة تصنيف. DOM/CSS ومدخلات الشبكة غير موثوقة. HTML صفحات الويب ليس حد ثقة. تطبيق القرار لا يمثل ضمانًا أمام صفحة متعمدة.
-
-القرارات: allow / block / review / unknown؛ العرض في المسار الصارم يتطلب allow صريحًا. غياب detector/OCR أو تعذر فك الترميز يبقى unknown. لا يُعرض الفيديو بعد عينة. النص الآمن المفصول عن الصور قد يظهر، لكن وحدات نصية متداخلة أو كبيرة قد تبقى محتجزة. الموديل الاختياري القديم غير مُعاير. لا يعد هذا تطبيقًا كاملًا للمواصفات 36–43.
-
-مراجع Chrome الرسمية (تم البحث عنها 2026-12-05): https://developer.chrome.com/docs/extensions/reference/manifest/content-scripts و https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure — تصريح content scripts والتحقق من رسائلها وتجنب جلب عناوين عشوائية. لا تمثل توثيقًا لصحة التطبيق نفسه.

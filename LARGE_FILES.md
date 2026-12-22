@@ -1,18 +1,18 @@
 # Large files (stored as GitHub Release assets)
 
 Guardian 27 Rev N: GitHub rejects files over 100 MB and warns above 50 MB, so every file of 50 MB or more is **not** committed to git.
-They are attached to the release [`v27-rev-n`](https://github.com/kghg/guardian-27/releases/tag/v27-rev-n) of the private repository `kghg/guardian-27`.
+They are attached to the release [`v27-rev-n`](https://github.com/kghg/guardian-27/releases/tag/v27-rev-n) of the repository `kghg/guardian-27`.
 
 > **Rev O (2026-12-11):** no file of 50 MB or more changed between Rev N and Rev O (SHA-256 checked), so Rev O reuses the `v27-rev-n` release assets unchanged and `tools/fetch_large_files.sh` keeps pointing at `v27-rev-n`. New Rev O model files are under 50 MB and are committed in git (e.g. `models/visual-s2/nano-s2.onnx`, 16 MB).
 
 After cloning, restore them with:
 
 ```bash
-gh auth login        # once, if not already logged in (private repo)
+gh auth login        # once, if not already logged in
 bash tools/fetch_large_files.sh
 ```
 
-On Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File tools\fetch_large_files.ps1`
+On Windows, review and run `./tools/fetch_large_files.ps1` in PowerShell under your existing execution policy.
 
 The script downloads each asset with `gh release download`, puts it at its original path and verifies SHA-256.
 Each file's SHA-256 is also listed in the project's own integrity manifests, so `maintenance/monitor.py --mode integrity` checks them too.

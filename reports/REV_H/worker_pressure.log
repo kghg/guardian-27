@@ -1,1 +1,0 @@
-{"generation_requests": 16, "recycle_pass": true, "max_sampled_rss_kib": 162044, "warm_median_ms": 265.76245199976256, "warm_max_ms": 312.55254600000626, "parallel_allow": 1, "parallel_busy": 7, "scope": "synthetic neutral image; real model; RSS sampled after requests, not peak"}

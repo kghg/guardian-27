@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File [35m"/mnt/data/rev_k_guardian/tools/rev_k_live_browser_test.py"[0m, line [35m52[0m, in [35m<module>[0m
-    if __name__=="__main__":[31mmain[0m[1;31m()[0m
-                            [31m~~~~[0m[1;31m^^[0m
-  File [35m"/mnt/data/rev_k_guardian/tools/rev_k_live_browser_test.py"[0m, line [35m14[0m, in [35mmain[0m
-    class H([1;31mhttp[0m.server.BaseHTTPRequestHandler):
-            [1;31m^^^^[0m
-[1;35mUnboundLocalError[0m: [35mcannot access local variable 'http' where it is not associated with a value[0m

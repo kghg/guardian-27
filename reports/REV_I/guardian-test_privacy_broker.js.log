@@ -1,1 +1,0 @@
-PASS: broker denies ALL external media refetch even if stale settings opt in; local endpoint; data URL; no credentials/referrer

@@ -1,7 +1,0 @@
-PASS ordinary form text blocked
-PASS private field value ready
-PASS open shadow blocked
-PASS public attribute blocked
-PASS spaced text blocked
-PASS late shadow blocked
-PASS open shadow search submission cancelled, no query payload

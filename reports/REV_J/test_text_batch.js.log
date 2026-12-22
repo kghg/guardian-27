@@ -1,3 +1,0 @@
-rc=0
-PASS 12 texts / 1 encrypted broker call, stale batch rejected (mock IPC)
-

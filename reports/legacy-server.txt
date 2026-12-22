@@ -1,2 +1,0 @@
-[guardian] كاشف العري غير متاح (No module named 'nudenet') - فحص الوسائط غير متاح
-server tests problems: 0

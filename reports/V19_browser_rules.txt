@@ -1,2 +1,0 @@
-PASS rules-only strict: no media messages, text gate and revision; 4 broker messages (MOCK broker)
-PASS rules-only metadata: no media messages, text gate and revision; 4 broker messages (MOCK broker)

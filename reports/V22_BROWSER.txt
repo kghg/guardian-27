@@ -1,2 +1,0 @@
-PASS browser DOM fixture: private fields excluded and explicit search; protocol gate removed in test-only copy. Mock transport.
-NOT RUN: durable IndexedDB vault browser test; administrator navigation policy

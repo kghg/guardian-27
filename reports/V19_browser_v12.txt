@@ -1,1 +1,0 @@
-PASS strict CSS background/SVG/input gate; explicit reduced-coverage mode restores background; pending transition hides approved media

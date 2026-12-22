@@ -32,7 +32,7 @@ python3 -S tools/check_locked_policy.py
 | Full inventory | Also checks packaged binaries. A fresh clone lacks five [release assets](../LARGE_FILES.md). Verify their individual hashes when restoring them. |
 | Locked policy | Independently compares protected files with [the policy manifest](../policy/integrity.json). At revision `08cdf2d`, 37 paths differed. Review the changes before approving any new hashes. |
 
-A passing source check alone cannot establish release readiness. The maintenance inventory tracks packaging changes. Older inventories and [archived delivery records](history/packages/) refer to their original trees.
+A passing source check alone cannot establish release readiness. The maintenance inventory tracks packaging changes. Previous packaging inventories remain available in Git history.
 
 ## Desktop setup
 
@@ -45,4 +45,4 @@ A passing source check alone cannot establish release readiness. The maintenance
 | 1 · Rules | `~/.guardian/rules.json` | `rules-venv` | [run_rules.py](../run_rules.py) |
 | 2 · Hybrid | `~/.guardian/hybrid.json` | `visual-venv` | [server.py](../server.py) |
 
-For browser integration, review the [manifest](../extension/manifest.json) and [extension guide](../extension/README.md). For mobile porting, check the [platform coverage notes](../platform/README.md). Historical prompts in the root describe past work. Confirm current behavior against the implementation and [tests](../tests/).
+For browser integration, review the [manifest](../extension/manifest.json) and [extension guide](../extension/README.md). For mobile porting, check the [platform coverage notes](../platform/README.md). Confirm current behavior against the implementation and [tests](../tests/).

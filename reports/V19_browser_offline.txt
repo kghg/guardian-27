@@ -1,2 +1,0 @@
-www.reddit.com offline fixture PASS: initial hold, transient busy retry, approved image/video, stale text/image, poster revision, forged marker repair (MOCK broker)
-x.com offline fixture PASS: initial hold, transient busy retry, approved image/video, stale text/image, poster revision, forged marker repair (MOCK broker)

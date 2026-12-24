@@ -1,0 +1,31 @@
+name: False negative
+description: Report a missed block with a harmless stand-in.
+title: '[False negative] '
+body:
+- type: markdown
+  attributes:
+    value: 'This issue is public. For vulnerabilities follow [SECURITY.md](https://github.com/kghg/guardian-27/security/policy) and withhold details.
+
+
+      هذا البلاغ علني. استخدم أمثلة مصطنعة فقط ولا تنشر بيانات خاصة أو تفاصيل ثغرات.'
+- type: textarea
+  id: context
+  attributes:
+    label: Decision context
+    description: Give the commit, OS, browser, mode, language and filtering surface. For video describe the format only.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: Expected protection and observed result
+    description: Describe the category and steps with placeholders. If safe substitution changes the result, say so. Never send actual content, links or media.
+  validations:
+    required: true
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Privacy review
+    options:
+    - label: I excluded private data, real browsing URLs or queries, logs, credentials, explicit material and vulnerability details.
+      required: true

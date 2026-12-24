@@ -1,0 +1,31 @@
+name: False positive
+description: Report safe synthetic content that Guardian blocked.
+title: '[False positive] '
+body:
+- type: markdown
+  attributes:
+    value: 'This issue is public. For vulnerabilities follow [SECURITY.md](https://github.com/kghg/guardian-27/security/policy) and withhold details.
+
+
+      هذا البلاغ علني. استخدم أمثلة مصطنعة فقط ولا تنشر بيانات خاصة أو تفاصيل ثغرات.'
+- type: textarea
+  id: context
+  attributes:
+    label: Decision context
+    description: Give the commit, OS, browser, mode, language and whether this was search, page, domain or media filtering.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: Benign example and unexpected block
+    description: Use a made-up phrase or weather.example. Describe why it should pass, what happened and how to reproduce the decision.
+  validations:
+    required: true
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Privacy review
+    options:
+    - label: I excluded private data, real browsing URLs or queries, logs, credentials, explicit material and vulnerability details.
+      required: true

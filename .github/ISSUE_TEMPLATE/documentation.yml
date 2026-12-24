@@ -1,0 +1,31 @@
+name: Documentation correction
+description: Identify a missing step, stale claim or broken reference.
+title: '[Documentation correction] '
+body:
+- type: markdown
+  attributes:
+    value: 'This issue is public. For vulnerabilities follow [SECURITY.md](https://github.com/kghg/guardian-27/security/policy) and withhold details.
+
+
+      هذا البلاغ علني. استخدم أمثلة مصطنعة فقط ولا تنشر بيانات خاصة أو تفاصيل ثغرات.'
+- type: textarea
+  id: context
+  attributes:
+    label: Document and heading
+    description: Give a repository-relative path, section, language and revision.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What needs correction?
+    description: Explain the discrepancy and suggest wording or a safe verification step. Do not paste terminal output.
+  validations:
+    required: true
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Privacy review
+    options:
+    - label: I excluded private data, real browsing URLs or queries, logs, credentials, explicit material and vulnerability details.
+      required: true

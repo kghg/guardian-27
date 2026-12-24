@@ -32,7 +32,11 @@ The following licenses are recorded in the pinned snapshot’s source manifests.
 | [brijrajparmar27 — host-sources](https://github.com/brijrajparmar27/host-sources) | CC BY 4.0 | [brijrajparmar27](https://github.com/StevenBlack/hosts/blob/eb148e08206b672f572f5c3f5c1ea014e2987707/extensions/porn/brijrajparmar27/update.json) |
 | [Tiuxo — hosts](https://github.com/tiuxo/hosts) | CC BY 4.0 | [tiuxo](https://github.com/StevenBlack/hosts/blob/eb148e08206b672f572f5c3f5c1ea014e2987707/extensions/porn/tiuxo/update.json) |
 
-Obtain the original Clefspeare13 notice before repackaging. Do not substitute the compilation notice for upstream notices.
+### Clefspeare13 distribution blocker
+
+On 24 December 2026 the [original repository API](https://api.github.com/repos/Clefspeare13/pornhosts) and its [license endpoint](https://api.github.com/repos/Clefspeare13/pornhosts/license) returned HTTP 403. GitHub reported a Terms of Service block (`tos`) dated 11 October 2021. Both raw LICENSE paths on master and main returned 404. The pinned StevenBlack manifest identifies MIT, but the original complete copyright and permission notice was unavailable. The access restriction alone does not establish infringement. No substitute notice has been supplied.
+
+**Block public releases containing this input or its derivatives**, including the merged adult list and generated browser rules. Review existing public copies as well. Resolve rights and preserve the verified original notice, or rebuild without this source using an owner-approved alternative. Before accepting a replacement, compare the domain and rule differences, test legitimate-site exceptions and filtering regressions in both the engine and browser, and obtain explicit owner approval. The compilation notice alone cannot close this blocker.
 
 ## Other models and native runtimes
 

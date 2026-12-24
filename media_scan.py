@@ -43,6 +43,8 @@ def postprocess_candidates(output, *geometry):
     a zero-score column. No candidate at or above the original gate is removed.
     Input is already checked for shape, finite values and score bounds.
     """
+    from runtime_privacy import disable_ort_telemetry
+    disable_ort_telemetry()
     from nudenet.nudenet import _postprocess
 
     keep = np.max(output[0, 4:, :], axis=0) >= 0.2
@@ -59,14 +61,12 @@ class NudeNetDetector:
     """كاشف عري محلي (لا يرسل الصور لأي خادم). يأخذ مسار صورة ويرجع (أعلى_درجة, الصنف)."""
 
     def __init__(self, model_path=None, resolution=320):
-        from runtime_privacy import install
+        from runtime_privacy import install, private_ort
         install()
         from importlib.metadata import version
         if version("nudenet") != "3.4.2":raise ValueError("unsupported NudeNet version")
+        ort = private_ort()
         from nudenet import NudeDetector
-        import onnxruntime as ort
-        # Keep inference local and avoid an unconstrained native thread pool.
-        ort.disable_telemetry_events()
         if model_path is None:
             from pathlib import Path
             import nudenet

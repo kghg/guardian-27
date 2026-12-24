@@ -1,5 +1,6 @@
 """Offline model adapters. Admin-approved complete file digest manifests required."""
 import hashlib,json,math,threading,os
+os.environ["ORT_DISABLE_TELEMETRY"]="1"
 os.environ["HF_HUB_OFFLINE"]="1"
 os.environ["TRANSFORMERS_OFFLINE"]="1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"

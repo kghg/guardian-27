@@ -53,7 +53,7 @@ class MediaProcess:
                 fcntl.fcntl(src.fileno(),fcntl.F_ADD_SEALS,fcntl.F_SEAL_WRITE|fcntl.F_SEAL_GROW|fcntl.F_SEAL_SHRINK|fcntl.F_SEAL_SEAL)
                 src.seek(0)
                 env={k:os.environ[k] for k in ("PATH","LANG","LC_ALL","PYTHONPATH","GUARDIAN_DECODER_SANDBOX") if k in os.environ}
-                env.update(PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
+                env.update(ORT_DISABLE_TELEMETRY="1",PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
                 if launch is not None:
                     env = dict(LAUNCH_ENV)
                 else:

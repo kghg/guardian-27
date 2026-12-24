@@ -3,7 +3,7 @@
   ".github/dependabot.yml": "dae2409f6e82b0c341e3e95460134a5519000cc2f96e4e61f84c6dd966aaeb84",
   ".github/workflows/candidate-quarantine.yml": "f305becf9a19e034af9c32d986a6f0b07a2117f7a9a7abe35f39ac36c2e56bbb",
   ".github/workflows/supply-chain-monitor.yml": "d64f4bc732711d439d459c556f3f06f000ffd5eec640e98298c534b04e6f2b4c",
-  ".gitignore": "a4b974bc46eda349e70fa6a05ab704e9c4e4f8be57198a3976fe00d4b65404b6",
+  ".gitignore": "009456187ac115639a22c430b7c5bfaac87506ba7d4e85a1f41439c080383db4",
   "CHANGELOG.md": "0407a1d11d282e9845dd528c23b57e57a59db35070598f93fd8c80039bf32e94",
   "CHANGELOG_REV_O.md": "eadff611db53edbc528a357e0f4f5237a63ddf07b7defe9312771120689efc79",
   "HARDENING_REV_A.md": "bf9ea0842ab7e341b256a7d2affe5d033aab1249477fbf27a23b8c2f84131e49",

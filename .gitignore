@@ -11,3 +11,24 @@ models/
 *.joblib
 *.csv
 wheels/
+
+# Private configuration created by HYBRID_SETUP.md
+/hybrid_config.json
+/.env
+/.env.local
+
+# Local test, coverage and packaging output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+*.log
+/reports/local-model-smoke.json
+/reports/verification-latest.json
+.DS_Store
+Thumbs.db

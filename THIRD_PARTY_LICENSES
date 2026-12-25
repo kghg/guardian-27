@@ -1,0 +1,39 @@
+Guardian third-party license index
+
+Read this file with NOTICE and sbom/THIRD_PARTY_NOTICES.md. Paths are relative
+to the repository root. This is an index of upstream terms, not a sublicense
+or a determination that every asset can be redistributed together.
+
+Domain lists and generated browser data
+  Steven Black               third_party/licenses/StevenBlack.txt
+  BigDargon                  third_party/licenses/BigDargon.txt
+  Sinfonietta (both lists)   third_party/licenses/Sinfonietta.txt
+  Clefspeare13               MIT per StevenBlack. Original notice unavailable.
+                             Public release blocker. See third-party notices.
+  brijrajparmar27 and Tiuxo  third_party/licenses/CC-BY-4.0.txt
+  HaGeZi                     third_party/licenses/GPL-3.0.txt
+  ShadowWhisperer            policy/domain_candidate/LICENSE.user-supplied.txt
+  Unicode 17                 policy/unicode17/LICENSE.txt
+  ICU data                   policy/ICU-LICENSE.txt
+
+Models, runtimes and conversions
+  NudeNet                    AGPL-3.0, see LICENSE for the version 3 text.
+                             Retain both upstream license files in the wheel.
+                             See the MIT metadata conflict in the notices.
+  Ultralytics                https://www.ultralytics.com/license
+  viddexa nano, YAMNet,
+  LiteRT and FlatBuffers     third_party/licenses/Apache-2.0.txt
+  OpenAI Whisper             third_party/licenses/OpenAI-Whisper.txt
+  ggml and whisper.cpp       models/audio-candidate/WHISPER-LICENSE.txt
+  Silero VAD                 third_party/licenses/Silero.txt
+
+Python distributions and native components
+  The package table in sbom/THIRD_PARTY_NOTICES.md identifies the wheels.
+  Keep each wheel's .dist-info license files, package-level notices and
+  embedded library terms. In particular retain cv2/LICENSE-3RD-PARTY.txt
+  and the ONNX Runtime third-party notices. Keep the subsidiary licenses
+  in the whisper.cpp archive, including its bindings, examples and tests.
+  Distributing extracted binaries requires collecting the applicable texts
+  and notices separately. This index alone cannot replace those documents.
+
+Do not infer license terms for unresolved inputs from the root LICENSE.

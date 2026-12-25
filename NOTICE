@@ -1,0 +1,28 @@
+Guardian 27
+https://github.com/kghg/guardian-27
+
+Copyright 2026 Guardian contributors, each for their own work.
+
+The project owner's original Guardian code is offered under the GNU Affero
+General Public License, version 3 only (SPDX-License-Identifier: AGPL-3.0-only).
+See LICENSE for the full terms. The example in the appendix about applying
+the license to other programs does not change Guardian's version choice.
+Guardian comes without warranty to the extent permitted by applicable law.
+
+Third-party materials retain their own terms. Copying a dependency into this
+tree, converting a model, compiling a list into browser rules or recording
+a digest does not grant new rights. No project-wide grant is made for
+third-party code, weights, data, artwork, marks or material of uncertain origin.
+
+Attribution includes Steven Black and contributors, BigDargon, Clefspeare13,
+Sinfonietta, brijrajparmar27, Tiuxo, HaGeZi and ShadowWhisperer for domain
+sources, Unicode and ICU for text data, notAI-tech/NudeNet and Ultralytics,
+viddexa, OpenAI, the ggml authors, Silero Team, MediaPipe and LiteRT for
+model sources or tooling, and the respective Python package authors.
+
+See THIRD_PARTY_LICENSES for license texts and their locations,
+sbom/THIRD_PARTY_NOTICES.md for sources, changes and unresolved questions,
+and sbom/sbom.cdx.json for the inventory. Preserve applicable upstream notices
+and provide the required source and license materials with any redistribution.
+In particular, review the conflicting NudeNet metadata before shipping.
+This notice records attribution and adds no restrictions to the licenses.

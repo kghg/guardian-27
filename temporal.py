@@ -3,6 +3,7 @@ Audio recognition alone never establishes nonverbal safety.
 """
 import io,json,math,subprocess,time
 from pathlib import Path
+from runtime_privacy import disable_ort_telemetry
 from PIL import Image
 import numpy as np
 import cv2
@@ -35,6 +36,7 @@ def tool(args, timeout=8):
     from decoder_sandbox import decoder_command
     source = args[args.index('-i') + 1] if '-i' in args else args[-1]
     args = decoder_command(args, source)
+    disable_ort_telemetry()
     proc=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
     chunks=[];size=0;failure=[]
     def read():
@@ -141,6 +143,7 @@ def canonical_video(path, *, strip_audio=False):
         cmd+=['-map','0:v:0']+(['-map','1:a:0','-c:a','libopus','-b:a','32k'] if audio else ['-an'])
         cmd+=['-map_metadata','-1','-map_chapters','-1','-c:v','libvpx-vp9','-lossless','1','-threads','1','-pix_fmt','yuv444p','-f','webm']
         from decoder_sandbox import encoder_command
+        disable_ort_telemetry()
         r=subprocess.run(encoder_command(cmd+['-fs',str(MAX_BYTES+1),str(target)],target,pcm_path if audio else None),input=frames.tobytes(),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=12)
         if r.returncode or not target.is_file() or not 0<target.stat().st_size<=MAX_BYTES:raise Unsupported('canonical encode')
         # Reject truncated encodes or altered stream topology. Canonical content is independently scanned by caller.

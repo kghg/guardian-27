@@ -1,3 +1,5 @@
+import os
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
 import sys,time,json,hashlib,resource,platform
 from pathlib import Path
 import numpy as np, onnxruntime as ort

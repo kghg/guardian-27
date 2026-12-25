@@ -22,7 +22,8 @@ def pcm_float(pcm):
 
 class SileroDiagnostic:
     def __init__(self,path):
-        import onnxruntime as ort
+        from runtime_privacy import private_ort
+        ort = private_ort()
         opts=ort.SessionOptions();opts.intra_op_num_threads=1;opts.inter_op_num_threads=1
         self.session=ort.InferenceSession(asset(path,SILERO,4*1024**2),sess_options=opts,providers=['CPUExecutionProvider'])
         if {x.name for x in self.session.get_inputs()}!={'input','state','sr'}:raise ValueError('VAD inputs')

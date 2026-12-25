@@ -95,6 +95,19 @@ class MonitorTests(unittest.TestCase):
         data["errors"].append({"task":"OSV"})
         self.assertEqual(m.review_reasons(data), {"wheel_errors":1,"wheel_findings":1,"collection_errors":1})
 
+    def test_affected_pin_diagnostics(self):
+        import io
+        stream = io.StringIO()
+        row = {"status":"ADVISORY_FOUND", "name":"fixture", "version":"1",
+               "advisories":["ID-" + str(i) for i in range(12)]}
+        report = {"advisories":[row], "pypi_advisories":[row], "packages":[]}
+        m.log_review_details(report, stream)
+        self.assertEqual(stream.getvalue().count("fixture 1 12"), 2)
+        self.assertNotIn("ID-10", stream.getvalue())
+        row["advisories"] = ["invalid\nmessage"]
+        with self.assertRaises(ValueError):
+            m.log_review_details(report, stream)
+
     def test_historical_wheel_requires_exact_match(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as d:

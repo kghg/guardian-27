@@ -247,6 +247,21 @@ def review_reasons(result):
     return counts
 
 
+def log_review_details(report, stream):
+    """Identify affected pins without printing arbitrary remote messages."""
+    for source in ("advisories", "pypi_advisories"):
+        for row in report[source]:
+            if row["status"] != "ADVISORY_FOUND":
+                continue
+            ids = row["advisories"]
+            print("Affected pin:", source, safe_id(row["name"]), safe_id(row["version"]),
+                  len(ids), [safe_id(value) for value in ids[:10]], file=stream)
+    for row in report["packages"]:
+        if row["status"] in ("UNRESOLVED_PIN", "REVIEW_VERSION_DIFFERENCE"):
+            print("Version review:", row["status"], safe_id(row["name"]),
+                  row["current"], safe_id(row["latest"]), file=stream)
+
+
 def scan(registry,root,weekly=False):
     packages=version_candidates(registry,root)
     result={"project":registry["project"],"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -328,6 +343,7 @@ def main():
         code=2 if result["attention_required"] else 0
         if code:
             print("Review blockers: " + json.dumps(result["review_reasons"], sort_keys=True), file=sys.stderr)
+            log_review_details(result, sys.stderr)
             for item in result["native_review"]["known_blockers"]:
                 print("Historical wheel:", item["advisory"], item["artifact_match"], file=sys.stderr)
             for item in result["errors"]:

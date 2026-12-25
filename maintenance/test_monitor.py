@@ -79,6 +79,37 @@ class MonitorTests(unittest.TestCase):
             result=m.scan({"project":"fixture","packages":[],"sources":[]},p)
             self.assertTrue(result["attention_required"])
             self.assertEqual(result["native_review"]["status"],"INCOMPLETE")
+    def test_review_reasons_preserve_independent_blockers(self):
+        data = {"native_review":{"status":"COMPLETE", "known_blockers":[]},
+                "wheel_security":{"status":"COMPLETE", "errors":[], "wheels":[]},
+                "packages":[], "advisories":[], "pypi_advisories":[], "sources":[], "errors":[]}
+        self.assertEqual(m.review_reasons(data), {})
+        for group, status in (("packages","UNRESOLVED_PIN"), ("packages","REVIEW_VERSION_DIFFERENCE"),
+                              ("advisories","INCOMPLETE"), ("pypi_advisories","ADVISORY_FOUND"),
+                              ("sources","MANUAL_REQUIRED"), ("sources","METADATA_ONLY_REVIEW"),
+                              ("sources","ERROR")):
+            data[group] = [{"status":status}]
+            self.assertEqual(m.review_reasons(data), {group+"."+status:1})
+            data[group] = []
+        data["wheel_security"].update(errors=[{}], wheels=[{"findings":["fixture"]}])
+        data["errors"].append({"task":"OSV"})
+        self.assertEqual(m.review_reasons(data), {"wheel_errors":1,"wheel_findings":1,"collection_errors":1})
+
+    def test_historical_wheel_requires_exact_match(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "maintenance").mkdir()
+            (root / "maintenance/rev-d-findings.json").write_text(json.dumps({
+                "pillow":{"sha256":"a"*64, "known_remaining_native_advisory":"fixture"}}))
+            for digit, errors, expected in (("a", [], "PRESENT"), ("b", [], "NOT_IN_SCANNED_WHEELS"),
+                                             ("b", [{}], "UNKNOWN")):
+                wheels = {"wheels":[{"sha256":digit*64, "findings":[]}], "errors":errors}
+                with patch("wheel_security.scan", return_value=wheels):
+                    result = m.scan({"project":"fixture", "packages":[], "sources":[]}, root)
+                self.assertEqual(result["native_review"]["known_blockers"][0]["artifact_match"], expected)
+                self.assertTrue(result["attention_required"])
+
     def test_dnr_condition_restrictions(self):
         import domain_audit as da
         from unittest.mock import patch

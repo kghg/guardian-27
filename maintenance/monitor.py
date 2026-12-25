@@ -221,6 +221,32 @@ def source_metadata(s, query=api, read=request):
         return {"status":"MANUAL_REQUIRED","reason":s["reason"]}
     raise ValueError("unsupported source type")
 
+def review_reasons(result):
+    """Bounded diagnostics for logs. Keep the full evidence in the JSON report."""
+    counts = {}
+    def count(key, n=1):
+        if n:
+            counts[key] = counts.get(key, 0) + n
+    if result["native_review"]["status"] != "COMPLETE":
+        count("native_incomplete")
+    count("native_blockers", len(result["native_review"]["known_blockers"]))
+    count("collection_errors", len(result["errors"]))
+    wheels = result.get("wheel_security", {})
+    if wheels.get("status") != "COMPLETE":
+        count("wheel_review_incomplete")
+    count("wheel_errors", len(wheels.get("errors", [])))
+    for wheel in wheels.get("wheels", []):
+        count("wheel_findings", len(wheel["findings"]))
+    for group, clean in (("packages", "SAME_REPORTED_VERSION"),
+                         ("advisories", "NO_KNOWN_ADVISORY_RETURNED"),
+                         ("pypi_advisories", "NO_KNOWN_ADVISORY_RETURNED"),
+                         ("sources", "MATCH")):
+        for row in result[group]:
+            if row["status"] != clean:
+                count(group + "." + row["status"])
+    return counts
+
+
 def scan(registry,root,weekly=False):
     packages=version_candidates(registry,root)
     result={"project":registry["project"],"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -253,7 +279,10 @@ def scan(registry,root,weekly=False):
         native=json.loads(findings.read_text(encoding="utf-8"))
         pillow=native["pillow"]
         advisory=safe_id(pillow["known_remaining_native_advisory"])
-        result["native_review"]["known_blockers"].append({"component":"Pillow bundled Brotli (Guardian candidate)",
+        if not SHA.fullmatch(pillow["sha256"]):
+            raise ValueError("invalid historical wheel digest")
+        result["native_review"]["known_blockers"].append({"component":"Pillow bundled Brotli (historical wheel)",
+            "sha256":pillow["sha256"], "artifact_match":"UNKNOWN",
             "advisory":advisory,"status":"HISTORICAL_OPEN_REQUIRES_ARTIFACT_REVIEW"})
     except (OSError,KeyError,ValueError,TypeError):
         result["errors"].append({"task":"native_blocker_inventory","error_type":"MissingOrInvalid"})
@@ -261,13 +290,16 @@ def scan(registry,root,weekly=False):
     try:
         from wheel_security import scan as wheel_scan
         result["wheel_security"]=wheel_scan(root)
+        wheels = result["wheel_security"]
+        for blocker in result["native_review"]["known_blockers"]:
+            if any(w["sha256"] == blocker["sha256"] for w in wheels["wheels"]):
+                blocker["artifact_match"] = "PRESENT"
+            elif not wheels["errors"]:
+                blocker["artifact_match"] = "NOT_IN_SCANNED_WHEELS"
     except Exception as exc:
         result["errors"].append({"task":"wheel_security","error_type":type(exc).__name__})
-    result["attention_required"]=bool(result["native_review"]["status"]!="COMPLETE" or result["errors"] or
-        any(p["status"]!="SAME_REPORTED_VERSION" for p in result["packages"]) or
-        any(p["status"]!="NO_KNOWN_ADVISORY_RETURNED" for p in result["advisories"]) or
-        any(p["status"]!="NO_KNOWN_ADVISORY_RETURNED" for p in result["pypi_advisories"]) or
-        any(p["status"] in ("ERROR","MANUAL_REQUIRED","METADATA_ONLY_REVIEW") for p in result["sources"]))
+    result["review_reasons"] = review_reasons(result)
+    result["attention_required"] = bool(result["review_reasons"])
     return result
 
 def main():
@@ -294,6 +326,12 @@ def main():
         if not args.online: p.error("online scan requires --online; no implicit network")
         result=scan(registry,root,args.mode=="weekly")
         code=2 if result["attention_required"] else 0
+        if code:
+            print("Review blockers: " + json.dumps(result["review_reasons"], sort_keys=True), file=sys.stderr)
+            for item in result["native_review"]["known_blockers"]:
+                print("Historical wheel:", item["advisory"], item["artifact_match"], file=sys.stderr)
+            for item in result["errors"]:
+                print("Collection error:", item["task"], item["error_type"], file=sys.stderr)
     print(json.dumps(result,ensure_ascii=True,indent=2))
     return code
 if __name__=="__main__":

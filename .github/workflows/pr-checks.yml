@@ -1,5 +1,7 @@
 name: Offline pull request checks
 'on':
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
@@ -21,6 +23,14 @@ jobs:
           for suite in maintenance/test_candidate_quarantine.py maintenance/test_monitor.py maintenance/test_update_check.py maintenance/test_wheel_security.py; do
             python3 -S "$suite"
           done
+      - name: Review tracked paths, licenses, SBOM, links and credential patterns
+        run: |
+          set -eu
+          python3 -BS maintenance/check_paths.py
+          python3 -BS maintenance/check_repository.py
+          python3 -BS maintenance/test_media_dependencies.py
+          python3 -BS maintenance/test_paths.py
+          python3 -BS tests/test_locked_dnr.py
       - name: Legacy rule fixtures
         run: python3 -S tests/test_filter.py
       - name: Extension syntax and JavaScript tests
@@ -29,3 +39,25 @@ jobs:
           set -euo pipefail
           for file in extension/*.js; do node --check "$file"; done
           for suite in tests/test_*.js; do node "$suite"; done
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Synthetic portable fixtures
+        shell: bash
+        run: |
+          set -eu
+          if [ "$RUNNER_OS" = Windows ]; then python3() { python "$@"; }; fi
+          python3 -BS tests/test_filter.py
+          python3 -BS tests/test_redact_history.py
+          node tests/test_search_contracts.js

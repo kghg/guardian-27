@@ -30,7 +30,7 @@ class RedactionTests(unittest.TestCase):
         result = self.run_filter(b"synthetic-private\xff")
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, b"")
-        self.assertEqual(result.stderr, b"Cannot process UTF-8 evidence\n")
+        self.assertEqual(result.stderr.splitlines(), [b"Cannot process UTF-8 evidence"])
 
 
 if __name__ == "__main__":

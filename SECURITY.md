@@ -19,3 +19,5 @@ Only the current development revision on `main` is supported. Include its exact 
 الدعم يقتصر على نسخة التطوير الحالية في `main`. لا نضمن وقتًا للرد أو موعدًا للإصلاح.
 
 No response or fix deadline is guaranteed. Request acknowledgment in the same private channel. Keep follow-up evidence there and coordinate disclosure with the maintainer. A repository inventory check alone cannot certify an installation. See [verification guidance](docs/README.md#verification).
+
+Review [data flows and platform limits](docs/privacy.md) before reproducing a report. Keep external traffic blocked during media diagnostics.

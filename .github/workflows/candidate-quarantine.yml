@@ -1,5 +1,11 @@
 name: Development candidate quarantine
 'on':
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/candidate-quarantine.yml'
+      - 'maintenance/candidate_quarantine.py'
+      - 'maintenance/test_candidate_quarantine.py'
   schedule:
     - cron: '31 4 * * *'
     - cron: '51 5 * * 1'
@@ -7,7 +13,7 @@ name: Development candidate quarantine
 permissions:
   contents: read
 concurrency:
-  group: candidate-quarantine
+  group: candidate-quarantine-${{ github.event.pull_request.number || 'scheduled' }}
   cancel-in-progress: false
 jobs:
   candidate-review:
@@ -19,7 +25,9 @@ jobs:
           persist-credentials: false
       - name: Offline quarantine tests
         run: python3 -S maintenance/test_candidate_quarantine.py
-      - name: Discover or quarantine public candidate files
+      - name: Collect and validate candidate report
+        id: report
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         shell: bash
         env:
           SCHEDULE: ${{ github.event.schedule }}
@@ -43,4 +51,27 @@ jobs:
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
-          exit "$rc"
+          # The CLI explicitly reserves 2 for an unapproved report. Never
+          # consume a timeout, an unexpected success, or a missing report.
+          if [[ "$rc" != 2 ]]; then
+            echo "::error::Unexpected quarantine exit $rc"
+            exit 1
+          fi
+          python3 -S - "$out/report.json" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              report = json.load(f)
+          if report["status"] != "REVIEW_REQUIRED" or report["activation"] is not False:
+              sys.exit("Unexpected approval or activation state")
+          if any(row["status"] == "ERROR" for row in report["discovery"] + report["staged"]):
+              sys.exit("Discovery or staging error. See the quarantine report.")
+          PYTHON
+          echo "review_exit=$rc" >> "$GITHUB_OUTPUT"
+      - name: Enforce quarantine review and size limits
+        if: steps.report.outcome == 'success'
+        env:
+          REVIEW_EXIT: ${{ steps.report.outputs.review_exit }}
+        run: |
+          set -euo pipefail
+          echo "::error::REVIEW_REQUIRED. Check BLOCKED_SIZE, DEFERRED_BUDGET and pending gates in the report. No activation."
+          exit "${REVIEW_EXIT:?missing review result}"

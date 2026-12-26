@@ -9,6 +9,7 @@ from secure_ipc import Channel
 def main(visual_mode="320n"):
  with tempfile.TemporaryDirectory() as d:
   p=Path(d);path=configure(p/'config.json',p/'trust',silent_video=True,visual_mode=visual_mode);cfg=json.loads(path.read_text());s=socket.socket();s.bind(('127.0.0.1',0));port=s.getsockname()[1];s.close();cfg['port']=port;path.write_text(json.dumps(cfg))
+  os.environ["ORT_DISABLE_TELEMETRY"] = "1"
   channel=Channel(cfg['token']);proc=subprocess.Popen([sys.executable,'-u',str(ROOT/'server.py'),str(path)],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
   def req(route,body=None):
    c=http.client.HTTPConnection('127.0.0.1',port,timeout=35)

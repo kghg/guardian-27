@@ -1,5 +1,7 @@
 # Guardian OSS readiness audit · 24 December 2026
 
+> Historical snapshot of 664edb9. Later changes include licensing, security reporting and CI. Use the [archive index](README.md) for context and the [current guide](../../README.md) for setup. Relative links track the selected revision. Historical findings and plans below do not describe current release status.
+
 **Decision for review.** Keep release approval on hold. Source inventory, locked policy and installability answer different questions. No license, corrected fingerprint, security guarantee, audience size or model performance is inferred here.
 
 ## Evidence boundary

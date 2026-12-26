@@ -77,7 +77,7 @@ class WarmMediaProcess:
 
     def _start(self,deadline):
         env={k:os.environ[k] for k in ("PATH","LANG","LC_ALL","PYTHONPATH","GUARDIAN_DECODER_SANDBOX") if k in os.environ}
-        env.update(PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
+        env.update(ORT_DISABLE_TELEMETRY="1",PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
         # Reuse trusted import paths of the already-running parent without
         # executing site/.pth startup hooks in the fresh worker.
         env["PYTHONPATH"]=os.pathsep.join(dict.fromkeys([str(ROOT),*(os.path.abspath(x) for x in sys.path if x)]))

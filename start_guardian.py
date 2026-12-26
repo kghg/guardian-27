@@ -18,6 +18,7 @@ def main():
  py=HOME/('visual-venv' if mode=='hybrid' else 'rules-venv')/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
  if not py.is_file():raise FileNotFoundError('Runtime missing; repair setup using START_HERE.md')
  print('Extension directory:',ROOT/'extension');print('Local configuration (keep private):',config)
+ os.environ["ORT_DISABLE_TELEMETRY"] = "1"
  return subprocess.call([str(py),str(ROOT/('server.py' if mode=='hybrid' else 'run_rules.py')),str(config)],cwd=ROOT)
 if __name__=='__main__':
  try:raise SystemExit(main())

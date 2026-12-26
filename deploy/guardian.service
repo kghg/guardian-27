@@ -5,6 +5,7 @@ Description=Guardian strict local runtime
 User=guardian
 Group=guardian
 WorkingDirectory=/opt/guardian
+Environment=ORT_DISABLE_TELEMETRY=1
 ExecStart=/opt/guardian-venv/bin/python /opt/guardian/server.py /var/lib/guardian/config.json
 StateDirectory=guardian
 StateDirectoryMode=0700

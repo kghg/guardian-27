@@ -1,4 +1,4 @@
-WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+WARNING: The directory '<USER_HOME>/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
 Processing ./wheelhouse/coloredlogs-15.0.1-py2.py3-none-any.whl
 Processing ./wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 Processing ./wheelhouse/flatbuffers-25.9.23-py2.py3-none-any.whl

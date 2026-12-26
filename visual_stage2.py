@@ -35,8 +35,8 @@ class ExplicitClassifier:
     """score_array(BGR uint8 HxWx3) -> (p(hentai)+p(porn), label)."""
 
     def __init__(self, model_bytes: bytes):
-        import onnxruntime as ort
-        ort.disable_telemetry_events()
+        from runtime_privacy import private_ort
+        ort = private_ort()
         model_bytes = validate_stage2_bytes(model_bytes)
         o = ort.SessionOptions()
         o.intra_op_num_threads = 2

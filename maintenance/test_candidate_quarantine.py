@@ -54,6 +54,35 @@ class QuarantineTests(unittest.TestCase):
         self.assertEqual(len(q.package_plan({"name":"pillow","ecosystem":"PyPI","version":"13.0"},lambda _:meta)),1)
         self.assertEqual(q.package_plan({"name":"pillow","ecosystem":"PyPI","version":"14.0"},lambda _:meta),[])
         with self.assertRaises(ValueError): q.package_plan({"name":"other","ecosystem":"PyPI"},lambda _:meta)
+    def test_oversize_is_blocked_without_transfer(self):
+        root = self.out / "repo"
+        (root / "maintenance").mkdir(parents=True)
+        pkg = {"name": "torch", "ecosystem": "PyPI", "version": None}
+        reg = {"project": "fixture", "packages": [pkg], "sources": []}
+        (root / "maintenance/registry.json").write_text(json.dumps(reg))
+        row = {"filename": "torch-2.16.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+               "size": 547190759, "packagetype": "bdist_wheel", "yanked": False,
+               "url": self.e["url"], "digests": {"sha256": self.sha}}
+        def query(_):
+            return {"info": {"name": "torch", "version": "2.16.0"}, "urls": [row]}
+        with patch.object(q, "open_artifact") as opener:
+            report = q.run(root, self.out / "blocked", download=True, query=query, opener=opener)
+            opener.assert_not_called()
+        self.assertEqual(report["discovery"], [{
+            "component": "torch", "status": "BLOCKED_SIZE", "filename": row["filename"],
+            "bytes": row["size"], "limit_bytes": 256 * 1024**2}])
+        self.assertFalse(report["activation"])
+        self.assertEqual(report["candidate_count"], 0)
+        self.assertEqual(report["staged"], [])
+        with patch.object(q, "run", return_value=report), patch("sys.argv", ["q", "--online", "--output", "unused"]):
+            self.assertEqual(q.main(), 2)
+        row["size"] = q.MAX_FILE
+        self.assertEqual(q.package_plan(pkg, query)[0]["size"], q.MAX_FILE)
+        for bad in (0, -1, True, "large"):
+            row["size"] = bad
+            with self.assertRaisesRegex(ValueError, "artifact size"):
+                q.package_plan(pkg, query)
+
     def test_npm(self):
         h=hashlib.sha512(self.data).digest()
         meta={"name":"a","version":"2","dist":{"tarball":"https://registry.npmjs.org/a/-/a-2.tgz","integrity":"sha512-"+base64.b64encode(h).decode()}}

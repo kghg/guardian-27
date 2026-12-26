@@ -1,4 +1,6 @@
 """Export candidate stage-2 classifiers (safetensors, no pickle, trust_remote_code=False) to ONNX and check parity."""
+import os
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
 import json, hashlib, pathlib, numpy as np, torch
 torch.set_num_threads(3)
 from safetensors.torch import load_file
@@ -9,6 +11,7 @@ def export(name, model, size):
     p = OUT/f"{name}.onnx"
     torch.onnx.export(model, (x,), str(p), input_names=["pixel_values"], output_names=["logits"], opset_version=17, dynamo=False)
     import onnxruntime as ort
+    ort.disable_telemetry_events()
     s = ort.InferenceSession(str(p), providers=["CPUExecutionProvider"])
     diffs = []
     for _ in range(3):

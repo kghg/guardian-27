@@ -109,6 +109,7 @@ def main():
             s=socket.socket();s.bind(("127.0.0.1",0));port=s.getsockname()[1];s.close()
             cfg.update(port=port,media_process_warm=warm)
             config.write_text(json.dumps(cfg))
+            os.environ["ORT_DISABLE_TELEMETRY"] = "1"
             process=subprocess.Popen([sys.executable,"-u",str(ROOT/"server.py"),str(config)],
                 cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                 start_new_session=True,close_fds=True)

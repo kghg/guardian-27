@@ -20,6 +20,7 @@ def _base(args):
         raise ValueError('unapproved decoder')
     command = [str(BWRAP), '--die-with-parent', '--unshare-all', '--new-session',
                '--clearenv', '--setenv', 'PATH', '/usr/bin', '--setenv', 'LANG', 'C',
+               '--setenv', 'ORT_DISABLE_TELEMETRY', '1',
                '--dir', '/usr', '--dir', '/usr/bin', '--dir', '/etc', '--dir', '/media',
                '--dev', '/dev', '--proc', '/proc', '--tmpfs', '/tmp', '--chdir', '/tmp']
     for name in ('/usr/lib', '/usr/lib64', '/lib', '/lib64', '/etc/ld.so.cache', '/usr/share/ffmpeg'):

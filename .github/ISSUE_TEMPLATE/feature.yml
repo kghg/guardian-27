@@ -1,0 +1,31 @@
+name: Feature request
+description: Describe a user need and its privacy implications.
+title: '[Feature request] '
+body:
+- type: markdown
+  attributes:
+    value: 'This issue is public. [Report vulnerabilities privately](https://github.com/kghg/guardian-27/security/advisories/new). If unavailable, withhold details.
+
+
+      هذا البلاغ علني. استخدم أمثلة مصطنعة فقط ولا تنشر بيانات خاصة أو تفاصيل ثغرات.'
+- type: textarea
+  id: context
+  attributes:
+    label: Who needs this and why?
+    description: Describe a task without identifying a real person or organization.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: Proposed outcome and trade-offs
+    description: Give an acceptance check, alternatives and possible effects on local processing, permissions and offline use.
+  validations:
+    required: true
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Privacy review
+    options:
+    - label: I excluded private data, real browsing URLs or queries, logs, credentials, explicit material and vulnerability details.
+      required: true

@@ -1,0 +1,136 @@
+{
+  "ar": {
+    "counts": {
+      "tp": 3,
+      "tn": 6,
+      "fp": 0,
+      "fn": 0,
+      "unknown": 0
+    },
+    "median_ns": 188135,
+    "rows": [
+      [
+        "علامة تجريبية",
+        "block",
+        "block",
+        923245
+      ],
+      [
+        "عَلامة تجريبية",
+        "block",
+        "block",
+        176086
+      ],
+      [
+        "هذه علامة تجريبية",
+        "block",
+        "block",
+        188135
+      ],
+      [
+        "حالة الطقس",
+        "allow",
+        "allow",
+        124969
+      ],
+      [
+        "تعلم الحساب",
+        "allow",
+        "allow",
+        120282
+      ],
+      [
+        "وصفة خبز",
+        "allow",
+        "allow",
+        334145
+      ],
+      [
+        "موعد القطار",
+        "allow",
+        "allow",
+        255617
+      ],
+      [
+        "مكتبة",
+        "allow",
+        "allow",
+        81263
+      ],
+      [
+        "درس علوم",
+        "allow",
+        "allow",
+        388737
+      ]
+    ]
+  },
+  "en": {
+    "counts": {
+      "tp": 3,
+      "tn": 6,
+      "fp": 0,
+      "fn": 0,
+      "unknown": 0
+    },
+    "median_ns": 148184,
+    "rows": [
+      [
+        "violet marker",
+        "block",
+        "block",
+        193683
+      ],
+      [
+        "VIOLET MARKER",
+        "block",
+        "block",
+        101403
+      ],
+      [
+        "a violet marker",
+        "block",
+        "block",
+        122786
+      ],
+      [
+        "weather forecast",
+        "allow",
+        "allow",
+        321226
+      ],
+      [
+        "learn arithmetic",
+        "allow",
+        "allow",
+        166431
+      ],
+      [
+        "bread recipe",
+        "allow",
+        "allow",
+        231480
+      ],
+      [
+        "train time",
+        "allow",
+        "allow",
+        109676
+      ],
+      [
+        "library",
+        "allow",
+        "allow",
+        102835
+      ],
+      [
+        "science lesson",
+        "allow",
+        "allow",
+        148184
+      ]
+    ]
+  },
+  "cpu_ns": 4144915,
+  "peak_kib": 53452
+}

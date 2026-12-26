@@ -67,6 +67,10 @@ documentation	docs/V27_AUDIO_SETUP.md
 documentation	docs/assets/guardian.svg
 documentation	docs/dependency-review.md
 documentation	docs/domain-source-review.md
+critical	docs/evaluation/320n-s2.json
+documentation	docs/evaluation/README.md
+critical	docs/evaluation/dual.json
+critical	docs/evaluation/rules.json
 history	docs/history/README.md
 history	docs/history/compatibility/basar.md
 history	docs/history/legacy/text-ml.md
@@ -531,6 +535,7 @@ critical	third_party/licenses/StevenBlack.txt
 critical	tools/bench_api.py
 critical	tools/bench_dual_models.py
 critical	tools/bench_postprocess_v22.py
+critical	tools/bench_rule_fixture.py
 critical	tools/bench_rules_v8.py
 critical	tools/bench_text.py
 critical	tools/bench_unicode_v26.js

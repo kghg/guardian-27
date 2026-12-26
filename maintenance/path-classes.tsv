@@ -569,6 +569,7 @@ critical	tools/prepare_models.py
 critical	tools/prepare_visual.py
 critical	tools/real_isolated_smoke.py
 critical	tools/redact_history.py
+critical	tools/rehearse_source.sh
 critical	tools/rev_h_ipc_load.py
 critical	tools/rev_h_worker_pressure.py
 critical	tools/rev_k_live_browser_test.py

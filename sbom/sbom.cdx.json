@@ -2,7 +2,7 @@
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
  "serialNumber": "urn:uuid:44d22231-42ae-4078-b09a-fa893f4bf7f4",
- "version": 2,
+ "version": 3,
  "metadata": {
   "component": {
    "type": "application",
@@ -119,6 +119,10 @@
     {
      "name": "delivery",
      "value": "git"
+    },
+    {
+     "name": "guardian:linux:wheel-target",
+     "value": "x86_64 glibc >= 2.28 (wheel tag only)"
     }
    ],
    "externalReferences": [

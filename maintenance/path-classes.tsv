@@ -64,6 +64,7 @@ documentation	docs/V12_LONG_VIDEO.md
 documentation	docs/V14_PORTING.md
 documentation	docs/V25_TEST_GUIDE.md
 documentation	docs/V27_AUDIO_SETUP.md
+documentation	docs/application/claude-for-oss.md
 documentation	docs/assets/guardian.svg
 documentation	docs/dependency-review.md
 documentation	docs/domain-source-review.md

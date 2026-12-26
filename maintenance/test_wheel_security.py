@@ -2,10 +2,10 @@ import base64,csv,hashlib,io,pathlib,tempfile,unittest,zipfile
 from unittest.mock import patch
 import wheel_security as w
 class WheelSecurityTests(unittest.TestCase):
-    def fixture(self,root,extra=None,tamper=False,omit=False,duplicate=False):
+    def fixture(self,root,extra=None,tamper=False,omit=False,duplicate=False,name="fixture",version="1"):
         p=root/"fixture-1-py3-none-any.whl"
         meta="fixture-1.dist-info/METADATA";record="fixture-1.dist-info/RECORD"
-        data={meta:b"Name: fixture\nVersion: 1\n","fixture.py":b"pass\n"}
+        data={meta:f"Name: {name}\nVersion: {version}\n".encode(),"fixture.py":b"pass\n"}
         if extra:data.update(extra)
         out=io.StringIO();cw=csv.writer(out)
         for k,v in data.items():
@@ -17,6 +17,17 @@ class WheelSecurityTests(unittest.TestCase):
             z.writestr(record,out.getvalue())
             if duplicate:z.writestr("FIXTURE.py",b"pass\n")
         return p
+    def test_decoder_metadata_without_library_label(self):
+        for name, bad, fixed in [("Brotli", "1.2.0", "1.2.1"),
+                                 ("brotlicffi", "1.2.0.0", "1.2.1.0")]:
+            self.assertTrue(w.decoder_findings(name, bad))
+            self.assertTrue(w.decoder_findings(name, fixed + "rc1"))
+            self.assertFalse(w.decoder_findings(name, fixed))
+        with tempfile.TemporaryDirectory() as d:
+            p = self.fixture(pathlib.Path(d), name="Brotli", version="1.2.0")
+            with self.assertRaisesRegex(ValueError, "Brotli"):
+                w.reject_known_affected("brotli==1.2.0 --hash=sha256:" + w.sha(p), p.parent)
+
     def test_valid_fixture(self):
         with tempfile.TemporaryDirectory() as d:
             p=self.fixture(pathlib.Path(d))

@@ -25,6 +25,18 @@ def brotli_findings(names,digest):
             # Conservative; fixed backports may keep an older filename.
             results.append("CVE-2026-111497: bundled Brotli version label requires review: "+n)
     return results
+def decoder_findings(name, version):
+    # Native filenames alone cannot identify statically linked Python decoders.
+    lower = {"brotli": (1, 2, 1), "brotlicffi": (1, 2, 1, 0)}.get(normalize(name))
+    if lower is None:
+        return []
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}", version):
+        parts = tuple(map(int, version.split(".")))
+        if parts + (0,) * (4 - len(parts)) >= lower:
+            return []
+    return ["CVE-2026-111497: Brotli decoder version requires review"]
+
+
 def wheel(path):
     if path.is_symlink() or not path.is_file():raise ValueError("invalid wheel path")
     digest=sha(path)
@@ -63,7 +75,7 @@ def wheel(path):
             if NATIVE.search(n):native.append({"path":n,"sha256":d.hex(),"bytes":i.file_size})
         return {"name":meta["Name"],"version":meta["Version"],"sha256":digest,
                 "record_files":len(names)-1,"requires_dist":meta.get_all("Requires-Dist",[]),
-                "native":native,"findings":brotli_findings(names,digest)}
+                "native":native,"findings":brotli_findings(names,digest) + decoder_findings(meta["Name"], meta["Version"])}
 def scan(root):
     result={"status":"INCOMPLETE_SECURITY_REVIEW","wheels":[],"errors":[],"declarations":[]}
     for p in sorted(root.rglob("*")):

@@ -127,6 +127,7 @@ critical	local_player.py
 critical	maintenance/README_AR.md
 critical	maintenance/candidate_quarantine.py
 critical	maintenance/check_paths.py
+critical	maintenance/check_repository.py
 critical	maintenance/check_wheel_evidence.py
 critical	maintenance/domain_audit.py
 critical	maintenance/monitor.py

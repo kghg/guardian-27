@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: Report a vulnerability privately
     url: https://github.com/kghg/guardian-27/security/advisories/new
-    about: Sign in and use synthetic examples only. Never post vulnerability details publicly.
+    about: Sign in and use synthetic examples only. If unavailable, withhold details. لا تنشر تفاصيل الثغرة علناً.

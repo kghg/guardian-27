@@ -27,7 +27,8 @@ htmlcov/
 /build/
 /dist/
 *.egg-info/
-*.log
+/*.log
+/reports/*.log
 /reports/local-model-smoke.json
 /reports/verification-latest.json
 .DS_Store

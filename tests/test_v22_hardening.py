@@ -71,6 +71,8 @@ class SnapshotTests(unittest.TestCase):
 
 class PostprocessTests(unittest.TestCase):
     def test_exact_upstream_parity(self):
+        from runtime_privacy import private_ort
+        private_ort()
         from nudenet.nudenet import _postprocess
         rng = np.random.default_rng(20261206)
         for n in (320, 640):

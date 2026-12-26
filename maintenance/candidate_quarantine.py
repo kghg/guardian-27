@@ -31,13 +31,23 @@ def url_check(url, kind):
         raise ValueError("unapproved artifact endpoint")
     return url
 
+class OversizedArtifact(ValueError):
+    """A valid advertised size exceeds the hard cap. Never open this file."""
+    def __init__(self, filename, size):
+        super().__init__("artifact size outside budget")
+        self.filename = filename
+        self.size = size
+
+
 def entry(kind, component, version, filename, url, algo, digest, size=None):
     m.safe_id(component); m.safe_id(version); name(filename); url_check(url,kind)
     lengths={"sha256":64,"sha512":128,"git-sha1":40}
     if algo not in lengths or not isinstance(digest,str) or not re.fullmatch("[a-f0-9]{%d}"%lengths[algo],digest):
         raise ValueError("invalid published digest")
-    if size is not None and (type(size) is not int or not 0<size<=MAX_FILE):
+    if size is not None and (type(size) is not int or size<=0):
         raise ValueError("artifact size outside budget")
+    if size is not None and size > MAX_FILE:
+        raise OversizedArtifact(filename, size)
     if algo=="git-sha1" and (kind!="git" or size is None):
         raise ValueError("git blob requires length")
     if algo != {"pypi":"sha256","npm":"sha512","github":"sha256","git":"git-sha1","hf":"sha256"}.get(kind): raise ValueError("invalid digest for source")
@@ -197,6 +207,11 @@ def run(root,destination,weekly=False,download=False,query=m.api,opener=open_art
             rows=fn(item,query)
             status.append({"component":ident,"status":"METADATA_OR_MANUAL_ONLY" if rows is None else "CANDIDATE_FOUND" if rows else "NO_CHANGE_REPORTED"})
             plan.extend(rows or [])
+        except OversizedArtifact as ex:
+            # Block this component as a unit, without silently substituting a
+            # different ABI, version or source for the selected artifact.
+            status.append({"component": ident, "status": "BLOCKED_SIZE",
+                           "filename": ex.filename, "bytes": ex.size, "limit_bytes": MAX_FILE})
         except Exception as ex: status.append({"component":ident,"status":"ERROR","error_type":type(ex).__name__})
     results=[]; spent=0; attempted=0
     if download:
@@ -227,6 +242,10 @@ def main():
     if not a.online: p.error("explicit --online is required")
     report=run(m.ROOT,a.output,a.weekly,a.download)
     print(json.dumps(report,indent=2))
-    return 2 # incomplete review is never a clean approval
+    rows = report["discovery"] + report["staged"]
+    counts = {key: sum(row["status"] == key for row in rows)
+              for key in ("ERROR", "BLOCKED_SIZE", "DEFERRED_BUDGET")}
+    print("REVIEW_REQUIRED (no activation): " + json.dumps(counts), file=sys.stderr)
+    return 2  # Even fully staged artifacts require independent review.
 
 if __name__=="__main__": sys.exit(main())

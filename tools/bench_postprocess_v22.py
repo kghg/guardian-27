@@ -6,6 +6,8 @@ from time import perf_counter_ns
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from media_scan import postprocess_candidates
+from runtime_privacy import private_ort
+private_ort()
 from nudenet.nudenet import _postprocess
 
 rng = np.random.default_rng(20261206)

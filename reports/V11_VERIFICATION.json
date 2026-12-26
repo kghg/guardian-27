@@ -9,7 +9,7 @@
       "status": "PASS",
       "seconds": 1.02,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_filter.py"
       ],
       "output": "checked 61 block + 32 allow -> problems: 0\n"
@@ -19,7 +19,7 @@
       "status": "PASS",
       "seconds": 1.345,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_server.py"
       ],
       "output": "[guardian] visual detector unavailable ValueError\nserver tests problems: 0\n"
@@ -29,7 +29,7 @@
       "status": "PASS",
       "seconds": 1.457,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v3.py"
       ],
       "output": "test_animated_webp_or_gif (__main__.Regression.test_animated_webp_or_gif) ... ok\ntest_exact_render_contract_mock (__main__.Regression.test_exact_render_contract_mock) ... ok\ntest_explicit_rule (__main__.Regression.test_explicit_rule) ... ok\ntest_feedback_disabled (__main__.Regression.test_feedback_disabled) ... ok\ntest_http_validation (__main__.Regression.test_http_validation) ... ok\ntest_missing_detector (__main__.Regression.test_missing_detector) ... ok\ntest_neutral_context (__main__.Regression.test_neutral_context) ... ok\ntest_oversize (__main__.Regression.test_oversize) ... ok\ntest_privacy_bounded_events (__main__.Regression.test_privacy_bounded_events) ... ok\ntest_url_validation (__main__.Regression.test_url_validation) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.630s\n\nOK\n[guardian] visual detector unavailable ValueError\n"
@@ -39,7 +39,7 @@
       "status": "PASS",
       "seconds": 3.011,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v4.py"
       ],
       "output": "test_animation_final_frame (__main__.V4.test_animation_final_frame) ... ok\ntest_animation_render_contract (__main__.V4.test_animation_render_contract) ... ok\ntest_audio_missing_model (__main__.V4.test_audio_missing_model) ... ok\ntest_audio_nonverbal_not_allowed (__main__.V4.test_audio_nonverbal_not_allowed) ... ok\ntest_bad_container (__main__.V4.test_bad_container) ... ok\ntest_deadline (__main__.V4.test_deadline) ... ok\ntest_model_hash (__main__.V4.test_model_hash) ... ok\ntest_real_ocr (__main__.V4.test_real_ocr) ... ok\ntest_semantic_escalation_mock (__main__.V4.test_semantic_escalation_mock) ... ok\ntest_semantic_required_missing (__main__.V4.test_semantic_required_missing) ... ok\ntest_signed_active_tamper (__main__.V4.test_signed_active_tamper) ... ok\ntest_signed_guardian_load (__main__.V4.test_signed_guardian_load) ... ok\ntest_signed_replay_and_upgrade (__main__.V4.test_signed_replay_and_upgrade) ... ok\ntest_signed_tamper (__main__.V4.test_signed_tamper) ... ok\ntest_signed_wrong_key (__main__.V4.test_signed_wrong_key) ... ok\ntest_video_duration_budget (__main__.V4.test_video_duration_budget) ... ok\ntest_video_final_frame (__main__.V4.test_video_final_frame) ... ok\ntest_video_silent_exact_bytes (__main__.V4.test_video_silent_exact_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 2.154s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
@@ -49,7 +49,7 @@
       "status": "PASS",
       "seconds": 3.776,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v5.py"
       ],
       "output": "test_audio_fusion_mock (__main__.V5.test_audio_fusion_mock) ... ok\ntest_audio_silence_canonical (__main__.V5.test_audio_silence_canonical) ... ok\ntest_browser_canonical_video (__main__.V5.test_browser_canonical_video) ... ok\ntest_browser_video_audio_unknown (__main__.V5.test_browser_video_audio_unknown) ... ok\ntest_browser_video_final_frame (__main__.V5.test_browser_video_final_frame) ... ok\ntest_cache_expiry_and_bounds (__main__.V5.test_cache_expiry_and_bounds) ... ok\ntest_cache_policy_isolation (__main__.V5.test_cache_policy_isolation) ... ok\ntest_duplicate_frame_reuse (__main__.V5.test_duplicate_frame_reuse) ... ok\ntest_metrics_bounded (__main__.V5.test_metrics_bounded) ... ok\ntest_no_unknown_cache (__main__.V5.test_no_unknown_cache) ... ok\ntest_policy_conjunction (__main__.V5.test_policy_conjunction) ... ok\ntest_rule_catalog_review_and_export (__main__.V5.test_rule_catalog_review_and_export) ... ok\ntest_signed_model_manifest (__main__.V5.test_signed_model_manifest) ... ok\ntest_strict_missing_semantic (__main__.V5.test_strict_missing_semantic) ... ok\ntest_text_api_cache (__main__.V5.test_text_api_cache) ... ok\ntest_video_audio_fusion_mock (__main__.V5.test_video_audio_fusion_mock) ... ok\ntest_video_no_detector (__main__.V5.test_video_no_detector) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 2.995s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
@@ -69,7 +69,7 @@
       "status": "PASS",
       "seconds": 1.48,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v6.py"
       ],
       "output": "test_audit_denies_network_before_resolution (__main__.Privacy.test_audit_denies_network_before_resolution) ... ok\ntest_loopback_validation (__main__.Privacy.test_loopback_validation) ... ok\ntest_smoke_missing_no_fake_pass (__main__.Privacy.test_smoke_missing_no_fake_pass) ... ok\ntest_visual_missing_is_unknown (__main__.Privacy.test_visual_missing_is_unknown) ... ok\ntest_visual_preparation_fixture (__main__.Privacy.test_visual_preparation_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.755s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
@@ -89,7 +89,7 @@
       "status": "PASS",
       "seconds": 0.968,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v7.py"
       ],
       "output": "test_ai_no_downgrade (__main__.V7.test_ai_no_downgrade) ... ok\ntest_api_flight_integrated (__main__.V7.test_api_flight_integrated) ... ok\ntest_bad_profile (__main__.V7.test_bad_profile) ... ok\ntest_cost (__main__.V7.test_cost) ... ok\ntest_domain_rules (__main__.V7.test_domain_rules) ... ok\ntest_failure_and_recovery (__main__.V7.test_failure_and_recovery) ... ok\ntest_init_no_overwrite (__main__.V7.test_init_no_overwrite) ... ok\ntest_policy_vectors (__main__.V7.test_policy_vectors) ... ok\ntest_profile_explicit (__main__.V7.test_profile_explicit) ... ok\ntest_rules_without_site_packages (__main__.V7.test_rules_without_site_packages) ... ok\ntest_singleflight_concurrent (__main__.V7.test_singleflight_concurrent) ... ok\ntest_singleflight_limit_timeout (__main__.V7.test_singleflight_limit_timeout) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.237s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
@@ -109,10 +109,10 @@
       "status": "PASS",
       "seconds": 1.303,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v8.py"
       ],
-      "output": "test_http_redirect_local (__main__.V8.test_http_redirect_local) ... ok\ntest_limits (__main__.V8.test_limits) ... ok\ntest_new_config (__main__.V8.test_new_config) ... ok\ntest_no_ai_imports (__main__.V8.test_no_ai_imports) ... ok\ntest_no_match (__main__.V8.test_no_match) ... ok\ntest_redirect_variants (__main__.V8.test_redirect_variants) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.586s\n\nOK\n[guardian] \u0623\u064f\u0646\u0634\u0626 \u0645\u0644\u0641 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a /tmp/tmp_haivf78/cfg.json \u0645\u0639 token \u062c\u062f\u064a\u062f\n"
+      "output": "test_http_redirect_local (__main__.V8.test_http_redirect_local) ... ok\ntest_limits (__main__.V8.test_limits) ... ok\ntest_new_config (__main__.V8.test_new_config) ... ok\ntest_no_ai_imports (__main__.V8.test_no_ai_imports) ... ok\ntest_no_match (__main__.V8.test_no_match) ... ok\ntest_redirect_variants (__main__.V8.test_redirect_variants) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.586s\n\nOK\n[guardian] \u0623\u064f\u0646\u0634\u0626 \u0645\u0644\u0641 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a <TEST_TMP>/cfg.json \u0645\u0639 token \u062c\u062f\u064a\u062f\n"
     },
     {
       "id": "search-routes",
@@ -149,7 +149,7 @@
       "status": "PASS",
       "seconds": 1.782,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_locked_dnr.py"
       ],
       "output": "test_literals (__main__.LockedDNR.test_literals) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.040s\n\nOK\n4595 literal route cases verified by Python regex; browser DNR admission NOT RUN\n"
@@ -159,7 +159,7 @@
       "status": "PASS",
       "seconds": 2.421,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/test_v10.py"
       ],
       "output": "test_actual_wheel_and_weight (__main__.V10.test_actual_wheel_and_weight) ... ok\ntest_animated_last_frame (__main__.V10.test_animated_last_frame) ... ok\ntest_animated_safe (__main__.V10.test_animated_safe) ... ok\ntest_policy_data_unchanged (__main__.V10.test_policy_data_unchanged) ... ok\ntest_rules_independent (__main__.V10.test_rules_independent) ... ok\ntest_silent_video (__main__.V10.test_silent_video) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.600s\n\nOK\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n[guardian] visual detector unavailable ValueError\n"
@@ -189,7 +189,7 @@
       "status": "PASS",
       "seconds": 0.8,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tools/check_locked_policy.py"
       ],
       "output": "PASS: 18 file digests match. No external signature is implied.\n"
@@ -201,7 +201,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/adapters.js"
+        "<WORKSPACE>/guardian/extension/adapters.js"
       ],
       "output": ""
     },
@@ -212,7 +212,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/admin_guard.js"
+        "<WORKSPACE>/guardian/extension/admin_guard.js"
       ],
       "output": ""
     },
@@ -223,7 +223,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/background.js"
+        "<WORKSPACE>/guardian/extension/background.js"
       ],
       "output": ""
     },
@@ -234,7 +234,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/blocked.js"
+        "<WORKSPACE>/guardian/extension/blocked.js"
       ],
       "output": ""
     },
@@ -245,7 +245,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/content.js"
+        "<WORKSPACE>/guardian/extension/content.js"
       ],
       "output": ""
     },
@@ -256,7 +256,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/locked_search.js"
+        "<WORKSPACE>/guardian/extension/locked_search.js"
       ],
       "output": ""
     },
@@ -267,7 +267,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/locked_search_data.js"
+        "<WORKSPACE>/guardian/extension/locked_search_data.js"
       ],
       "output": ""
     },
@@ -278,7 +278,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/options.js"
+        "<WORKSPACE>/guardian/extension/options.js"
       ],
       "output": ""
     },
@@ -289,7 +289,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/search_guard.js"
+        "<WORKSPACE>/guardian/extension/search_guard.js"
       ],
       "output": ""
     },
@@ -300,7 +300,7 @@
       "command": [
         "node",
         "--check",
-        "/mnt/data/g11work/guardian/extension/search_routes.js"
+        "<WORKSPACE>/guardian/extension/search_routes.js"
       ],
       "output": ""
     },
@@ -309,7 +309,7 @@
       "status": "PASS",
       "seconds": 3.976,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/browser_offline.py"
       ],
       "output": "www.reddit.com offline fixture PASS: initial hold, approved image/video, stale text/image, poster revision, forged marker repair (MOCK broker)\nx.com offline fixture PASS: initial hold, approved image/video, stale text/image, poster revision, forged marker repair (MOCK broker)\n"
@@ -319,7 +319,7 @@
       "status": "PASS",
       "seconds": 1.735,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/browser_rules.py"
       ],
       "output": "PASS rules-only strict: no media messages, text gate and revision; 4 broker messages (MOCK broker)\nPASS rules-only metadata: no media messages, text gate and revision; 4 broker messages (MOCK broker)\n"
@@ -329,7 +329,7 @@
       "status": "PASS",
       "seconds": 1.683,
       "command": [
-        "/opt/pyvenv/bin/python",
+        "<PYTHON_EXECUTABLE>",
         "tests/browser_locked_search.py"
       ],
       "output": "PASS real Chromium: click, Enter, no on-typing redirect, neutral search, password excluded; mocked extension transport\n"

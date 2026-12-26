@@ -1,5 +1,11 @@
 name: Development supply-chain monitor
 'on':
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/supply-chain-monitor.yml'
+      - 'maintenance/monitor.py'
+      - 'maintenance/test_monitor.py'
   schedule:
     - cron: '23 2 * * *'
     - cron: '43 3 * * 1'
@@ -7,7 +13,7 @@ name: Development supply-chain monitor
 permissions:
   contents: read
 concurrency:
-  group: supply-chain-monitor
+  group: supply-chain-monitor-${{ github.event.pull_request.number || 'scheduled' }}
   cancel-in-progress: false
 jobs:
   review:
@@ -19,16 +25,26 @@ jobs:
           persist-credentials: false
       - name: Offline updater tests
         run: python3 maintenance/test_monitor.py
+      - name: Restore and verify the five public release assets
+        if: >-
+          github.event.schedule == '43 3 * * 1' || github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/fetch_large_files.sh
       - name: Inventory bundled native dependencies (offline)
         run: python3 maintenance/native_inventory.py . > "$RUNNER_TEMP/native-inventory.json"
-      - name: Review public metadata
+      - name: Collect public metadata and check coverage
+        id: metadata
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         shell: bash
         env:
           SCHEDULE: ${{ github.event.schedule }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
+          set -euo pipefail
           mode=daily
-          if [[ "$SCHEDULE" == '43 3 * * 1' || "$EVENT_NAME" == workflow_dispatch ]]; then mode=weekly; fi
+          if [[ "$SCHEDULE" == '43 3 * * 1' || "$EVENT_NAME" != schedule ]]; then mode=weekly; fi
           set +e
           python3 maintenance/monitor.py --mode "$mode" --online > "$RUNNER_TEMP/dependency-review.json"
           rc=$?
@@ -40,7 +56,34 @@ jobs:
             cat "$RUNNER_TEMP/dependency-review.json"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          exit "$rc"
-      - name: Weekly or manual release integrity check
-        if: ${{ always() && (github.event.schedule == '43 3 * * 1' || github.event_name == 'workflow_dispatch') }}
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          python3 -S - "$RUNNER_TEMP/dependency-review.json" "$rc" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              report = json.load(f)
+          if report["attention_required"] is not (sys.argv[2] == "2"):
+              sys.exit("Inconsistent review outcome")
+          errors = list(report["errors"]) + list(report["wheel_security"]["errors"])
+          for group in ("packages", "advisories", "pypi_advisories", "sources"):
+              for item in report[group]:
+                  if item["status"] in ("ERROR", "INCOMPLETE"):
+                      errors.append(item)
+                      print(group, item.get("name", item.get("id")), item.get("error_type", item["status"]))
+          if errors:
+              sys.exit("Incomplete data collection. Inspect the report and retry after resolving errors.")
+          PYTHON
+          echo "review_exit=$rc" >> "$GITHUB_OUTPUT"
+      - name: Enforce unresolved metadata and native review gates
+        if: steps.metadata.outcome == 'success'
+        env:
+          REVIEW_EXIT: ${{ steps.metadata.outputs.review_exit }}
+        run: |
+          if [[ "$REVIEW_EXIT" == 2 ]]; then
+            echo "::error::Unresolved supply-chain findings. See Review blockers and the job summary."
+          fi
+          exit "${REVIEW_EXIT:?missing review result}"
+      - name: Verify full release integrity even when review fails
+        if: >-
+          always() && (github.event.schedule == '43 3 * * 1' || github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
         run: python3 maintenance/monitor.py --mode integrity

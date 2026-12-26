@@ -61,3 +61,26 @@ jobs:
           python3 -BS tests/test_filter.py
           python3 -BS tests/test_redact_history.py
           node tests/test_search_contracts.js
+  linux-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    env:
+      PIP_NO_CACHE_DIR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore pinned public assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/fetch_large_files.sh
+      - name: Verify wheels and exercise a fresh rules environment
+        run: |
+          set -eu
+          python3 -BS maintenance/check_wheel_evidence.py
+          py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
+          test -x "$py"
+          bash tools/smoke_rules_install.sh "$py"

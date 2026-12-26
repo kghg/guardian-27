@@ -576,6 +576,7 @@ critical	tools/security_verify.py
 critical	tools/setup_hybrid.py
 critical	tools/smoke_audio_candidate.py
 critical	tools/smoke_models.py
+critical	tools/smoke_rules_install.sh
 critical	tools/smoke_warm_media.py
 critical	tools/stage_domain_corpus.py
 critical	tools/verify.py

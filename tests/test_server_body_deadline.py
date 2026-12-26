@@ -21,7 +21,8 @@ class BodyDeadlineTest(unittest.TestCase):
                    events_log=os.path.join(tmp, "ev.jsonl"), review_csv=os.path.join(tmp, "r.csv"),
                    labeled_csv=os.path.join(tmp, "l.csv"), port=0)
         srv = server.BoundedHTTPServer(("127.0.0.1", 0), server.Handler, config=cfg, guardian=Guardian(cfg), allow_legacy_fixture=True)
-        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
         port = srv.server_address[1]
         socks = []
         try:
@@ -32,14 +33,16 @@ class BodyDeadlineTest(unittest.TestCase):
             time.sleep(0.3)
             t0, ok = time.monotonic(), False
             while time.monotonic() - t0 < 4.0:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
                 try:
-                    c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
                     c.request("POST", "/check/text", json.dumps({"text": "hello world", "kind": "post"}), {"X-Guardian-Token": "t0k"})
                     if c.getresponse().status == 200:
                         ok = True
                         break
                 except OSError:
                     pass
+                finally:
+                    c.close()
                 time.sleep(0.2)
             self.assertTrue(ok, "service did not recover within 4 s of eight stalled bodies")
             self.assertLess(time.monotonic() - t0, 3.0)
@@ -48,6 +51,9 @@ class BodyDeadlineTest(unittest.TestCase):
                 try: s.close()
                 except OSError: pass
             srv.shutdown()
+            srv.server_close()
+            thread.join(3)
+            self.assertFalse(thread.is_alive())
 
 
 if __name__ == "__main__":

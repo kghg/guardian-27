@@ -9,6 +9,7 @@ _security=module_from_spec(_spec);_spec.loader.exec_module(_security)
 
 def run(cmd):subprocess.run(list(map(str,cmd)),cwd=ROOT,check=True)
 def main():
+ os.environ["ORT_DISABLE_TELEMETRY"] = "1"
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=['rules','hybrid'],default='rules');p.add_argument('--home',type=Path,default=Path.home()/'.guardian');p.add_argument('--wheel-dir',type=Path,default=ROOT/'wheelhouse');p.add_argument('--approved-lock',type=Path);p.add_argument('--reviewed-license',action='store_true');p.add_argument('--silent-video',action='store_true');p.add_argument('--start',action='store_true');p.add_argument('--extension-id');a=p.parse_args()
  if not a.approved_lock:p.error('An independently reviewed complete hash lock is required. See START_HERE.md. No network installation.')
  lock=checked_lock(a.approved_lock)

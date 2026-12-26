@@ -81,7 +81,7 @@ class WhisperCppSpeech:
                           '-bs','1','-bo','1','-nf','-otxt','-of',str(output),'-np','-nt']
                     subprocess.run(args,cwd=tmp,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
                                    stderr=subprocess.DEVNULL,check=True,timeout=remaining,
-                                   env={'PATH':'/usr/bin:/bin','HOME':str(tmp),'LC_ALL':'C.UTF-8','TMPDIR':str(tmp)})
+                                   env={'ORT_DISABLE_TELEMETRY':'1','PATH':'/usr/bin:/bin','HOME':str(tmp),'LC_ALL':'C.UTF-8','TMPDIR':str(tmp)})
                     if time.monotonic()-started > DEADLINE:raise TimeoutError('speech deadline')
                     text=read(output.with_suffix('.txt'),MAX_TRANSCRIPT*4).decode('utf-8','strict').strip()
                     if not text or len(text)>MAX_TRANSCRIPT:raise ValueError('speech inconclusive')

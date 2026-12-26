@@ -4,7 +4,7 @@ title: '[Translation improvement] '
 body:
 - type: markdown
   attributes:
-    value: 'This issue is public. For vulnerabilities follow [SECURITY.md](https://github.com/kghg/guardian-27/security/policy) and withhold details.
+    value: 'This issue is public. [Report vulnerabilities privately](https://github.com/kghg/guardian-27/security/advisories/new). If unavailable, withhold details.
 
 
       هذا البلاغ علني. استخدم أمثلة مصطنعة فقط ولا تنشر بيانات خاصة أو تفاصيل ثغرات.'

@@ -21,8 +21,9 @@ FILE_KEYS = ("blocklist", "blocklist_extra", "allowlist", "domains", "domains_se
 ROLES = ("visual", "semantic", "speech", "acoustic")
 WORKERS = ("media_process.py", "warm_media.py")
 # No dynamic host import path, user site, LD_PRELOAD or host temporary directory.
-LAUNCH_ENV = {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"}
+LAUNCH_ENV = {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C", "ORT_DISABLE_TELEMETRY": "1"}
 RUNTIME_ENV = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+               "ORT_DISABLE_TELEMETRY": "1",
                "HOME": "/tmp", "TMPDIR": "/tmp", "XDG_CACHE_HOME": "/tmp/cache",
                "HF_HOME": "/tmp/hf", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
                "PYTHONDONTWRITEBYTECODE": "1", "OPENBLAS_NUM_THREADS": "1",

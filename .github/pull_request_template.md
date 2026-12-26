@@ -1,3 +1,5 @@
+Read [contributing](https://github.com/kghg/guardian-27/blob/main/CONTRIBUTING.md), [support](https://github.com/kghg/guardian-27/blob/main/SUPPORT.md) and [security reporting](https://github.com/kghg/guardian-27/security/policy) first.
+
 ## Problem and scope
 
 What fails today? Link a public issue if appropriate. Include the base SHA, affected paths and what remains out of scope.

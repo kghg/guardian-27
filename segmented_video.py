@@ -6,6 +6,7 @@ import hashlib, hmac, json, math, os, queue, secrets, stat, subprocess, tempfile
 from collections import OrderedDict
 from fractions import Fraction
 from pathlib import Path
+from runtime_privacy import disable_ort_telemetry
 import numpy as np
 from temporal import Unsupported, sniff, tool, probe, video_frames, MAX_BYTES, MAX_PIXELS
 
@@ -45,6 +46,7 @@ def frame_chunks(path, *, chunk_frames=CHUNK_FRAMES):
         i=cmd.index('-f');cmd[i:i]=['-enable_drefs','0','-use_absolute_path','0']
     from decoder_sandbox import decoder_command
     cmd = decoder_command(cmd, str(path))
+    disable_ort_telemetry()
     proc=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
     q=queue.Queue(maxsize=2);stop=threading.Event()
     def put(item):
@@ -107,6 +109,7 @@ def checked_clip(scanner, w,h,rate,frames,cache=None):
         cmd=['ffmpeg','-nostdin','-v','error','-xerror','-protocol_whitelist','file,pipe','-max_alloc','67108864','-f','rawvideo','-pixel_format','bgr24','-video_size',f'{w}x{h}','-framerate',str(rate),'-i','pipe:0','-map','0:v:0','-an','-sn','-dn','-map_metadata','-1','-map_chapters','-1','-c:v','libvpx-vp9','-lossless','1','-threads','1','-pix_fmt','yuv444p','-f','webm','-fs',str(MAX_BYTES+1),str(out)]
         try:
             from decoder_sandbox import encoder_command
+            disable_ort_telemetry()
             r=subprocess.run(encoder_command(cmd,out),input=b''.join(frames),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=12)
             if r.returncode or not out.is_file() or not 0<out.stat().st_size<=MAX_BYTES:raise Unsupported('encode')
             _,streams=probe(out)

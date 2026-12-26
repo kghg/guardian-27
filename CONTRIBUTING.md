@@ -2,7 +2,15 @@
 
 يمكنك البدء باختبارات القواعد أدناه دون تنزيل النماذج. استخدم أمثلة مصطنعة فقط. إذا اكتشفت ثغرة، اتبع [سياسة الأمن](SECURITY.md) ولا تنشر تفاصيلها في بلاغ عام.
 
-Read the [code of conduct](CODE_OF_CONDUCT.md). For setup questions use [support](SUPPORT.md). Discuss a large change in an issue before implementation. The licensing decision is pending. Submit only material you have authority to share and identify its origin. Hold third-party imports for rights review.
+Read the [code of conduct](CODE_OF_CONDUCT.md). For setup questions use [support](SUPPORT.md). Discuss a large change in an issue before implementation.
+
+## Contribution license
+
+By submitting an original contribution for inclusion in Guardian, you license it under [AGPL-3.0-only](LICENSE), the same terms as Guardian’s first-party code. You retain your copyright. No copyright assignment or separate contributor license agreement (CLA) is required.
+
+بتقديم مساهمة أصلية لإدراجها في Guardian، تمنحها بموجب **AGPL-3.0-only**، الإصدار الثالث فقط. تحتفظ بحقوقك ولا يُطلب منك نقل الملكية أو توقيع اتفاقية ترخيص مساهم منفصلة.
+
+Submit only material you have authority to contribute. Identify third-party inputs separately, including adapted rules, model exports and translations. Give their source, revision, license, attribution, modifications and any distribution restrictions. Preserve their original notices. Hold imports with unresolved rights for review. See [third-party terms](THIRD_PARTY_LICENSES) and [NOTICE](NOTICE).
 
 ## First check without models
 

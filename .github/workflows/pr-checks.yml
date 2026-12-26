@@ -1,0 +1,31 @@
+name: Offline pull request checks
+'on':
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ORT_DISABLE_TELEMETRY: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Maintenance regression tests
+        run: |
+          set -euo pipefail
+          for suite in maintenance/test_candidate_quarantine.py maintenance/test_monitor.py maintenance/test_update_check.py maintenance/test_wheel_security.py; do
+            python3 -S "$suite"
+          done
+      - name: Legacy rule fixtures
+        run: python3 -S tests/test_filter.py
+      - name: Extension syntax and JavaScript tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in extension/*.js; do node --check "$file"; done
+          for suite in tests/test_*.js; do node "$suite"; done

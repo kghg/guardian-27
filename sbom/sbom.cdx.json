@@ -2,21 +2,27 @@
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
  "serialNumber": "urn:uuid:44d22231-42ae-4078-b09a-fa893f4bf7f4",
- "version": 1,
+ "version": 2,
  "metadata": {
-  "timestamp": "2026-12-11T10:10:09+00:00",
   "component": {
    "type": "application",
    "name": "Guardian",
    "version": "27-rev-o",
+   "description": "First-party Guardian code only. External components retain their own terms.",
    "licenses": [
     {
      "license": {
-      "name": "AGPL-3.0 (planned; not yet applied)"
+      "id": "AGPL-3.0-only"
      }
     }
    ]
-  }
+  },
+  "properties": [
+   {
+    "name": "guardian:scope",
+    "value": "Source and restored asset inventory at 664edb9543f545233e1fbf1a72649ff1cdb7816a. Not a complete installed dependency graph. See THIRD_PARTY_NOTICES.md."
+   }
+  ]
  },
  "components": [
   {
@@ -33,7 +39,7 @@
    "licenses": [
     {
      "license": {
-      "name": "MIT-0"
+      "id": "MIT-0"
      }
     }
    ],
@@ -41,6 +47,16 @@
     {
      "name": "file",
      "value": "wheelhouse/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/cffi/2.1.1/"
     }
    ]
   },
@@ -58,7 +74,7 @@
    "licenses": [
     {
      "license": {
-      "name": "MIT"
+      "id": "MIT"
      }
     }
    ],
@@ -66,6 +82,16 @@
     {
      "name": "file",
      "value": "wheelhouse/coloredlogs-15.0.1-py2.py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/coloredlogs/15.0.1/"
     }
    ]
   },
@@ -82,15 +108,23 @@
    ],
    "licenses": [
     {
-     "license": {
-      "name": "Apache-2.0 OR BSD-3-Clause"
-     }
+     "expression": "Apache-2.0 OR BSD-3-Clause"
     }
    ],
    "properties": [
     {
      "name": "file",
      "value": "wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/cryptography/51.0.1/"
     }
    ]
   },
@@ -108,7 +142,7 @@
    "licenses": [
     {
      "license": {
-      "name": "Apache 2.0"
+      "id": "Apache-2.0"
      }
     }
    ],
@@ -116,6 +150,16 @@
     {
      "name": "file",
      "value": "wheelhouse/flatbuffers-25.12.19-py2.py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/flatbuffers/25.12.19/"
     }
    ]
   },
@@ -133,7 +177,7 @@
    "licenses": [
     {
      "license": {
-      "name": "MIT"
+      "id": "MIT"
      }
     }
    ],
@@ -141,6 +185,16 @@
     {
      "name": "file",
      "value": "wheelhouse/humanfriendly-10.1-py2.py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/humanfriendly/10.1/"
     }
    ]
   },
@@ -158,7 +212,7 @@
    "licenses": [
     {
      "license": {
-      "name": "BSD"
+      "id": "BSD-3-Clause"
      }
     }
    ],
@@ -166,6 +220,16 @@
     {
      "name": "file",
      "value": "wheelhouse/mpmath-1.3.0-py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/mpmath/1.3.0/"
     }
    ]
   },
@@ -183,7 +247,7 @@
    "licenses": [
     {
      "license": {
-      "name": "MIT"
+      "name": "AGPL-3.0"
      }
     }
    ],
@@ -191,6 +255,20 @@
     {
      "name": "file",
      "value": "wheelhouse/nudenet-3.4.2-py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "AGPL-3.0 per upstream license files and ONNX metadata. PyPI and wheel METADATA claim MIT. Redistribution review open."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/nudenet/3.4.2/"
     }
    ]
   },
@@ -207,15 +285,23 @@
    ],
    "licenses": [
     {
-     "license": {
-      "name": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
-     }
+     "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
     }
    ],
    "properties": [
     {
      "name": "file",
      "value": "wheelhouse/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/numpy/2.5.5/"
     }
    ]
   },
@@ -233,7 +319,7 @@
    "licenses": [
     {
      "license": {
-      "name": "MIT License"
+      "id": "MIT"
      }
     }
    ],
@@ -241,6 +327,16 @@
     {
      "name": "file",
      "value": "wheelhouse/onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/onnxruntime/1.32.0/"
     }
    ]
   },
@@ -258,7 +354,7 @@
    "licenses": [
     {
      "license": {
-      "name": "Apache 2.0"
+      "id": "Apache-2.0"
      }
     }
    ],
@@ -266,6 +362,16 @@
     {
      "name": "file",
      "value": "wheelhouse/opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "v27-rev-n release asset"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/opencv_python_headless/5.1.0.95/"
     }
    ]
   },
@@ -282,15 +388,23 @@
    ],
    "licenses": [
     {
-     "license": {
-      "name": "Apache-2.0 OR BSD-2-Clause"
-     }
+     "expression": "Apache-2.0 OR BSD-2-Clause"
     }
    ],
    "properties": [
     {
      "name": "file",
      "value": "wheelhouse/packaging-26.4-py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/packaging/26.4/"
     }
    ]
   },
@@ -308,7 +422,7 @@
    "licenses": [
     {
      "license": {
-      "name": "MIT-CMU"
+      "id": "MIT-CMU"
      }
     }
    ],
@@ -316,6 +430,20 @@
     {
      "name": "file",
      "value": "wheelhouse/pillow-13.0.0-cp313-cp313-linux_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Locally built from sdist. See manifests/pillow-local-build.json."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/pillow/13.0.0/"
     }
    ]
   },
@@ -333,7 +461,7 @@
    "licenses": [
     {
      "license": {
-      "name": "BSD-3-Clause"
+      "id": "BSD-3-Clause"
      }
     }
    ],
@@ -341,6 +469,16 @@
     {
      "name": "file",
      "value": "wheelhouse/protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/protobuf/7.37.0/"
     }
    ]
   },
@@ -358,7 +496,7 @@
    "licenses": [
     {
      "license": {
-      "name": "BSD-3-Clause"
+      "id": "BSD-3-Clause"
      }
     }
    ],
@@ -366,6 +504,16 @@
     {
      "name": "file",
      "value": "wheelhouse/pycparser-3.12-py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/pycparser/3.12/"
     }
    ]
   },
@@ -383,7 +531,7 @@
    "licenses": [
     {
      "license": {
-      "name": "Apache License 2.0"
+      "id": "Apache-2.0"
      }
     }
    ],
@@ -391,6 +539,16 @@
     {
      "name": "file",
      "value": "wheelhouse/pytesseract-0.3.13-py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/pytesseract/0.3.13/"
     }
    ]
   },
@@ -408,7 +566,7 @@
    "licenses": [
     {
      "license": {
-      "name": "BSD"
+      "id": "BSD-3-Clause"
      }
     }
    ],
@@ -416,17 +574,33 @@
     {
      "name": "file",
      "value": "wheelhouse/sympy-1.14.0-py3-none-any.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/sympy/1.14.0/"
     }
    ]
   },
   {
    "type": "machine-learning-model",
    "name": "NudeNet 320n weights",
-   "version": "3.4",
+   "version": "v3.4-weights",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+    }
+   ],
    "licenses": [
     {
      "license": {
-      "name": "ONNX metadata AGPL-3.0 (Ultralytics); NudeNet package MIT - review"
+      "name": "AGPL-3.0"
      }
     }
    ],
@@ -436,25 +610,35 @@
      "value": "models/visual/320n.onnx"
     },
     {
-     "name": "present",
-     "value": "True"
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "AGPL-3.0 per upstream license files and ONNX metadata. PyPI and wheel METADATA claim MIT. Redistribution review open. Identical copies in models/visual-dual/320n.onnx, models/visual-s2/320n.onnx and the NudeNet wheel."
     }
    ],
-   "hashes": [
+   "externalReferences": [
     {
-     "alg": "SHA-256",
-     "content": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+     "type": "distribution",
+     "url": "https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights"
     }
    ]
   },
   {
    "type": "machine-learning-model",
    "name": "NudeNet 640m weights",
-   "version": "3.4",
+   "version": "v3.4-weights",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "04fe3d77980780c1f8297dc6d7f942fd5b3abe6942a188f742a85241e4f634eb"
+    }
+   ],
    "licenses": [
     {
      "license": {
-      "name": "ONNX metadata AGPL-3.0 (Ultralytics) - review redistribution"
+      "name": "AGPL-3.0"
      }
     }
    ],
@@ -464,25 +648,36 @@
      "value": "models/visual-dual/640m.onnx"
     },
     {
-     "name": "present",
-     "value": "True"
+     "name": "delivery",
+     "value": "v27-rev-n release asset"
+    },
+    {
+     "name": "note",
+     "value": "AGPL-3.0 per upstream license files and ONNX metadata. PyPI and wheel METADATA claim MIT. Redistribution review open."
     }
    ],
-   "hashes": [
+   "externalReferences": [
     {
-     "alg": "SHA-256",
-     "content": "04fe3d77980780c1f8297dc6d7f942fd5b3abe6942a188f742a85241e4f634eb"
+     "type": "distribution",
+     "url": "https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights"
     }
    ]
   },
   {
    "type": "machine-learning-model",
    "name": "viddexa/nsfw-detection-2-nano (ONNX export)",
-   "version": "hf-12e57200",
+   "version": "12e57200346246b37382f746e4d94d10b014f6a1",
+   "purl": "pkg:huggingface/viddexa/nsfw-detection-2-nano@12e57200346246b37382f746e4d94d10b014f6a1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6ba5c6182f47174bf089c0d3a7f437d3dd89f61c287245390927afc34437cbf5"
+    }
+   ],
    "licenses": [
     {
      "license": {
-      "name": "Apache-2.0"
+      "id": "Apache-2.0"
      }
     }
    ],
@@ -492,26 +687,668 @@
      "value": "models/visual-s2/nano-s2.onnx"
     },
     {
-     "name": "present",
-     "value": "True"
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Guardian ONNX conversion. See models/STAGE2_PROVENANCE.md."
     }
    ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/viddexa/nsfw-detection-2-nano/tree/12e57200346246b37382f746e4d94d10b014f6a1"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-tiny.bin",
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "6ba5c6182f47174bf089c0d3a7f437d3dd89f61c287245390927afc34437cbf5"
+     "content": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
     }
    ],
-   "purl": "pkg:huggingface/viddexa/nsfw-detection-2-nano@12e57200346246b37382f746e4d94d10b014f6a1"
-  },
-  {
-   "type": "data",
-   "name": "StevenBlack hosts (porn-only extension)",
-   "version": "eb148e08",
    "licenses": [
     {
      "license": {
-      "name": "MIT"
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-tiny.bin"
+    },
+    {
+     "name": "delivery",
+     "value": "v27-rev-n release asset"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-base.bin",
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-base.bin"
+    },
+    {
+     "name": "delivery",
+     "value": "v27-rev-n release asset"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-tiny-q5_1.bin",
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-tiny-q5_1.bin"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-q5_1.bin"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-base-q5_1.bin",
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-base-q5_1.bin"
+    },
+    {
+     "name": "delivery",
+     "value": "v27-rev-n release asset"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-silero-v6.2.0.bin",
+   "version": "9ffd54a1e1ee413ddf265af9913beaf518d1639b",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-silero-v6.2.0.bin"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "silero_vad.onnx",
+   "version": "57053ec6ef95ab4704d380e3ff5b98c2f093586c",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/silero_vad.onnx"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://raw.githubusercontent.com/snakers4/silero-vad/57053ec6ef95ab4704d380e3ff5b98c2f093586c/src/silero_vad/data/silero_vad.onnx"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "yamnet.tflite",
+   "version": "fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/yamnet.tflite"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/resolve/fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675/yamnet.tflite"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-tiny-encoder.mlmodelc.zip",
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c88cbd2648e1f5415092bcf5256add463a0f19943e6938f46e8d4ffdebd47739"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-tiny-encoder.mlmodelc.zip"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-encoder.mlmodelc.zip"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "ggml-base-encoder.mlmodelc.zip",
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7e6ab77041942572f239b5b602f8aaa1c3ed29d73e3d8f20abea03a773541089"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ggml-base-encoder.mlmodelc.zip"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-encoder.mlmodelc.zip"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "whisper.cpp-1.9.6.zip",
+   "version": "1.9.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b30a7eb598a85356d85ef31e1116b2dd22edeeb45393262cc2ee40ba64745011"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/whisper.cpp-1.9.6.zip"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Candidate. Preserve conversion and nested archive notices."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.zip"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ai-edge-litert",
+   "version": "2.4.1",
+   "purl": "pkg:pypi/ai-edge-litert@2.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2cc6f0f2bb17e45c169c074d9e20a76b2c9f537ac3c865a995ef169a711d45b8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "models/audio-candidate/ai_edge_litert-2.4.1-cp313-cp313-manylinux_2_27_x86_64.whl"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Diagnostic wheel. Native dependencies require separate review."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://pypi.org/project/ai-edge-litert/2.4.1/"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "sb-porn-only.hosts",
+   "version": "eb148e08206b672f572f5c3f5c1ea014e2987707",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2dfc59aa73701a8b8aa9edd03352bb0c0bc8852cc0ab036cf66ca6962c500460"
+    }
+   ],
+   "licenses": [
+    {
+     "expression": "MIT AND CC-BY-4.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "note",
+     "value": "External build input. License summary covers recorded upstream layers. See source credits."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://raw.githubusercontent.com/StevenBlack/hosts/eb148e08206b672f572f5c3f5c1ea014e2987707/alternates/porn-only/hosts"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "hagezi-nsfw.txt",
+   "version": "f926561c795a9f3daa5ea5e4db202a1ea2840c68",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b960789e5d1325485ef76c4c11445be6d11f117076b379610c06b09fc486ca34"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "note",
+     "value": "External build input. License summary covers recorded upstream layers. See source credits."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/nsfw-onlydomains.txt"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "hagezi-bypass.txt",
+   "version": "f926561c795a9f3daa5ea5e4db202a1ea2840c68",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a8c5ec430c5ccc6aa19664c4e99a43ae791b5fe0e49b14b353f4e45950b064a9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "note",
+     "value": "External build input. License summary covers recorded upstream layers. See source credits."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/doh-vpn-proxy-bypass-onlydomains.txt"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "ShadowWhisperer Adult source",
+   "version": "ac07df3f4eb33b1a7f897a93ef645712b2fca160",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "00a20d1e5f831561ae858ffd4f5edf125c30880556e65f5884b5e839091554e7"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Unlicense"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "note",
+     "value": "External comparison input. Normalized set equals domains plus quarantine."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/ac07df3f4eb33b1a7f897a93ef645712b2fca160/Lists/Adult"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/domain_candidate/domains.txt",
+   "version": "ac07df3f4eb33b1a7f897a93ef645712b2fca160",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7f860e63970a49e7e38f3814d681da3bb4906e2fb541276004e48daf49d46927"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Unlicense"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/domain_candidate/domains.txt"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Upstream data terms. Guardian filtering and DNR grouping documented separately."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/domain_candidate/quarantine.txt",
+   "version": "ac07df3f4eb33b1a7f897a93ef645712b2fca160",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0f0ac4fc042f7507e323738c1a6b0456aef9056227b336ebe9405257ff2a18af"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Unlicense"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/domain_candidate/quarantine.txt"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Upstream data terms. Guardian filtering and DNR grouping documented separately."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "extension/expanded_domains_candidate.json",
+   "version": "ac07df3f4eb33b1a7f897a93ef645712b2fca160",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fb17f44a469b2918c16f60422dff00a4a248d15a2850397cfb3c7cb67413e89b"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Unlicense"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "extension/expanded_domains_candidate.json"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Upstream data terms. Guardian filtering and DNR grouping documented separately."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/domain_public/adult_public.txt",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "79e8d26854f90f076cde272225c641a933de1f7294209f480a5f90dd8b96ef4a"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "Mixed upstream terms (GPL-3.0, MIT, CC-BY-4.0)"
      }
     }
    ],
@@ -521,29 +1358,61 @@
      "value": "policy/domain_public/adult_public.txt"
     },
     {
-     "name": "present",
-     "value": "True"
+     "name": "delivery",
+     "value": "git"
     },
     {
      "name": "note",
-     "value": "merged with HaGeZi NSFW; see provenance.json"
-    }
-   ],
-   "hashes": [
-    {
-     "alg": "SHA-256",
-     "content": "79e8d26854f90f076cde272225c641a933de1f7294209f480a5f90dd8b96ef4a"
+     "value": "Derived data. See THIRD_PARTY_NOTICES.md for attribution and open redistribution review."
     }
    ]
   },
   {
    "type": "data",
-   "name": "HaGeZi DNS blocklists (NSFW, DoH/VPN/proxy bypass)",
-   "version": "f926561c",
+   "name": "extension/adult_public_lists.json",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c20c6fd5cc992a878cabe39b9e1f2b76ba70ddc1fa8bf8a78fd72c2ec167b362"
+    }
+   ],
    "licenses": [
     {
      "license": {
-      "name": "GPL-3.0 - review compatibility (AGPL-3.0 compatible)"
+      "name": "Mixed upstream terms (GPL-3.0, MIT, CC-BY-4.0)"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "extension/adult_public_lists.json"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Derived data. See THIRD_PARTY_NOTICES.md for attribution and open redistribution review."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/domain_public/bypass.txt",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "663a7797ba86ecf1b779160a1b53039c48d6fc89471030eb290e54e98f118c75"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0"
      }
     }
    ],
@@ -553,42 +1422,296 @@
      "value": "policy/domain_public/bypass.txt"
     },
     {
-     "name": "present",
-     "value": "True"
-    }
-   ],
-   "hashes": [
+     "name": "delivery",
+     "value": "git"
+    },
     {
-     "alg": "SHA-256",
-     "content": "663a7797ba86ecf1b779160a1b53039c48d6fc89471030eb290e54e98f118c75"
+     "name": "note",
+     "value": "Derived data. See THIRD_PARTY_NOTICES.md for attribution and open redistribution review."
     }
    ]
   },
   {
    "type": "data",
-   "name": "Tranco top sites list (FP review only, not shipped)",
-   "version": "8PNVV",
+   "name": "extension/bypass_endpoints.json",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a08e95a24de9ad69b96051e6688d7ec296de5a73f022e51a5f359abe849d69e0"
+    }
+   ],
    "licenses": [
     {
      "license": {
-      "name": "Tranco terms - not redistributed"
+      "name": "GPL-3.0"
      }
     }
    ],
    "properties": [
     {
      "name": "file",
-     "value": "policy/domain_public/provenance.json"
+     "value": "extension/bypass_endpoints.json"
     },
     {
-     "name": "present",
-     "value": "True"
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Derived data. See THIRD_PARTY_NOTICES.md for attribution and open redistribution review."
     }
-   ],
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/domain_public/allow.txt",
+   "version": "27-rev-o",
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "7ca0ce901edff06ae50f876ed34b504faab9351b910915b52f638114b0a36d3f"
+     "content": "1c02da5e5207de5e30bbb6b34aec9adada31556bcacffe9b58d602e269627cd5"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/domain_public/allow.txt"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/domain_public/exceptions.txt",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "476f7d877c575a2a9787bfd658118e753640f951a85c94c16d4ba659cc3a0283"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/domain_public/exceptions.txt"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "extension/domain_exceptions.json",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b1ed2af6863a31cde5375b69234f9f8eae545d8d8cec71e6c915c9a875d79c1b"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "extension/domain_exceptions.json"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "domains.seed.txt",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "329d8db1306e42f377c70820ea9368948e72deb415ad182b69eec8e70a38ab89"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "domains.seed.txt"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/source.pdf",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f80dfbe04a4fbba71c39806021d9dbc98e9fdfdbf3702421ed8016d50895211d"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/source.pdf"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "policy/source_records.json",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "23927691143d399eb92217874c6aa16b4f339a2b372797bec18610677308c3d7"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/source_records.json"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "extension/locked_search_data.js",
+   "version": "27-rev-o",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fc29f0101bdef26175ffac18c22f270ec1077c34ddebda0d161f755f47791fd1"
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "extension/locked_search_data.js"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Local policy input or derivative. Rights review required. No license inferred."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "Tranco ranking",
+   "version": "8PNVV",
+   "properties": [
+    {
+     "name": "note",
+     "value": "Review reference only. Ranking not bundled. No digest claimed."
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://tranco-list.eu/list/8PNVV"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "Unicode data",
+   "version": "17.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "379658c028f64dcb8ac70c5ed7ef9313f3afe84d3924a11b15bde11a58447c43"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "Unicode-3.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/unicode17_runtime.json"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
+    },
+    {
+     "name": "note",
+     "value": "Generated tables. See policy/unicode17/provenance.json and LICENSE.txt in that directory."
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "name": "ICU-derived confusables",
+   "version": "76.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "32a1856bb1007c700af8a6bcfccafe64afa008728cfb2ff1b3b50d74042db3f1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "Unicode notice in policy/ICU-LICENSE.txt"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "file",
+     "value": "policy/icu_confusables.json"
+    },
+    {
+     "name": "delivery",
+     "value": "git"
     }
    ]
   }

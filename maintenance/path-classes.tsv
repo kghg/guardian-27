@@ -78,6 +78,7 @@ history	docs/history/releases/README.md
 history	docs/history/search-contracts.md
 history	docs/history/security/README.md
 history	docs/history/verification/README.md
+documentation	docs/installation.md
 documentation	docs/integrity-design.md
 documentation	docs/integrity-review.md
 documentation	docs/linux-wheel-target.md

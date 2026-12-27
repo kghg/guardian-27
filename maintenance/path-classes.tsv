@@ -88,6 +88,7 @@ documentation	docs/integrity-review.md
 documentation	docs/linux-wheel-target.md
 documentation	docs/media-dependencies.md
 documentation	docs/privacy.md
+documentation	docs/release-process.md
 critical	domain_expansion.py
 critical	domain_public.py
 critical	domains.seed.txt

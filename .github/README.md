@@ -7,7 +7,7 @@
 **[دليل المطوّر · Developer guide](../docs/README.md)**　·　[تغييرات Rev O](../CHANGELOG_REV_O.md)　·　[تقرير الأداء](../REPORT_REV_O.md)　·　[الملفات الكبيرة](../LARGE_FILES.md)
 
 > [!IMPORTANT]
-> **نسخة قيد التطوير.** توجد اختلافات في بصمات ملفات محمية تحتاج إلى مراجعة قبل اعتماد الإصدار. راجع [فحوص السلامة](../docs/README.md#verification) قبل إعداد بيئة التشغيل.
+> **نسخة قيد التطوير.** تحقّق من البصمات قبل التشغيل. لا تعني مطابقتها أن النسخة صالحة للنشر. راجع [فحوص السلامة](../docs/README.md#verification) قبل إعداد بيئة التشغيل.
 
 ## كيف تختار وضع الحماية؟
 
@@ -36,9 +36,9 @@
 
 ## تجربة آمنة · Safe evaluation
 
-للأشخاص الذين يختبرون التصفية المحلية على الكمبيوتر. القواعد تفحص النص والروابط، ويضيف الوضع الهجين تحليلًا محليًا للوسائط المتاحة. قد يخطئ الحجب أو يفوت محتوى. يستطيع مسؤول الجهاز تعطيل الحماية. توجد اختلافات بصمات وحقوق توزيع معلّقة. ابدأ بتجربة معزولة دون سجل تصفح حقيقي.
+للأشخاص الذين يختبرون التصفية المحلية على الكمبيوتر. القواعد تفحص النص والروابط، ويضيف الوضع الهجين تحليلًا محليًا للوسائط المتاحة. قد يخطئ الحجب أو يفوت محتوى. يستطيع مسؤول الجهاز تعطيل الحماية. تطابق البصمات يخص نسخة التطوير. ما زالت حقوق التوزيع معلّقة. ابدأ بتجربة معزولة دون سجل تصفح حقيقي.
 
-Guardian combines a Chromium extension with a Python service for Arabic and English content filtering. Rules-only checks text and URLs. Hybrid adds local media analysis. This development candidate is for supervised evaluation. It can miss content and block legitimate pages. It cannot enforce controls against a local administrator. Fingerprint discrepancies and redistribution rights remain open.
+Guardian combines a Chromium extension with a Python service for Arabic and English content filtering. Rules-only checks text and URLs. Hybrid adds local media analysis. This development candidate is for supervised evaluation. It can miss content and block legitimate pages. It cannot enforce controls against a local administrator. Check the [development baseline](../docs/development-baseline.md) before use. Redistribution rights and release verification remain open.
 
 **[اختبار لينكس · Linux trial](../docs/installation.md)** · [الخصوصية · Data flows](../docs/privacy.md) · [Threat model](../docs/THREAT_MODEL.md) · [Architecture](../docs/ARCHITECTURE.md)
 

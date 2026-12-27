@@ -31,7 +31,7 @@ For a real upgrade, record the old package hash, active policy sequence and exte
 
 - [ ] Resolve [Clefspeare13 attribution](domain-source-review.md) before distributing the aggregate or derived browser rules. Check every model and native dependency against [notices](../sbom/THIRD_PARTY_NOTICES.md).
 - [ ] Resolve [Pillow and Brotli exposure](media-dependencies.md), [optional dependency compatibility](dependency-review.md), outstanding security and quarantine gates. A successful PR run does not clear scheduled gates.
-- [ ] Close [unexplained pre-import differences](integrity-review.md), verify the [Linux wheel transition](linux-wheel-target.md) and approve coverage separately. Do not silently accept subsequent socket test or documentation edits.
+- [ ] Independently review [development baseline evidence](development-baseline.md) and the [Linux wheel transition](linux-wheel-target.md) for the release target. Verify all changes since the baseline, check coverage and authenticate the exact distribution separately. Historical Rev B source remains unavailable.
 - [ ] Verify installed Chromium behavior, Windows TraceLogging, macOS, enforced Linux Bubblewrap and network attempts using [privacy criteria](privacy.md). Check local credentials, raw data and personal paths in the actual archive. Pattern scanning is incomplete.
 - [ ] Obtain clean machine results, signed packages, complete SBOM, tested recovery and explicit owner approval of exact assets and notes. No platform support claim follows from portable fixtures alone.
 

@@ -148,6 +148,7 @@ documentation	maintenance/optional-trials.md
 critical	maintenance/path-classes.tsv
 critical	maintenance/probe_media_imports.py
 critical	maintenance/probe_optional.py
+critical	maintenance/probe_runtime_privacy.py
 critical	maintenance/registry.json
 critical	maintenance/rev-d-findings.json
 critical	maintenance/rev-d-native-inventory.json
@@ -475,6 +476,7 @@ maintenance	tests/test_local_player.js
 maintenance	tests/test_locked_dnr.py
 maintenance	tests/test_locked_search.js
 maintenance	tests/test_locked_spaced_leet.js
+maintenance	tests/test_optional_host_privacy.js
 maintenance	tests/test_ort_privacy.py
 maintenance	tests/test_personal_topic.js
 maintenance	tests/test_personal_topic_residuals.js
@@ -501,6 +503,7 @@ maintenance	tests/test_rev_o_domains.py
 maintenance	tests/test_rev_o_near_dup.py
 maintenance	tests/test_rev_o_stage2.py
 maintenance	tests/test_rev_o_text.py
+maintenance	tests/test_runtime_privacy_contract.py
 maintenance	tests/test_search_broker.js
 maintenance	tests/test_search_contracts.js
 maintenance	tests/test_search_routes.js

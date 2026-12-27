@@ -30,7 +30,7 @@ python3 -S tools/check_locked_policy.py
 | --- | --- |
 | Source inventory | Compares the entries in [the maintenance inventory](../maintenance/rev-n-integrity.json) outside `models/` and `wheelhouse/`. |
 | Full inventory | Also checks packaged binaries. A fresh clone lacks five [release assets](../LARGE_FILES.md). Verify their individual hashes when restoring them. |
-| Locked policy | Independently compares protected files with [the policy manifest](../policy/integrity.json). At revision `08cdf2d`, 37 paths differed. Review the changes before approving any new hashes. |
+| Locked policy | Independently compares protected files with [the policy manifest](../policy/integrity.json). Read the [current-source review](development-baseline.md) for the 28 historical holds resolved in policy v7. Stop on any mismatch. Compare against a separately trusted revision before accepting a change. |
 
 A passing source check alone cannot establish release readiness. The maintenance inventory tracks packaging changes. Previous packaging inventories remain available in Git history.
 

@@ -1,5 +1,7 @@
 # Dependency decisions, 26 December 2026
 
+See the [27 December isolated trials](../maintenance/optional-trials.md) for subsequent resolver and compatibility results.
+
 [Monitor run](https://github.com/kghg/guardian-27/actions/runs/51923880254) · [Registry](../maintenance/registry.json) · [Media review](media-dependencies.md)
 
 ## Unresolved pins

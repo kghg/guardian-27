@@ -143,8 +143,10 @@ critical	maintenance/check_wheel_evidence.py
 critical	maintenance/domain_audit.py
 critical	maintenance/monitor.py
 critical	maintenance/native_inventory.py
+documentation	maintenance/optional-trials.md
 critical	maintenance/path-classes.tsv
 critical	maintenance/probe_media_imports.py
+critical	maintenance/probe_optional.py
 critical	maintenance/registry.json
 critical	maintenance/rev-d-findings.json
 critical	maintenance/rev-d-native-inventory.json
@@ -166,6 +168,10 @@ critical	maintenance/test_monitor.py
 critical	maintenance/test_paths.py
 critical	maintenance/test_update_check.py
 critical	maintenance/test_wheel_security.py
+critical	maintenance/trials/checkfw.lock
+critical	maintenance/trials/checklite.lock
+critical	maintenance/trials/checkst.lock
+critical	maintenance/trials/lite25.lock
 critical	maintenance/update_check.py
 critical	maintenance/wheel_security.py
 critical	manifests/MODEL_SOURCES.md

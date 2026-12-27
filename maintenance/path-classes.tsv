@@ -92,6 +92,7 @@ documentation	docs/integrity-transition.md
 documentation	docs/integrity-transition.tsv
 documentation	docs/linux-wheel-target.md
 documentation	docs/media-dependencies.md
+documentation	docs/packaging.md
 documentation	docs/privacy.md
 documentation	docs/release-process.md
 documentation	docs/roadmap.md
@@ -520,6 +521,7 @@ maintenance	tests/test_supply_chain.py
 maintenance	tests/test_text_batch.js
 maintenance	tests/test_text_overload_retry.js
 maintenance	tests/test_trial_ipc.py
+maintenance	tests/test_trial_kit.py
 maintenance	tests/test_unicode_v18.js
 maintenance	tests/test_v10.py
 maintenance	tests/test_v12.py
@@ -568,6 +570,7 @@ critical	tools/build_domain_rules.py
 critical	tools/build_locked_dnr_compat.py
 critical	tools/build_locked_policy.py
 critical	tools/build_public_domain_lists.py
+critical	tools/build_trial_kit.py
 critical	tools/build_unicode17.py
 critical	tools/build_whisper_candidate.py
 critical	tools/check_filesystem_sandbox.py

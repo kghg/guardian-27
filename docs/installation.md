@@ -66,3 +66,5 @@ python3 -m pip --python "$py" install --no-index --only-binary=:all: --require-h
 5. If connection fails, check the server terminal, port, enrollment, token and exact extension ID. If isolation or native libraries fail, stop and inspect the environment. Do not open a firewall port. For visual analysis review [hybrid setup](../HYBRID_SETUP.md) separately. It requires additional libraries and trusted models.
 
 Stop the foreground process with Ctrl+C. Remove the extension and disposable browser profile. Inspect the trial directory before discarding its environment and configuration, including the token. Review backups and crash remnants separately. Keep older installations separate during upgrades. See [rollback notes](MIGRATION_ROLLBACK.md). This manual browser path and a complete upgrade cycle still require physical validation.
+
+للتجربة من أرشيف محلي، راجع [بناء حزم الاختبار والتحقق منها · Build and verify local trial archives](packaging.md).

@@ -172,7 +172,7 @@
   "policy/domain_public/exceptions.txt": "476f7d877c575a2a9787bfd658118e753640f951a85c94c16d4ba659cc3a0283",
   "policy/domain_public/provenance.json": "7ca0ce901edff06ae50f876ed34b504faab9351b910915b52f638114b0a36d3f",
   "policy/icu_confusables.json": "32a1856bb1007c700af8a6bcfccafe64afa008728cfb2ff1b3b50d74042db3f1",
-  "policy/integrity.json": "f1a2f5382fd05e0f1d959100ba2c34b312438692e9df4b4fa4ce55816cf3855a",
+  "policy/integrity.json": "08f6f66f3c49d6b640921260b26ae39203b959d20c7f17f970c93e0fd057c995",
   "policy/locked_dnr_compat.meta.json": "4e2ad3920ff38f39033f068f836c76f2f5d4cf27197866c2f3d7cf44e5485268",
   "policy/portable_contract.json": "03177100e6b46b375d6fa33147a793d537b0429e6fee99a8d6b8f5c22e36c092",
   "policy/search_aliases_v17.json": "b10eef00511c2eb752f822643e0f615aba2cd4363d3f789bd9724215cabbe66f",

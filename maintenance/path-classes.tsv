@@ -67,6 +67,7 @@ documentation	docs/V27_AUDIO_SETUP.md
 documentation	docs/application/claude-for-oss.md
 documentation	docs/assets/guardian.svg
 documentation	docs/dependency-review.md
+documentation	docs/development-baseline.md
 documentation	docs/domain-source-review.md
 critical	docs/evaluation/320n-s2.json
 documentation	docs/evaluation/README.md
@@ -455,6 +456,7 @@ maintenance	tests/test_adapters.js
 maintenance	tests/test_admin_broker.js
 maintenance	tests/test_admin_guard.js
 maintenance	tests/test_admin_v15.js
+maintenance	tests/test_baseline_contracts.py
 maintenance	tests/test_crypto_v24.py
 maintenance	tests/test_filter.py
 maintenance	tests/test_ipc_v20.py

@@ -19,6 +19,20 @@ python3 -BS maintenance/monitor.py --mode integrity --source-only
 
 فحص المصدر يستثني مجلدَي النماذج والعجلات بالكامل. توقّف عند أي اختلاف. The source check excludes all of `models/` and `wheelhouse/`, including the five separately restored assets. The temporary test below checks its three pinned wheels during installation. Stop on discrepancies. Use [full verification](README.md#verification) before media evaluation.
 
+## تجربة الخدمة بأمر واحد · One-command service trial
+
+على لينكس x86-64 مع Python 3.13 ودعم venv وpip يدعم `--python` ومكتبة `libseccomp.so.2`، شغّل الأمر التالي بحساب عادي في بيئة اختبار معزولة. أبقِ الاتصال المحلي متاحاً. عند ظهور PASS تنتهي الخدمة وتُحذف بيئة التجربة. لا تبدأ حماية التصفح تلقائياً.
+
+Use Bash on Linux x86-64 with CPython 3.13, venv, pip supporting `--python`, sha256sum, an executable /tmp and libseccomp.so.2. Use an unprivileged disposable account with external traffic blocked and loopback available.
+
+```sh
+bash tools/try_rules.sh
+```
+
+The [trial](../tools/try_rules.sh) checks source inventory and a pinned three-wheel test lock, creates a private temporary environment and starts the actual rules server on a temporary loopback port. The [client](../tools/trial_ipc.py) checks the encrypted profile reply and two synthetic weather queries in Arabic and English. No token needs to be entered. PASS means the service stopped after those checks. It does not verify the browser, filtering accuracy or hybrid mode. Normal exit removes the trial directory. After an interrupted run, inspect only your own temporary directory for remnants. No autostart entry or permanent installation is created.
+
+For browser evaluation continue to manual integration below. For visual analysis review [hybrid prerequisites](../HYBRID_SETUP.md) separately. Keep existing configurations and trust keys separate. On failure stop and consult [troubleshooting](troubleshooting.md). Do not disable isolation, edit pins or run as root.
+
 ## اختبار دون متصفح · Test without a browser
 
 From a clean checkout with Bash, Python 3.13, venv support and pip with --python support, inspect [the three pins](../manifests/linux-cp313-x86_64.candidate.lock). This temporary smoke test needs the tracked wheels only.

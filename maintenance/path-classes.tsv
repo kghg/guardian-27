@@ -519,6 +519,7 @@ maintenance	tests/test_stream_v17.py
 maintenance	tests/test_supply_chain.py
 maintenance	tests/test_text_batch.js
 maintenance	tests/test_text_overload_retry.js
+maintenance	tests/test_trial_ipc.py
 maintenance	tests/test_unicode_v18.js
 maintenance	tests/test_v10.py
 maintenance	tests/test_v12.py
@@ -609,6 +610,8 @@ critical	tools/smoke_models.py
 critical	tools/smoke_rules_install.sh
 critical	tools/smoke_warm_media.py
 critical	tools/stage_domain_corpus.py
+critical	tools/trial_ipc.py
+critical	tools/try_rules.sh
 critical	tools/verify.py
 critical	tools/verify_release.py
 critical	tools/verify_runtime_wheels.py

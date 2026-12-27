@@ -144,6 +144,7 @@ critical	maintenance/domain_audit.py
 critical	maintenance/monitor.py
 critical	maintenance/native_inventory.py
 critical	maintenance/path-classes.tsv
+critical	maintenance/probe_media_imports.py
 critical	maintenance/registry.json
 critical	maintenance/rev-d-findings.json
 critical	maintenance/rev-d-native-inventory.json

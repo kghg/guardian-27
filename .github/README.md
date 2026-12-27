@@ -1,58 +1,68 @@
-<img src="../docs/assets/guardian.svg" width="100%" alt="Guardian 27 · Rev O — Local content filtering" />
+![Guardian 27 · Rev O](../docs/assets/guardian.svg)
 
-# Guardian | الحماية المحلية أثناء التصفّح
+# Guardian 27 | تصفية المحتوى محلياً
 
-يجمع Guardian بين إضافة لمتصفّحات Chromium ومحرّك Python على الكمبيوتر. يفحص عبارات البحث والروابط للمساعدة في حجب المحتوى الإباحي، ويتيح فحص الصور ولقطات الفيديو محليًا في الوضع الهجين.
+يساعد Guardian على حجب محتوى البالغين بالعربية والإنجليزية عبر إضافة Chromium ومحرّك Python محلي. **نسخة تطوير للتقييم في بيئة معزولة.** قد يحجب صفحات سليمة أو يفوّت محتوى، ويستطيع مسؤول الجهاز تعطيله.
 
-**[دليل المطوّر · Developer guide](../docs/README.md)**　·　[تغييرات Rev O](../CHANGELOG_REV_O.md)　·　[تقرير الأداء](../REPORT_REV_O.md)　·　[الملفات الكبيرة](../LARGE_FILES.md)
+Guardian helps filter adult content in Arabic and English with a Chromium extension and a local Python engine. **Development build for supervised desktop evaluation.** Expect missed content and incorrect blocks. A device administrator can disable controls.
 
-> [!IMPORTANT]
-> **نسخة قيد التطوير.** تحقّق من البصمات قبل التشغيل. لا تعني مطابقتها أن النسخة صالحة للنشر. راجع [فحوص السلامة](../docs/README.md#verification) قبل إعداد بيئة التشغيل.
+[ابدأ هنا · Start](../docs/installation.md) · [حل المشكلات · Troubleshooting](../docs/troubleshooting.md) · [الخصوصية · Privacy](../docs/privacy.md) · [الدعم · Support](../SUPPORT.md)
 
-## كيف تختار وضع الحماية؟
+## جرّب القواعد دون متصفح · Try the rules without a browser
 
-| الوضع | ما الذي يفحصه؟ | الإعداد |
-| ---: | ---: | ---: |
-| القواعد فقط | الروابط والنطاقات والنصوص من دون تحميل نموذج الرؤية | [دليل القواعد](../LOCAL_ONLY_SETUP.md) |
-| الهجين | يضيف تحليلًا بصريًا باستخدام NudeNet للوسائط التي يستطيع المحرّك قراءتها | [دليل الوضع الهجين](../HYBRID_SETUP.md) |
+على لينكس x86-64، افتح الطرفية في مجلد المشروع. تحتاج إلى Bash وPython 3.13 مع venv ونسخة pip تدعم الخيار `--python`. لا تستخدم ملف تصفحك الشخصي. ملفات Rev N الكبيرة وحدها لا تثبّت البرنامج.
 
-على سبيل المثال، يمكن للقواعد تقييم عبارة بحث قبل ظهور النتائج. إذا كان المحتوى داخل صورة من دون نص يصفه، يحتاج تقييم الصورة نفسها إلى الوضع الهجين وإمكانية قراءة بياناتها.
+On an isolated Linux x86-64 machine with Bash, CPython 3.13, venv and pip supporting `--python`, run from the checkout root. The Rev N asset collection is not an installer. Windows and macOS installation remain unverified.
 
-## خريطة المشروع
-
-| المجال | نقطة البداية |
-| ---: | ---: |
-| واجهة المتصفّح والبحث والتعامل مع الصفحات | [الإضافة](../extension/) · [قواعد البحث](../extension/search_guard.js) |
-| اختيار الوضع وتشغيل المحرّك | [المشغّل](../start_guardian.py) · [ملفات الحماية](../profiles.py) |
-| تحليل الوسائط والفيديو | [فحص الوسائط](../media_scan.py) · [تتبّع اللقطات](../temporal.py) |
-| مراجعة تغييرات الحماية | [السياسات](../policy/) · [الاختبارات](../tests/) · [التقارير](../reports/) |
-| نقل منطق القرار إلى منصّات أخرى | [أمثلة Swift وKotlin](../platform/README.md) |
-
-أمثلة Apple وAndroid توضّح منطق اتخاذ القرار فقط. يتطلّب تشغيله على الهاتف تطبيقًا يتولّى قراءة المحتوى وتنفيذ الحجب.
-
----
-
-**Guardian 27 · Rev O** is a desktop development candidate for local adult-content filtering. Start with the [developer guide](../docs/README.md) for architecture, offline prerequisites and integrity checks.
-
-## تجربة آمنة · Safe evaluation
-
-للأشخاص الذين يختبرون التصفية المحلية على الكمبيوتر. القواعد تفحص النص والروابط، ويضيف الوضع الهجين تحليلًا محليًا للوسائط المتاحة. قد يخطئ الحجب أو يفوت محتوى. يستطيع مسؤول الجهاز تعطيل الحماية. تطابق البصمات يخص نسخة التطوير. ما زالت حقوق التوزيع معلّقة. ابدأ بتجربة معزولة دون سجل تصفح حقيقي.
-
-Guardian combines a Chromium extension with a Python service for Arabic and English content filtering. Rules-only checks text and URLs. Hybrid adds local media analysis. This development candidate is for supervised evaluation. It can miss content and block legitimate pages. It cannot enforce controls against a local administrator. Check the [development baseline](../docs/development-baseline.md) before use. Redistribution rights and release verification remain open.
-
-**[اختبار لينكس · Linux trial](../docs/installation.md)** · [الخصوصية · Data flows](../docs/privacy.md) · [Threat model](../docs/THREAT_MODEL.md) · [Architecture](../docs/ARCHITECTURE.md)
-
-```mermaid
-flowchart LR
-  A[Page or search] --> B[Chromium rules]
-  B --> C[Local Python service]
-  C --> D[Text and domain checks]
-  C --> E[Optional local visual analysis]
+```sh
+bash tools/smoke_rules_install.sh "$(command -v python3.13)"
 ```
 
-Use the temporary rules test in the Linux trial to verify a weather query. Browser settings and tokens persist locally. Normal browsing and dependency downloads still use the network. Crash files may remain. Report overblocking or missed content through [support](../SUPPORT.md) using synthetic examples only. Report vulnerabilities [privately](../SECURITY.md).
+**النتيجة المتوقعة** ينتهي الأمر برمز خروج صفر بعد السماح بعبارة الطقس الاصطناعية، ثم تُزال بيئة الاختبار. لا يثبّت الاختبار الإضافة ولا يبدأ حماية التصفح.
 
-[Contribute and run tests](../CONTRIBUTING.md) · [Change history](../CHANGELOG.md) · [Integrity plan](../docs/integrity-design.md) · [Redistribution limits](../docs/domain-source-review.md)
+**Expected result** Exit code zero means the [temporary test](../tools/smoke_rules_install.sh) allowed `weather forecast`, checked private configuration and confirmed ONNX Runtime stayed unloaded. The temporary environment is removed. The test does not install the extension or protect your browser.
+
+## اختيار الوضع · Choose a mode
+
+| الوضع · Mode | ما يُفحص · Scope | الخطوة التالية · Next |
+| --- | --- | --- |
+| القواعد فقط · Rules-only | البحث والنصوص والروابط والنطاقات، دون تحليل بصري · Searches, text, URLs and domains without visual inference | [توصيل الإضافة · Connect Chromium](../docs/installation.md) |
+| الهجين · Hybrid | يضيف فحصاً محلياً للصور ولقطات الفيديو المتاحة · Adds local checks for accessible images and sampled frames | [متطلبات النماذج · Model setup](../HYBRID_SETUP.md) |
+
+```mermaid
+flowchart TD
+  A[Chromium extension] --> B[Packaged browser rules]
+  A --> C[Local service on 127.0.0.1]
+  C --> D[Text and domain rules]
+  C --> E[Optional media analysis]
+```
+
+قد تصل نصوص وصور حساسة إلى الخدمة المحلية. تبقى الإعدادات ورمز الاتصال على الجهاز. التصفح وتنزيل الاعتماديات يستخدمان الشبكة. تعذّر الفحص لا يعني أن المحتوى آمن.
+
+Sensitive text and media may reach the local service. Settings and the connection token persist locally. Browsing and dependency downloads still use the network. An unknown decision is not a safety verdict. Review [data retention and optional site access](../docs/privacy.md), the [threat model](../docs/THREAT_MODEL.md) and [limitations](../docs/KNOWN_LIMITATIONS.md).
+
+## المساعدة والمساهمة · Help and contribute
+
+- [حجب خاطئ أو محتوى فائت · Report a filtering error](../docs/false-positives.md) — أمثلة مصطنعة فقط · Synthetic examples only.
+- [بلاغ أمني خاص · Report a vulnerability privately](../SECURITY.md) — لا تنشر تفاصيل الثغرات أو رموز الاتصال · Never post vulnerability details or tokens publicly.
+- [دليل المساهم · Contributing](../CONTRIBUTING.md) · [السلوك · Conduct](../CODE_OF_CONDUCT.md) · [المعمارية · Architecture](../docs/ARCHITECTURE.md) · [الاختبارات · Verification](../docs/README.md#verification).
+
+```sh
+python3 -B tests/test_filter.py
+node tests/test_adapters.js
+```
+
+## خريطة المشروع · Code map
+
+[الإضافة · Extension](../extension/) · [البحث · Search](../extension/search_guard.js) · [الأوضاع · Profiles](../profiles.py) · [تحليل الوسائط · Media](../media_scan.py) · [السياسات · Policy](../policy/) · [الاختبارات · Tests](../tests/)
+
+[أمثلة Swift وKotlin](../platform/README.md) توضّح منطق القرار فقط. These examples do not provide mobile filtering apps. For historical context see [Rev O changes](../CHANGELOG_REV_O.md) and [recorded results](../REPORT_REV_O.md).
+
+## حالة المشروع · Project status
+
+[خطة العمل · Roadmap](../docs/roadmap.md) · [التغييرات · Changelog](../CHANGELOG.md) · [الأرشيف · History](../docs/history/README.md) · [شروط الإصدار · Release gates](../docs/release-process.md)
+
+مطابقة البصمات تخص ملفات التطوير. لا تزال مراجعة حقوق التوزيع والأمان مطلوبة. Development integrity checks do not certify a release. Review [distribution rights](../docs/domain-source-review.md), [dependency findings](../docs/media-dependencies.md) and the [integrity process](../docs/integrity-design.md) before packaging.
 
 ## License · الترخيص
 

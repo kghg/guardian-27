@@ -73,6 +73,7 @@ critical	docs/evaluation/320n-s2.json
 documentation	docs/evaluation/README.md
 critical	docs/evaluation/dual.json
 critical	docs/evaluation/rules.json
+documentation	docs/false-positives.md
 history	docs/history/README.md
 history	docs/history/compatibility/basar.md
 history	docs/history/legacy/text-ml.md
@@ -93,6 +94,8 @@ documentation	docs/linux-wheel-target.md
 documentation	docs/media-dependencies.md
 documentation	docs/privacy.md
 documentation	docs/release-process.md
+documentation	docs/roadmap.md
+documentation	docs/troubleshooting.md
 critical	domain_expansion.py
 critical	domain_public.py
 critical	domains.seed.txt

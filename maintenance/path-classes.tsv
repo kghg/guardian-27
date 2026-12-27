@@ -86,6 +86,8 @@ history	docs/history/verification/README.md
 documentation	docs/installation.md
 documentation	docs/integrity-design.md
 documentation	docs/integrity-review.md
+documentation	docs/integrity-transition.md
+documentation	docs/integrity-transition.tsv
 documentation	docs/linux-wheel-target.md
 documentation	docs/media-dependencies.md
 documentation	docs/privacy.md

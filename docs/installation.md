@@ -17,7 +17,7 @@ git rev-parse HEAD
 python3 -BS maintenance/monitor.py --mode integrity --source-only
 ```
 
-فحص المصدر يستثني الأصول الخمسة المستعادة. توقّف عند أي اختلاف. The source check excludes five separately restored assets. Stop on discrepancies. Use [full verification](README.md#verification) before media evaluation.
+فحص المصدر يستثني مجلدَي النماذج والعجلات بالكامل. توقّف عند أي اختلاف. The source check excludes all of `models/` and `wheelhouse/`, including the five separately restored assets. The temporary test below checks its three pinned wheels during installation. Stop on discrepancies. Use [full verification](README.md#verification) before media evaluation.
 
 ## اختبار دون متصفح · Test without a browser
 

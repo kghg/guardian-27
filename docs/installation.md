@@ -4,7 +4,22 @@
 
 Use a disposable account or VM, no personal browsing profile. See [Linux target](linux-wheel-target.md) and [release blockers](integrity-review.md). Budget disk for the checkout, five downloads, extracted wheels and a private test directory. No minimum RAM or five-minute setup has been demonstrated.
 
-## Test without a browser
+## الحصول على النسخة · Get the source
+
+استخدم نسخة نظيفة داخل جهاز افتراضي أو حساب اختبار. يحتاج الاستنساخ إلى الشبكة. افصل الاتصال الخارجي قبل التجربة وأبقِ الاتصال المحلي متاحاً. احفظ معرّف النسخة للمقارنة عند الإبلاغ عن مشكلة.
+
+Clone on a staging machine with Git and adequate disk space. Record the commit locally. Disconnect external networking before testing, leaving loopback available. Skip the clone if you already have a clean checkout.
+
+```sh
+git clone --depth=1 https://github.com/kghg/guardian-27.git
+cd guardian-27
+git rev-parse HEAD
+python3 -BS maintenance/monitor.py --mode integrity --source-only
+```
+
+فحص المصدر يستثني الأصول الخمسة المستعادة. توقّف عند أي اختلاف. The source check excludes five separately restored assets. Stop on discrepancies. Use [full verification](README.md#verification) before media evaluation.
+
+## اختبار دون متصفح · Test without a browser
 
 From a clean checkout with Bash, Python 3.13, venv support and pip with --python support, inspect [the three pins](../manifests/linux-cp313-x86_64.candidate.lock). This temporary smoke test needs the tracked wheels only.
 
@@ -14,7 +29,11 @@ bash tools/smoke_rules_install.sh "$(command -v python3.13)"
 
 It checks dependency resolution, private configuration, a neutral weather query and absence of an imported ONNX runtime. It removes its temporary environment. For separate media inventory review, [restore the assets](../LARGE_FILES.md) on an authorized staging machine, then run `python3 -BS maintenance/check_wheel_evidence.py`. Keep the runtime offline. Do not install a failed or unreviewed candidate on a personal device.
 
-## Manual integration test after review
+ينشئ الاختبار بيئة مؤقتة، ويختبر عبارة طقس محايدة ثم ينظف ملفاته. إذا ظهر خطأ، راجع [حل المشكلات](troubleshooting.md). لا تشارك المخرجات الخام.
+
+## توصيل المتصفح يدوياً · Manual integration after review
+
+استخدم ملف متصفح جديداً وفعّل وضع المطوّر في صفحة الإضافات. حمّل مجلد الإضافة وسجّل معرّفها محلياً. أنشئ إعداداً مؤقتاً بالأوامر أدناه، وأضف معرّف الإضافة وحده إلى الأصول المسموح بها. شغّل الخدمة ثم أدخل الرمز داخل خيارات الإضافة واختبر الاتصال. لا تمنح إذن جميع المواقع لمجرد اختبار الاتصال.
 
 1. In an isolated Linux test system, use a fresh Chromium profile. Open chrome://extensions, enable developer mode and load the [extension directory](../extension/) unpacked. Record the assigned extension ID locally.
 2. From the checkout, create an unused private test directory outside Git and install only local wheels.

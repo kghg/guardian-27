@@ -4,7 +4,7 @@
     "CHANGELOG.md": "0407a1d11d282e9845dd528c23b57e57a59db35070598f93fd8c80039bf32e94",
     "HARDENING_REV_A.md": "bf9ea0842ab7e341b256a7d2affe5d033aab1249477fbf27a23b8c2f84131e49",
     "HARDENING_REV_B.md": "faa715c874294c98e5b408f057108e28165879033f0e9c7123010e52af1b8e66",
-    "README.md": "9567d18d1c617f765f35dd5512eaa028a516bf7185e03f11d556cf4e3d684109",
+    "README.md": "465f28dcdb3af6276c08a1d05839e7ae7d079b8cd2a316ca9b08684a73f56889",
     "START_HERE.md": "a9f3762958f0e62c54d203d9b84db9a569f8133e541b93436a2b11c8c167595d",
     "adult_filter.py": "ad8a035a838dc27e3093db9e4df313adc0b29a699f085bf78ed7c38c35ede11d",
     "audio_signals.py": "9cb16baa7485ccd4862fb55d4d018ae3aaf3ba1b9f1e5d4495c0643690a0f7e5",
@@ -241,5 +241,5 @@
     "wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl": "da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4",
     "whisper_local.py": "d524f88bd71e2cb09cca5afeefadb8d8b56b8a13be86c44d75d00e7e71bc66e8"
   },
-  "version": 7
+  "version": 8
 }

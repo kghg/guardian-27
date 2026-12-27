@@ -540,6 +540,7 @@ critical	text_ml.py
 critical	third_party/licenses/Apache-2.0.txt
 critical	third_party/licenses/BigDargon.txt
 critical	third_party/licenses/CC-BY-4.0.txt
+documentation	third_party/licenses/Clefspeare13.txt
 critical	third_party/licenses/GPL-3.0.txt
 critical	third_party/licenses/OpenAI-Whisper.txt
 critical	third_party/licenses/Silero.txt

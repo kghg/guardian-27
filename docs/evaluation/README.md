@@ -31,3 +31,5 @@ The [server fixture](../../tools/real_isolated_smoke.py) generates 64×64 solid 
 | [Dual](dual.json) | 1194.16 | 1819.01 | 1740.13 |
 
 No positive media samples were used. Do not extrapolate a per-minute figure, compare text timing to media timing or report real-world accuracy. Before a performance claim, use independently labeled, authorized samples, repeat runs, report uncertainty, language and category breakdowns and account for unavailable decisions.
+
+See the [later IPC comparison](ipc/README.md) for search versus page decisions, list checks and the video duration boundary.

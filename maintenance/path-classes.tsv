@@ -72,6 +72,10 @@ documentation	docs/domain-source-review.md
 critical	docs/evaluation/320n-s2.json
 documentation	docs/evaluation/README.md
 critical	docs/evaluation/dual.json
+critical	docs/evaluation/ipc/320n-s2.json
+documentation	docs/evaluation/ipc/README.md
+critical	docs/evaluation/ipc/dual.json
+critical	docs/evaluation/ipc/rules-only.json
 critical	docs/evaluation/rules.json
 documentation	docs/false-positives.md
 history	docs/history/README.md
@@ -480,6 +484,7 @@ maintenance	tests/test_local_player.js
 maintenance	tests/test_locked_dnr.py
 maintenance	tests/test_locked_search.js
 maintenance	tests/test_locked_spaced_leet.js
+maintenance	tests/test_measure_local.py
 maintenance	tests/test_optional_host_privacy.js
 maintenance	tests/test_ort_privacy.py
 maintenance	tests/test_personal_topic.js
@@ -592,6 +597,7 @@ critical	tools/import_unicode_confusables.py
 critical	tools/init_config.py
 critical	tools/install_local.py
 critical	tools/live_publisher.py
+critical	tools/measure_local.py
 critical	tools/model_manifest.py
 critical	tools/pair_preflight_rev_b.py
 critical	tools/perf_probe.py

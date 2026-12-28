@@ -68,3 +68,23 @@ Follow surrounding Python and JavaScript conventions, keep diffs focused and avo
 * **Sensitive changes** — request maintainer review for permission, origin, IPC, model, decoder, sandbox, storage, update and network changes. Explain trust boundaries, failure behavior and rollback. Use synthetic negative tests. Route suspected vulnerabilities through [security reporting](SECURITY.md).
 
 Open one PR per concern. List files, baseline commit, test commands and outcomes, privacy and compatibility effects, rollback and deferred work. Include safe UI evidence when relevant. Never commit personal configuration, tokens, captured traffic or private media.
+
+## Starter tasks
+
+اختر مهمة واحدة، وابحث عن بلاغ مماثل قبل البدء. اذكر معرّف المهمة والنسخة وخطوات التحقق. اترك الثغرات للقناة الخاصة.
+
+Search [issues](https://github.com/kghg/guardian-27/issues) for duplicates. Mention the task ID and intended scope in an existing issue or a new relevant report. These are proposed tasks, with no implied assignment. Keep a failing reproduction local until the fix and its regression test pass together.
+
+| ID and experience | One change | Acceptance evidence |
+| --- | --- | --- |
+| D1 First contribution | Review the Arabic and English cleanup steps in [setup](docs/installation.md) | Identify one ambiguity, align both instructions and walk through them in a disposable environment. Preserve the warning about private settings. |
+| D2 First contribution | Improve one [troubleshooting](docs/troubleshooting.md) entry for failed enrollment | Give the symptom, a safe local check and the stop condition. A reader can distinguish an ID mismatch from a stopped service without revealing a token. |
+| D3 First contribution | Check an Arabic label in the extension options | Cite the UI location and verify right-to-left display with dummy values. Show that the action and permission remain unchanged. |
+| T1 Familiar with Python | Add a neutral Arabic normalization pair to [filter tests](tests/test_filter.py) | Document expected decisions for the variant and a benign neighbor. Run the filter suite and explain any difference. |
+| T2 Familiar with JavaScript | Add a reserved-domain case to [search contracts](tests/test_search_contracts.js) | Cover a matching route and an unrelated path. Run the suite with Node and document expected extraction without live traffic. |
+| R1 Rules reviewer | Trace one [derived input](docs/domain-source-review.md) | Record revision, transformation, rights evidence, required notice and gaps. Leave unresolved imports on hold. |
+| E1 Experienced evaluator | Repeat one [IPC scenario](docs/evaluation/ipc/README.md) | Fix commit, mode and fixture. Separate cold and repeated timings, failures and unknown decisions. Explain language and media limits. |
+| E2 Experienced platform tester | Check one [privacy boundary](docs/privacy.md) on a disposable desktop | Record platform, enforcement method, expected boundary and sanitized pass, fail or unavailable result. Stop and report suspected escapes privately. |
+| E3 Experienced packager | Rehearse one clean [trial build](docs/packaging.md) | Compare independently rebuilt bytes and report only the revision, check outcomes and discrepancies. Do not attach archives or sign anything. |
+
+For new paths follow [classification and integrity review](docs/integrity-design.md). Link the relevant [roadmap](docs/roadmap.md) row. Maintainers use the [review cycle](docs/maintainer-guide.md).

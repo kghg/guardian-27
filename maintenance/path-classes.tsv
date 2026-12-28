@@ -95,9 +95,12 @@ documentation	docs/integrity-review.md
 documentation	docs/integrity-transition.md
 documentation	docs/integrity-transition.tsv
 documentation	docs/linux-wheel-target.md
+documentation	docs/maintainer-guide.md
 documentation	docs/media-dependencies.md
 documentation	docs/packaging.md
+documentation	docs/pilot.md
 documentation	docs/privacy.md
+documentation	docs/project-review.md
 documentation	docs/release-process.md
 documentation	docs/roadmap.md
 documentation	docs/troubleshooting.md

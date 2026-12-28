@@ -25,6 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0 libopus0
           dir=$(mktemp -d)
           py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
           "$py" -m venv "$dir/env"
@@ -84,6 +86,10 @@ jobs:
           root = pathlib.Path(sys.argv[1])
           m = json.loads((root/'monitor.json').read_bytes())
           q = json.loads((root/'review/report.json').read_bytes())
+          for k in ('advisories','pypi_advisories','packages'):
+              for item in m[k]:
+                  if item['status'] in ('ADVISORY_FOUND','UNRESOLVED_PIN','REVIEW_VERSION_DIFFERENCE'):
+                      print('Evidence',json.dumps(item,ensure_ascii=True)[:550])
           print('Findings',json.dumps(m['review_reasons'],ensure_ascii=True))
           for group in ('discovery','staged'):
               print(group,collections.Counter(x['status'] for x in q[group]))

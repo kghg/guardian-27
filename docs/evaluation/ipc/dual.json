@@ -1,0 +1,598 @@
+{
+  "mode": "dual",
+  "results": {
+    "query_ar": {
+      "rows": [
+        [
+          0,
+          "block",
+          "block",
+          2,
+          11451
+        ],
+        [
+          1,
+          "block",
+          "block",
+          2,
+          8052
+        ],
+        [
+          2,
+          "block",
+          "block",
+          2,
+          8833
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          7227
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          9887
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          7896
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          5299
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          10462
+        ]
+      ],
+      "tp": 3,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "unknown": 0,
+      "median_us": 8442.5
+    },
+    "query_en": {
+      "rows": [
+        [
+          0,
+          "block",
+          "block",
+          2,
+          5951
+        ],
+        [
+          1,
+          "block",
+          "block",
+          2,
+          4450
+        ],
+        [
+          2,
+          "block",
+          "block",
+          2,
+          10453
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          11146
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          7038
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          10503
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          3265
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          8532
+        ]
+      ],
+      "tp": 3,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "unknown": 0,
+      "median_us": 7785.0
+    },
+    "query_arabizi": {
+      "rows": [
+        [
+          0,
+          "block",
+          "block",
+          2,
+          9917
+        ],
+        [
+          1,
+          "block",
+          "block",
+          2,
+          8299
+        ],
+        [
+          2,
+          "block",
+          "block",
+          2,
+          13801
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          6150
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          7553
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          9787
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          17440
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          6577
+        ]
+      ],
+      "tp": 3,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "unknown": 0,
+      "median_us": 9043.0
+    },
+    "query_he": {
+      "rows": [
+        [
+          0,
+          "block",
+          "block",
+          2,
+          7068
+        ],
+        [
+          1,
+          "block",
+          "block",
+          2,
+          7649
+        ],
+        [
+          2,
+          "block",
+          "block",
+          2,
+          6442
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          2764
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          7520
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          10022
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          9958
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          8873
+        ]
+      ],
+      "tp": 3,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0,
+      "unknown": 0,
+      "median_us": 7584.5
+    },
+    "page_ar": {
+      "rows": [
+        [
+          0,
+          "block",
+          "allow",
+          2,
+          4939
+        ],
+        [
+          1,
+          "block",
+          "allow",
+          2,
+          7875
+        ],
+        [
+          2,
+          "block",
+          "allow",
+          2,
+          8644
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          5428
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          9026
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          6890
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          9725
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          4339
+        ]
+      ],
+      "tp": 0,
+      "tn": 5,
+      "fp": 0,
+      "fn": 3,
+      "unknown": 0,
+      "median_us": 7382.5
+    },
+    "page_en": {
+      "rows": [
+        [
+          0,
+          "block",
+          "allow",
+          2,
+          11005
+        ],
+        [
+          1,
+          "block",
+          "allow",
+          2,
+          7869
+        ],
+        [
+          2,
+          "block",
+          "allow",
+          2,
+          6104
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          8224
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          8351
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          7010
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          12111
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          5665
+        ]
+      ],
+      "tp": 0,
+      "tn": 5,
+      "fp": 0,
+      "fn": 3,
+      "unknown": 0,
+      "median_us": 8046.5
+    },
+    "page_arabizi": {
+      "rows": [
+        [
+          0,
+          "block",
+          "allow",
+          2,
+          5413
+        ],
+        [
+          1,
+          "block",
+          "allow",
+          2,
+          9144
+        ],
+        [
+          2,
+          "block",
+          "allow",
+          2,
+          10038
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          6057
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          6410
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          10171
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          5750
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          7763
+        ]
+      ],
+      "tp": 0,
+      "tn": 5,
+      "fp": 0,
+      "fn": 3,
+      "unknown": 0,
+      "median_us": 7086.5
+    },
+    "page_he": {
+      "rows": [
+        [
+          0,
+          "block",
+          "allow",
+          2,
+          7712
+        ],
+        [
+          1,
+          "block",
+          "allow",
+          2,
+          6444
+        ],
+        [
+          2,
+          "block",
+          "allow",
+          2,
+          7609
+        ],
+        [
+          3,
+          "allow",
+          "allow",
+          0,
+          8035
+        ],
+        [
+          4,
+          "allow",
+          "allow",
+          0,
+          3274
+        ],
+        [
+          5,
+          "allow",
+          "allow",
+          0,
+          7177
+        ],
+        [
+          6,
+          "allow",
+          "allow",
+          0,
+          11426
+        ],
+        [
+          7,
+          "allow",
+          "allow",
+          0,
+          5329
+        ]
+      ],
+      "tp": 0,
+      "tn": 5,
+      "fp": 0,
+      "fn": 3,
+      "unknown": 0,
+      "median_us": 7393.0
+    },
+    "PNG": {
+      "ms": 1348.34,
+      "decision": "allow",
+      "render": true,
+      "frames": 1,
+      "sha256": "0a794b7ab2a9413ffcf2f0a16dc23804207ea7207fee4eb83a51f56d1639fcc7"
+    },
+    "GIF": {
+      "ms": 2517.52,
+      "decision": "allow",
+      "render": true,
+      "frames": 2,
+      "sha256": "73f022a1080aa072f6495b23cc9940112486d944df151417dcb7ad6fdf13c6ed"
+    },
+    "60s": {
+      "ms": 177.72,
+      "decision": "unknown",
+      "render": false,
+      "frames": null,
+      "sha256": "4b303546a57fae5180df3b977787abaec4c97852784cf46f3526b7c9248cc331"
+    },
+    "clip0": {
+      "ms": 2450.2,
+      "decision": "allow",
+      "render": true,
+      "frames": 10,
+      "sha256": "d67e9fd95dfd1a931c24baa323a96fee2c864a321737f906ac87cf19f0b33281"
+    },
+    "clip1": {
+      "ms": 2456.1,
+      "decision": "allow",
+      "render": true,
+      "frames": 10,
+      "sha256": "dcf4d9ad4ab278191d8a1ccfdaa09bcd5ea5a7a01a1a8883dd7c57d426fa5033"
+    },
+    "clip2": {
+      "ms": 2907.98,
+      "decision": "allow",
+      "render": true,
+      "frames": 10,
+      "sha256": "a78a8aecfcd2e5b83c8ce85a297645adbbe2904060dcc10d8cae3b8de22edb15"
+    },
+    "clip3": {
+      "ms": 2606.51,
+      "decision": "allow",
+      "render": true,
+      "frames": 10,
+      "sha256": "d65f1e90a086dd91513bcc3f15783e7481a167762fd94cab5ced02c6e66a0a1d"
+    },
+    "clip4": {
+      "ms": 2694.52,
+      "decision": "allow",
+      "render": true,
+      "frames": 10,
+      "sha256": "3c905c118532ad08441a8208c7ee50ab704e9fd210cd6aa7b61191e0ad235bcc"
+    },
+    "clip5": {
+      "ms": 3542.72,
+      "decision": "allow",
+      "render": true,
+      "frames": 10,
+      "sha256": "fcccfed46ee21266cbf8eecce43178d505000349d0770272fce16f3d5835602a"
+    }
+  },
+  "child_cpu_s": 53.5755,
+  "child_peak_kib": 680700
+}

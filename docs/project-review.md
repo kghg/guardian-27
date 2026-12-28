@@ -6,7 +6,7 @@ Guardian combines a Chromium extension and a local Python service for Arabic and
 
 ## Scope and evidence
 
-The starting point was [main at 266c9d2](https://github.com/kghg/guardian-27/commit/266c9d26b20b348e0b132b2e01ca2bd440854376). GitHub recorded [#51](https://github.com/kghg/guardian-27/pull/51) and [#52](https://github.com/kghg/guardian-27/pull/52) as merged. The [five passing jobs](https://github.com/kghg/guardian-27/actions/runs/52249657155) belong to the head of #52. The initial merge-commit lookup returned no separate run. Check [Actions](https://github.com/kghg/guardian-27/actions) for each subsequent revision.
+The starting point was [main at 266c9d2](https://github.com/kghg/guardian-27/commit/266c9d26b20b348e0b132b2e01ca2bd440854376). GitHub recorded [#51](https://github.com/kghg/guardian-27/pull/51) and [#52](https://github.com/kghg/guardian-27/pull/52) as merged. The [five passing jobs](https://github.com/kghg/guardian-27/actions/runs/52249657155) belong to the head of #52. The [push run on 266c9d2](https://github.com/kghg/guardian-27/actions/runs/52262146950) also passed all five jobs. Check [Actions](https://github.com/kghg/guardian-27/actions) for each subsequent revision.
 
 The table groups merged work by purpose. Internal completion refers to the deliverables shown. Release approval remains separate.
 

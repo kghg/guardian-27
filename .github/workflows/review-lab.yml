@@ -1,0 +1,41 @@
+name: Isolated development review
+'on':
+  push:
+    branches: ['guardian/isolated-lab-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify asset set
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/fetch_large_files.sh
+          python3 -BS tools/check_locked_policy.py
+          python3 -BS maintenance/monitor.py --mode integrity
+          python3 -BS maintenance/check_wheel_evidence.py
+      - name: Stage pinned Chromium and run in a fresh network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
+          "$py" -m venv "$dir/env"
+          "$dir/env/bin/python" -m pip install --disable-pip-version-check --no-index --require-hashes --only-binary=:all: --find-links=wheelhouse -r manifests/bundled-wheels.candidate.lock
+          for pkg in chromium chromium-common; do
+            curl --fail --silent --show-error --retry 2 "https://deb.debian.org/debian/pool/main/c/chromium/${pkg}_156.0.8078.79-1~deb13u1_amd64.deb" -o "$dir/$pkg.deb"
+          done
+          echo "29d9a33123bcc5aba47746eb89a72d973bf7a737e3820425c7496904f7235fbd  $dir/chromium-common.deb" | sha256sum -c -
+          echo "9325777fb842eafa3f992209ee6f1b69bad76c3311a88efd4d7772cec22e3795  $dir/chromium.deb" | sha256sum -c -
+          for pkg in chromium chromium-common; do dpkg-deb -x "$dir/$pkg.deb" "$dir/browser"; done
+          sudo unshare --net bash -ec '
+            ip link set lo up
+            exec runuser -u "$1" -- env -i HOME="$2" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB review/browser.py "$2/browser/usr/lib/chromium/chromium"
+          ' review "$(id -un)" "$dir"

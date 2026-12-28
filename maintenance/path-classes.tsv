@@ -10,6 +10,7 @@ maintenance	.github/dependabot.yml
 maintenance	.github/pull_request_template.md
 critical	.github/workflows/candidate-quarantine.yml
 critical	.github/workflows/pr-checks.yml
+critical	.github/workflows/review-lab.yml
 critical	.github/workflows/supply-chain-monitor.yml
 maintenance	.gitignore
 documentation	CHANGELOG.md
@@ -443,6 +444,8 @@ critical	requirements-models.txt
 critical	requirements-rules.txt
 critical	requirements-visual.txt
 critical	requirements.txt
+maintenance	review/browser.mjs
+maintenance	review/browser.py
 critical	rule_catalog.py
 critical	run_rules.py
 critical	runtime_privacy.py

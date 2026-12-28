@@ -35,7 +35,63 @@ jobs:
           echo "29d9a33123bcc5aba47746eb89a72d973bf7a737e3820425c7496904f7235fbd  $dir/chromium-common.deb" | sha256sum -c -
           echo "9325777fb842eafa3f992209ee6f1b69bad76c3311a88efd4d7772cec22e3795  $dir/chromium.deb" | sha256sum -c -
           for pkg in chromium chromium-common; do dpkg-deb -x "$dir/$pkg.deb" "$dir/browser"; done
+          while read -r sha file; do
+            curl --fail --silent --show-error --retry 2 "https://deb.debian.org/debian/$file" -o "$dir/dep.deb"
+            echo "$sha  $dir/dep.deb" | sha256sum -c -
+            dpkg-deb -x "$dir/dep.deb" "$dir/browser"
+          done <<'PINS'
+          8c64de4465a8ae1ca23e1dada1dfc73d7b431540fd5ae18f21430928576d5b05 pool/main/d/dav1d/libdav1d7_1.5.1-1_amd64.deb
+          bd43b8c185a78d108548b30da6a695aabb6644ce0dd266892da2d10cfe471067 pool/main/d/double-conversion/libdouble-conversion3_3.3.1-1_amd64.deb
+          658b9f77d35638caf75dfaea4f6d5cde196104d5662f0776e23d7cc450bd4cb5 pool/main/f/flac/libflac14_1.5.0+ds-2_amd64.deb
+          2d0de8588408af221927b372c3c8d439d638a0a8abb549660ed5813ab529e6bc pool/main/h/harfbuzz/libharfbuzz-subset0_10.2.0-1+deb13u1_amd64.deb
+          932165b933e5eb633293afe984a983ebe89cb27c923ce7208626f1da6c0c7941 pool/main/h/harfbuzz/libharfbuzz0b_10.2.0-1+deb13u1_amd64.deb
+          5504299ad0e3c0a9ca9f962a68a650a040db52f9f416a109e74df48d55601d3f pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-4_amd64.deb
+          0f53cff5c3d0395635bcabd626ac85f6a74d2dac21963c4955396f24bfc73db8 pool/main/libx/libxnvctrl/libxnvctrl0_535.171.04-1+b2_amd64.deb
+          d1ced361cc6053f8b1eaf1cb3095085a1645491819131919d900ad1e1922643b pool/main/o/openh264/libopenh264-8_2.6.0+dfsg-2_amd64.deb
+          7ddf6360e8845853ba3c9cfaefc2ad6b92b2627eb8564a257f5f2a4c857f8748 pool/main/o/openjpeg2/libopenjp2-7_2.5.3-2.1~deb13u2_amd64.deb
+          141c00221b2e65e289729649b3d7fbab5231ac0339b8e3ad7aaca67e92d62f67 pool/main/z/zlib/libminizip1t64_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb
+          PINS
+          LD_LIBRARY_PATH="$dir/browser/usr/lib/x86_64-linux-gnu" ldd "$dir/browser/usr/lib/chromium/chromium" | grep 'not found' || true
           sudo unshare --net bash -ec '
             ip link set lo up
-            exec runuser -u "$1" -- env -i HOME="$2" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB review/browser.py "$2/browser/usr/lib/chromium/chromium"
+            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB review/browser.py "$2/browser/usr/lib/chromium/chromium"
           ' review "$(id -un)" "$dir"
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify full inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          bash tools/fetch_large_files.sh
+          python3 -BS maintenance/monitor.py --mode integrity
+          python3 -BS maintenance/check_wheel_evidence.py
+      - name: Record weekly findings and preserve both exit statuses
+        shell: bash
+        run: |
+          set -eu
+          mr=0
+          qr=0
+          python3 -BS maintenance/monitor.py --mode weekly --online > "$RUNNER_TEMP/monitor.json" || mr=$?
+          timeout 720 python3 -BS maintenance/candidate_quarantine.py --weekly --online --download --output "$RUNNER_TEMP/review" > /dev/null || qr=$?
+          python3 -BS - "$RUNNER_TEMP" <<'PY'
+          import json, pathlib, sys, collections
+          root = pathlib.Path(sys.argv[1])
+          m = json.loads((root/'monitor.json').read_bytes())
+          q = json.loads((root/'review/report.json').read_bytes())
+          print('Findings',json.dumps(m['review_reasons'],ensure_ascii=True))
+          for group in ('discovery','staged'):
+              print(group,collections.Counter(x['status'] for x in q[group]))
+              for x in q[group]:
+                  if x['status'] in ('ERROR','BLOCKED_SIZE','DEFERRED_BUDGET'):
+                      print('Review item',repr(x['component']),x['status'],x.get('bytes'))
+          print('Pending',len(q['pending_gates']))
+          if q['activation'] is not False or q['pending_gates'] or q['status']!='APPROVED' or m['attention_required']:
+              raise SystemExit('Hold distribution')
+          PY
+          test "$mr" = 0 && test "$qr" = 0

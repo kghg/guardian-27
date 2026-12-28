@@ -9,12 +9,12 @@ Traceback (most recent call last):
   File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
 artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
 Traceback (most recent call last):
-  File [35m"/mnt/data/rev-b-candidates/guardian/tools/pair_preflight_rev_b.py"[0m, line [35m72[0m, in [35m<module>[0m
+  File [35m"<WORKSPACE>/guardian/tools/pair_preflight_rev_b.py"[0m, line [35m72[0m, in [35m<module>[0m
     [31maudit[0m[1;31m(args.guardian,args.basar,args.originals)[0m
     [31m~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  File [35m"/mnt/data/rev-b-candidates/guardian/tools/pair_preflight_rev_b.py"[0m, line [35m51[0m, in [35maudit[0m
+  File [35m"<WORKSPACE>/guardian/tools/pair_preflight_rev_b.py"[0m, line [35m51[0m, in [35maudit[0m
     [31mrequire[0m[1;31m(VIDEO in (ext/"search_routes.js").read_text(), "fixed redirect changed")[0m
     [31m~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  File [35m"/mnt/data/rev-b-candidates/guardian/tools/pair_preflight_rev_b.py"[0m, line [35m22[0m, in [35mrequire[0m
+  File [35m"<WORKSPACE>/guardian/tools/pair_preflight_rev_b.py"[0m, line [35m22[0m, in [35mrequire[0m
     raise ValueError(message)
 [1;35mValueError[0m: [35mfixed redirect changed[0m

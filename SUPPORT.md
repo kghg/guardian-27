@@ -10,3 +10,9 @@
 الدعم متاح لنسخة التطوير الحالية فقط، ولا يوجد وقت مضمون للرد.
 
 Support covers only the current development revision on `main` and is asynchronous. There is no guaranteed response time. Please update the original issue with new synthetic evidence instead of opening duplicates.
+
+## التجربة الاختيارية · Voluntary evaluation
+
+يمكنك تقييم تعليمات التثبيت دون تشغيل البرنامج. اقرأ [خطة التجربة](docs/pilot.md) قبل مشاركة أي نتيجة. بلاغات GitHub العامة مرتبطة بحسابك.
+
+Use the [pilot worksheet](docs/pilot.md) to report one synthetic session. For a reproducible setup problem choose [Bug report](https://github.com/kghg/guardian-27/issues/new?template=bug.yml). For unclear instructions choose [Documentation](https://github.com/kghg/guardian-27/issues/new?template=documentation.yml). See the [platform evidence](docs/project-review.md) before interpreting a result.

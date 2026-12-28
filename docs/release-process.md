@@ -10,7 +10,51 @@
 4. Run the complete Python suite and all JavaScript tests in isolated environments, then [synthetic checks](evaluation/README.md). Test clean install, browser enrollment, failure modes, upgrade, rollback and uninstall per platform. Capture only synthetic outcomes. Keep the old verified package and separate configuration backup until rollback is tested.
 5. Require independent verification of the SHA-256 and signature of the final archive via [receipt verifier](../tools/verify_release.py) with a separately authenticated public key. Never accept a verification key supplied only in the archive. Keep offline signing keys separate from CI. On key loss or compromise freeze publication, notify maintainers privately, revoke trust, authenticate a replacement independently and repeat verification. Do not downgrade signed policy state. Treat the version labels in the [migration notes](MIGRATION_ROLLBACK.md) as historical. Read the installed manifest for the actual version.
 
-## Evidence at the start of review
+## Development review on 28 December 2026
+
+**قرار المراجعة هو إبقاء النشر معلّقاً.** تطابقت بصمات التطوير والأصول الخمسة. لا تزال مراجعة حقوق التوزيع والاعتماديات والخصوصية واختبارات الأجهزة والتوقيع مطلوبة. لا تشارك أرشيف المصدر، فهو يتضمن سجلات قديمة تحمل مسارات عمل.
+
+Scope is [803685b](https://github.com/kghg/guardian-27/commit/803685bd81a4668262ef8b0b49ddb840a4f66858) on Linux x86-64 with CPython 3.13.5. The [main checks](https://github.com/kghg/guardian-27/actions/runs/52245016705) and [PR checks](https://github.com/kghg/guardian-27/actions/runs/52219774958) cover a subset of the local tests. Repeat the checks on every proposed commit, including documentation changes.
+
+| Evidence | Result and boundary |
+| --- | --- |
+| Development integrity | Policy v9 matched 239 entries. Maintenance matched 495 source entries and 539 with restored assets. Path classification covered 652 tracked files. These counts overlap. Classification does not authenticate the files. |
+| Reporting | GitHub [private reporting status](https://api.github.com/repos/kghg/guardian-27/private-vulnerability-reporting) returned `enabled: true` on 28 December. The issue chooser and security policy point to the same private form. |
+| Components | The repository check matched 41 Git identities. Five external files matched the literal restoration recipe and SBOM. The model check covered 12 records and wheel evidence covered 17. Native system dependencies and per-package inventories remain open. |
+| Local regression | 236 Python tests, 70 maintenance tests and 30 JavaScript suites passed with external networking isolated. Portable CI fixtures cannot qualify a desktop platform. |
+| Trial only | A fresh rebuild matched the source TAR, 51-entry extension ZIP, internal notice and checksum file. The source TAR includes historical evidence. The ZIP includes derived rules. Neither can be distributed. |
+| Earlier scheduled failures | [Quarantine](https://github.com/kghg/guardian-27/actions/runs/52100874067) failed at approval and size limits. [Supply chain](https://github.com/kghg/guardian-27/actions/runs/52084844459) failed at metadata and native review. Both ran on earlier commits. Require fresh results on the target without relaxing limits. |
+
+### Repeat the delivery check
+
+Use an independently reviewed clean Linux checkout after verifying all five restored assets. Disconnect external networking. From the root, with private temporary storage outside the checkout, follow the [packaging prerequisites](packaging.md).
+
+```bash
+set -eu
+umask 077
+work=$(mktemp -d)
+git rev-parse HEAD
+python3.13 -IB tools/build_trial_kit.py "$work/kit"
+python3.13 -IB maintenance/check_trial_delivery.py "$work/kit"
+(cd "$work/kit" && sha256sum -c SHA256SUMS)
+```
+
+To check an existing kit, omit the build and give the verifier its directory. Never run scripts from the candidate or use its own checksum list as the trust anchor. The [verifier](../maintenance/check_trial_delivery.py) reads the current literal recipe as data, runs integrity and wheel checks, rebuilds from local Git and compares the exact four files without extracting the candidate. A changed recipe needs fresh review. Keep results private and dispose of temporary material after review.
+
+### Historical paths in the source TAR
+
+A tracked-text review found 14 workspace references in four records at the reviewed commit. Locations below are one-based. Withhold public packaging pending a separate decision on redacting the evidence or preparing a reviewed distribution file list.
+
+| Record | Lines |
+| --- | --- |
+| [Rev A Python](../reports/hardening_rev_a/guardian-python-full.txt) | 24, 27, 35, 38, 46, 54 |
+| [Rev B Python](../reports/REV_B_EVIDENCE/guardian-python.txt) | 24, 27, 35, 43 |
+| [Rev B preflight](../reports/REV_B_EVIDENCE/pair-preflight-first.txt) | 12, 15, 18 |
+| [Search run](../reports/security-runs/20261206T100331Z-60315ed4.jsonl) | 93 |
+
+Apply the [redaction policy](history/redaction-policy.md) to excerpts. Preserve failure evidence. Earlier Git history retains original values. Review temporary paths, nested logs, binary metadata and final archives separately. The [credential pattern check](../maintenance/check_repository.py) found no match in tracked text within its limited scope. It cannot certify absence of secrets.
+
+## Historical failures before development rebaseline
 
 At [f6b4388](https://github.com/kghg/guardian-27/commit/f6b438890ea09ff3b5a45feb857963ecbea78fb2), with all five assets restored, the protected map differed on 43 of 239 paths, including one missing legacy wheel. The full maintenance map differed on 54 of 539 paths. These sets overlap. The source-only and full inventory commands exited 2 and the policy command exited 1. Run each independently and retain failures. The [quarantine run](https://github.com/kghg/guardian-27/actions/runs/51939508119) and [supply-chain review](https://github.com/kghg/guardian-27/actions/runs/51923880254) failed their final gates. Recheck both against the proposed release.
 
@@ -29,7 +73,10 @@ For a real upgrade, record the old package hash, active policy sequence and exte
 
 ## Blocking checklist
 
-- [ ] Resolve [Clefspeare13 attribution](domain-source-review.md) before distributing the aggregate or derived browser rules. Check every model and native dependency against [notices](../sbom/THIRD_PARTY_NOTICES.md).
+- [ ] Clear historical paths in distribution inputs under separate review. Recheck all final contents for credentials and personal data.
+- [ ] Revalidate [contribution instructions](../CONTRIBUTING.md), [private reporting](../SECURITY.md), [support](../SUPPORT.md) and [issue templates](../.github/ISSUE_TEMPLATE) against the candidate. Confirm private reporting is enabled before directing researchers there.
+
+- [ ] Preserve the recovered [Clefspeare13 MIT notice](../third_party/licenses/Clefspeare13.txt). Resolve [aggregate and derived rule rights](domain-source-review.md) before redistribution. Check every model and native dependency against [notices](../sbom/THIRD_PARTY_NOTICES.md).
 - [ ] Resolve [Pillow and Brotli exposure](media-dependencies.md), [optional dependency compatibility](dependency-review.md), outstanding security and quarantine gates. A successful PR run does not clear scheduled gates.
 - [ ] Independently review [development baseline evidence](development-baseline.md) and the [Linux wheel transition](linux-wheel-target.md) for the release target. Verify all changes since the baseline, check coverage and authenticate the exact distribution separately. Historical Rev B source remains unavailable.
 - [ ] Verify installed Chromium behavior, Windows TraceLogging, macOS, enforced Linux Bubblewrap and network attempts using [privacy criteria](privacy.md). Check local credentials, raw data and personal paths in the actual archive. Pattern scanning is incomplete.
@@ -41,4 +88,6 @@ The three tracked 320n.onnx files in models/visual, models/visual-s2 and models/
 
 ## Draft notes for review only
 
-This development snapshot clarifies private reporting and component licensing, enforces ONNX opt-out during initialization and worker launches, checks tracked paths and exercises a temporary Linux rules environment. [Installation](installation.md) is for isolated evaluation. The [synthetic results](evaluation/README.md) do not establish real-world accuracy. The checklist above remains open. No public upgrade, signed binary or approved release version is offered.
+Guardian 27 is a development snapshot for isolated evaluation. It includes bilingual setup instructions, a temporary Linux rules service, ONNX telemetry opt-out at startup and worker launch, and offline checks for internal source and extension builds. Start with the [installation guide](installation.md) and [privacy limits](privacy.md). No public installer, approved version or upgrade path is available.
+
+The [synthetic IPC study](evaluation/ipc/README.md) blocked all 12 temporary search markers per mode and allowed the same markers as short page text. These results describe different decision thresholds. They cannot estimate protection on real pages, video or user traffic. Media coverage, distribution rights, dependency reviews, platform isolation and signed recovery remain open. Do not deploy or redistribute these builds.

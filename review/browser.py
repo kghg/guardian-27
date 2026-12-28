@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path.cwd()
 sys.path.insert(0, str(ROOT))
 from tools.init_config import create
 from tools.setup_hybrid import configure
@@ -44,7 +44,7 @@ def trial(chrome, mode, folder):
                     time.sleep(.1)
             else:
                 raise TimeoutError('service startup')
-            subprocess.run(['node','review/browser.mjs',chrome,folder/'profile',cfg],
+            subprocess.run(['node',Path(__file__).with_suffix('.mjs'),chrome,folder/'profile',cfg],
                            check=True,timeout=80,cwd=ROOT)
         finally:
             server.terminate()

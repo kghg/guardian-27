@@ -5,6 +5,9 @@ name: Isolated development review
   workflow_dispatch:
 permissions:
   contents: read
+defaults:
+  run:
+    working-directory: target
 jobs:
   browser:
     runs-on: ubuntu-24.04
@@ -13,6 +16,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: target
+          ref: 4fa0d1f3beb80edb32a14ebc5b9351cf9e2aad78
       - name: Verify asset set
         env:
           GH_TOKEN: ${{ github.token }}
@@ -59,10 +67,28 @@ jobs:
           141c00221b2e65e289729649b3d7fbab5231ac0339b8e3ad7aaca67e92d62f67 pool/main/z/zlib/libminizip1t64_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb
           PINS
           LD_LIBRARY_PATH="$dir/browser/usr/lib/x86_64-linux-gnu" ldd "$dir/browser/usr/lib/chromium/chromium" | grep 'not found' || true
+          git rev-parse HEAD
+          mkdir "$dir/inputs"
+          python3 -B - "$dir/inputs" <<'PYCODE'
+          import sys, subprocess
+          from pathlib import Path
+          from review.build import INPUTS, pinned
+          for name,(url,digest) in INPUTS.items():
+              dest=Path(sys.argv[1])/name
+              subprocess.run(['curl','--max-time','60','-fsS','--retry','2',url,'-o',dest],check=True)
+              pinned(dest,digest)
+          PYCODE
+          python3 -B review/build.py "$dir/inputs" "$dir/policy-lab.zip"
+          echo "b8e18cc97c3fb0bc884286603371eba53feebdcd90c04bd6b9196e2f6f0d2e04  $dir/policy-lab.zip" | sha256sum -c -
+          unzip -q "$dir/policy-lab.zip" 'extension/*' -d "$dir/lab"
           sudo unshare --net bash -ec '
             ip link set lo up
-            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB review/browser.py "$2/browser/usr/lib/chromium/chromium"
+            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB ../review/browser.py "$2/browser/usr/lib/chromium/chromium"
           ' review "$(id -un)" "$dir"
+          sudo unshare --net bash -ec '
+            ip link set lo up
+            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/lab/extension"
+          ' lab "$(id -un)" "$dir"
   gates:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -70,6 +96,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: target
+          ref: 4fa0d1f3beb80edb32a14ebc5b9351cf9e2aad78
       - name: Verify full inputs
         env:
           GH_TOKEN: ${{ github.token }}

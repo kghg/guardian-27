@@ -4,7 +4,75 @@
 
 Guardian combines a Chromium extension and a local Python service for Arabic and English adult-content filtering. It can miss content and block benign pages. Start with [isolated setup](installation.md), [limitations](KNOWN_LIMITATIONS.md) and [support](../SUPPORT.md). The Rev N large-file collection is insufficient to install the product.
 
-## Scope and evidence
+## Release decision after the source review
+
+**غير جاهز للنشر.** تجربة القوائم منفصلة عن إضافة التطوير ولا توفّر الحماية نفسها. لا توزّع ملفات التطوير أو الأرشيف التجريبي. لم تُجمع نتائج من مستخدمين حقيقيين في هذه المراجعة.
+
+**Hold distribution.** The owner confirmed the policy compilation came from external sources. Permission to remove disputed data does not license it. [The experimental builder](../review/README.md) excludes every section of that compilation and the entire merged domain input, including generated artifacts. The working development extension and source TAR still contain unapproved data. Do not attach them to a release. [Source dispositions](../review/sources.md) and the [per-component ledger](../review/inventory.tsv) supplement the earlier nine-section record.
+
+### Evidence by revision
+
+- [The baseline](https://github.com/kghg/guardian-27/commit/1a56d4840eb288ce294e3fa704aa78e86ad3459e) passed [five jobs after retry](https://github.com/kghg/guardian-27/actions/runs/52315467499). Earlier macOS cancellations had no step logs. Runner capacity was not established as the cause.
+- On a local Debian 13 x86-64 development checkout with the six log redactions and no changes to the engine or extension, CPython 3.13.5 passed 236 unit tests and 70 maintenance tests. Node 24 passed all 30 JavaScript suites. Five restored assets matched. The full maps matched 239 protected and 539 maintenance hashes. These scopes overlap. Verify redactions against [the six-record ledger](history/redaction-policy.md) on the proposed revision. No review here rewrites history or certifies all historical data.
+- On [4fa0d1f](https://github.com/kghg/guardian-27/commit/4fa0d1f3beb80edb32a14ebc5b9351cf9e2aad78), the [isolated Linux browser job](https://github.com/kghg/guardian-27/actions/runs/52367987976/job/161976509680) launched sandboxed Chromium 156 in a new loopback-only network namespace. With disposable settings and a temporary marker, both rules-only and 320n-s2 workers loaded the expected rulesets and performed encrypted allow and block checks. Invalid media could fail or return a non-allow result. The harness called the worker transport directly. Manual Options enrollment and everyday navigation remain unverified.
+- The same job independently rebuilt the private policy ZIP to its pinned hash. Eight rule layers were enabled and four local English and Arabic test navigations passed. This confirms admission and the simple query guard on this runner. It does not test every domain or make the experiment suitable for distribution. The separate [weekly gates job](https://github.com/kghg/guardian-27/actions/runs/52367987976/job/161976509942) failed.
+
+### Replacing disputed inputs
+
+The two scopes have different feature sets. Compare [the same development terms and synthetic cases](../review/compare.js) using Node from the root. All numbers below are development measurements. No traffic, live user labels or general accuracy estimates were used.
+
+| Measure | Development | Separate experiment |
+| --- | ---: | ---: |
+| Historical terms matching | 919 of 919 | 160 of 919 |
+| Positive synthetic queries blocked | 13 of 16 | 16 of 16 |
+| Benign synthetic queries blocked | 7 of 16 | 4 of 16 |
+| Correct synthetic decisions | 22 of 32 | 28 of 32 |
+| Median batch time per query in one local run | 63.22 µs | 1.31 µs |
+| Uncompressed extension files in bytes | 9,492,175 | 7,517,447 |
+
+Short bilingual examples were visible during design. They cannot outweigh the loss of 759 historical matches. Timings exclude browser startup, networking and DNR execution. The experiment omits pre-navigation enforcement, the engine, models and several matching paths. A smaller extension and lower time do not establish equivalent behavior.
+
+There were 320,473 unique hosts across separate layers. The raw suffix union lost 1,661 names and gained no coverage against the measured development sets. The losses include two exceptions, 1,640 public adult suffixes and 19 bypass suffixes. All 65 seed names were covered by upstream layers without copying the seed file. None of the 20 allowlist or two exception controls were blocked by this set comparison. This is a membership comparison before engine decisions. The [archive checks](../review/verify.py) reproduce it without printing names.
+
+### Engine, privacy and lifecycle
+
+The [IPC method](evaluation/ipc/README.md) was rerun locally in three development modes. Each mode blocked all 12 query markers and allowed all 20 neutral queries. Each missed all 12 corresponding short page markers and allowed all 20 neutral page examples. The two visual modes allowed neutral PNG and GIF and six short color clips per mode. Each one-minute video returned unknown without render data. Treat that boundary as uninspected. No labeled positive media was tested.
+
+| Profile | Earlier child peak KiB | Local rerun KiB | Earlier Arabic query median µs | Rerun µs |
+| --- | ---: | ---: | ---: | ---: |
+| Rules | 65,240 | 66,776 | 4,006 | 2,027 |
+| 320n-s2 | 231,288 | 283,868 | 7,708 | 2,380 |
+| Dual | 680,700 | 724,060 | 8,442.5 | 3,615.5 |
+
+The same fixtures reproduced the decision boundary in the [previous runs](evaluation/ipc/README.md). Memory peaks were higher in all three runs, especially 320n-s2. Host, allocator, cache and scheduling effects were not controlled. Repeat matched trials before attributing changes to code. These observations predate the documentation update.
+
+The native socket denial check passed. Five fresh probes covering native controls, rules, Silero, visual inference and workers recorded zero selected Python resolution, connect or datagram events. See [privacy scope](privacy.md). This does not trace every native call. Linux Bubblewrap acceptance requires a separately reviewed root filesystem. Local namespace initialization was denied, so this gate remains open. Browser isolation on a runner cannot certify the media sandbox.
+
+The temporary install and [recovery rehearsal](../review/recovery.py) exercised real bilingual loopback calls, private settings, no-overwrite behavior, interrupted configuration staging, restart, fresh credentials and rejection of the retired token. No signed previous desktop installer is available for an installed upgrade test. Test actual removal, interrupted upgrade, reinstall, recovery with preserved policy counters, lost keys and bilingual recovery UI on each target. Do not copy configuration or tokens into issues.
+
+### P0 supply chain
+
+[Weekly evidence](https://github.com/kghg/guardian-27/actions/runs/52367203057/job/161973835823) separated successful collection from approval. Torch at 547,190,759 bytes exceeded the 268,435,456-byte per-file limit. Twelve files remained quarantined and 17 were deferred under existing budgets. Eight approval gates remained. No staged bytes were activated.
+
+The two feeds both flagged Pillow 13.0.0 and the monitored historical Brotli 1.2.0. Do not count duplicate feed results as separate vulnerabilities. [The media guard](media-dependencies.md) and five local image round trips found no direct restricted import. The published Pillow advisory still listed no patch at review. The Brotli advisory lists 1.2.1 as fixed. There is no standalone Brotli wheel in the trial set. Static linkage and indirect codec exposure are unresolved. The native inventory found 67 native file entries across 17 wheels, without a complete operating-system inventory.
+
+Six version differences involved LiteRT, Brotli, flatbuffers, mpmath, numpy and protobuf. The nine unresolved declarations were backports.strenum, faster-whisper, ml_dtypes, safetensors, sentencepiece, torch, tqdm, transformers and typing-extensions. The separate lab uses none. Keep [optional upgrades](dependency-review.md) pending until a hash-locked compatible closure, native provenance, fresh advisory checks and offline runtime tests are available. No alert was dismissed.
+
+### Proposed release notes for review only
+
+Reserve **Guardian 27 v0.28.0-rc.1** as a proposal after the development manifest's 0.27.0. No tag, manifest change or release is authorized here. The policy lab has its own 0.1.0-dev.1 identity. No production platform is qualified.
+
+| Target | Status | Boundary |
+| --- | --- | --- |
+| Linux x86-64, CPython 3.13 | Experimental | Temporary service and isolated Chromium tests only. Complete sandbox, installer and recovery outstanding. |
+| Windows and macOS | Unsupported for deployment | Portable CI fixtures only. Require native installation, TraceLogging on Windows and platform isolation on macOS. |
+| Mobile and other architectures | Unsupported | No installed filtering or recovery evidence. |
+
+For supervised evaluation use [isolated setup](installation.md). A future package needs cleared source for the complete product, a final SBOM including native closure, tested recovery and independent authentication. The lab has [hashes](../review/SHA256SUMS), source and [notices](../review/NOTICES.txt) only for its own contents. Use the existing offline [Ed25519 receipt verifier](../tools/verify_release.py) with a separately authenticated owner public key. No signing fee is needed for this method. No production signature or trusted recovery key exists in this review. Require explicit owner approval of exact verified assets, notes and target platforms before publishing.
+
+No participant outcomes, external contribution counts or adoption claims are established here. Follow the [pilot protocol](pilot.md) only within its safety limits.
+
+## Historical scope and evidence at 266c9d2
 
 The starting point was [main at 266c9d2](https://github.com/kghg/guardian-27/commit/266c9d26b20b348e0b132b2e01ca2bd440854376). GitHub recorded [#51](https://github.com/kghg/guardian-27/pull/51) and [#52](https://github.com/kghg/guardian-27/pull/52) as merged. The [five passing jobs](https://github.com/kghg/guardian-27/actions/runs/52249657155) belong to the head of #52. The [push run on 266c9d2](https://github.com/kghg/guardian-27/actions/runs/52262146950) also passed all five jobs. Check [Actions](https://github.com/kghg/guardian-27/actions) for each subsequent revision.
 
@@ -34,7 +102,7 @@ The actual [results recorded by #52](https://github.com/kghg/guardian-27/blob/26
 
 These are previous local findings. The five GitHub jobs run regression checks, a Linux rules install and portable fixtures on Ubuntu 24.04, Windows 2025 and macOS 26 runners. They do not establish installed Windows or macOS support, Linux sandbox enforcement, browser coverage or mobile support. No user, download, impact or cost projection follows from these tests.
 
-## Next decisions in order
+## Historical priorities at 266c9d2
 
 1. **P0 Rights and dependencies.** Resolve [aggregate and derived list rights](domain-source-review.md), preserve attributions and review Pillow, Brotli, optional runtime compatibility, native components and model terms. Reconcile final bytes with source, notices and a package-specific SBOM.
 2. **P0 Trust and privacy.** Resolve prior quarantine approval and size failures and supply-chain metadata and native review failures. Rerun both gates on the target. Review the baseline independently. Decide how to handle the 14 historical workspace references in four records documented by #52. Inspect nested logs and binary metadata without publishing private values.

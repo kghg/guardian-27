@@ -4,6 +4,8 @@
 
 This protocol makes no claim about participants or results. No recruitment list, analytics, background reporting or external survey is required. Participation is optional. Stop at any time. Use only a disposable environment you control. Never test on someone else's traffic or rely on Guardian for protection.
 
+**Current boundary.** No real participant results were collected in the release review. The [policy experiment](../review/README.md) is for offline maintainer comparison only. Do not use its archive for participant installation. No production platform is supported.
+
 ## Choose a session
 
 1. **Instructions only.** Read [setup](installation.md). Identify prerequisites, the expected success signal and how to remove the trial. Record the first unclear step or “clear”. Use this route on unqualified platforms.

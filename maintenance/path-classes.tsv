@@ -148,6 +148,7 @@ critical	maintenance/candidate_quarantine.py
 critical	maintenance/check_paths.py
 critical	maintenance/check_repository.py
 critical	maintenance/check_rights_evidence.py
+critical	maintenance/check_trial_delivery.py
 critical	maintenance/check_wheel_evidence.py
 critical	maintenance/domain_audit.py
 critical	maintenance/monitor.py
@@ -177,6 +178,7 @@ critical	maintenance/test_media_dependencies.py
 critical	maintenance/test_monitor.py
 critical	maintenance/test_paths.py
 critical	maintenance/test_rights_evidence.py
+critical	maintenance/test_trial_delivery.py
 critical	maintenance/test_update_check.py
 critical	maintenance/test_wheel_security.py
 critical	maintenance/trials/checkfw.lock

@@ -73,19 +73,25 @@ For a real upgrade, record the old package hash, active policy sequence and exte
 
 ## Blocking checklist
 
-**توقف عند حقوق سياسة البحث الإلزامية.** يلزم إثبات حق توزيع المصدر ومشتقاته أو قرار بتغيير نطاق الحماية. لا تكفي إزالة ملف PDF وحده.
+**النشر معلّق.** استبعدنا سياسة البحث المجمّعة من تجربة منفصلة بموافقة المالك. لا تزال النسخة الكاملة تتضمن المشتقات، ولا يجوز نشرها.
 
 Use one record per target commit. Attach the command, platform and result to each checked item. Reopen affected checks after changes. The [nine-section review](project-review.md) and [roadmap](roadmap.md) cover development scope.
 
 ### Baseline at 1a56d48 on 28 December 2026
 
-The [main run](https://github.com/kghg/guardian-27/actions/runs/52315467499) had four successful jobs and a cancelled macOS job without step logs before retry. Check the latest attempt before closing CI. Open proposals [#1](https://github.com/kghg/guardian-27/pull/1), [#2](https://github.com/kghg/guardian-27/pull/2) and [#3](https://github.com/kghg/guardian-27/pull/3) address optional dependencies. The only public release observed was the Rev N asset collection. The public repository still had an outdated private label in About.
+The [main run](https://github.com/kghg/guardian-27/actions/runs/52315467499) had four successful jobs and a cancelled macOS job without step logs before retry. The retry subsequently passed all five jobs. Repeat on every proposed target. Open proposals [#1](https://github.com/kghg/guardian-27/pull/1), [#2](https://github.com/kghg/guardian-27/pull/2) and [#3](https://github.com/kghg/guardian-27/pull/3) address optional dependencies. The only public release observed was the Rev N asset collection. The public repository still had an outdated private label in About.
 
 Local verification after restoring five assets matched 239 protected digests, 539 maintenance entries, 17 wheel records and 12 model records. The path check covered 655 files. These results concern development integrity only.
 
 The [source record generator](../tools/build_locked_policy.py) consumes 2,348 records with 919 unique terms. The [manifest](../extension/manifest.json) loads the resulting data and enables four related rule sets with 400, 400, 5,244 and 5,244 rules. These are route and frame variants. The [inventory](../sbom/sbom.cdx.json) flags the PDF for rights review. See [policy provenance](SEARCH_REDIRECT.md) and [third-party notices](../sbom/THIRD_PARTY_NOTICES.md). Excluding the PDF alone leaves the derived data. Removing all derivatives would change mandatory search protection.
 
 Recheck with `node tests/test_locked_search.js` and `python3 -BS tests/test_locked_dnr.py`. Both passed locally at this baseline, including 4,595 Python route cases. Chromium admission remains unverified. With the ten pinned source inputs from the [comparison procedure](domain-source-review.md), the current 67,398-entry delta reproduced. Restricting the aggregate to independently supported entries lost coverage of 1,640 suffixes. Dropping the aggregate lost 22,335. Neither simulation added coverage or changed installed policy. Neither measures user accuracy.
+
+### Owner direction and current disposition
+
+The owner confirmed that the PDF was collected from external sources. No blanket rights were granted. The owner authorized excluding unresolved layers even at a measured cost to coverage. [PR #56](https://github.com/kghg/guardian-27/pull/56) produces a separate, unsigned experiment. It excludes all PDF sections and the disputed aggregate. It retains 160 of 919 historical query matches, with 1,661 raw suffix losses and zero expansion in the measured domain union. No deployed protections were replaced. The ordinary development source TAR and extension ZIP still contain restricted inputs. Do not ship either.
+
+The [Linux review](https://github.com/kghg/guardian-27/actions/runs/52367456063) exercised the development worker in two modes. Its independent gates job failed. Keep the three decision types separate. A blocked Torch package is a size limit, unresolved advisories and native findings need engineering review, and owner approval can only follow all technical gates.
 
 ### P0 · Distribution prerequisites
 
@@ -99,6 +105,7 @@ Recheck with `node tests/test_locked_search.js` and `python3 -BS tests/test_lock
 - [ ] Preserve the recovered [Clefspeare13 MIT notice](../third_party/licenses/Clefspeare13.txt). Resolve [aggregate and derived rule rights](domain-source-review.md) before redistribution. Check every model and native dependency against [notices](../sbom/THIRD_PARTY_NOTICES.md).
 - [ ] Resolve [Pillow and Brotli exposure](media-dependencies.md), [optional dependency compatibility](dependency-review.md), outstanding security and quarantine gates. A successful PR run does not clear scheduled gates.
 - [ ] Independently review [development baseline evidence](development-baseline.md) and the [Linux wheel transition](linux-wheel-target.md) for the release target. Verify all changes since the baseline, check coverage and authenticate the exact distribution separately. Historical Rev B source remains unavailable.
+
 ### P1 · Platform and recovery evidence
 
 - [ ] Compare synthetic accuracy, unknowns, performance, resource use and archive size by mode and language against the baseline. Record all failed and skipped tests. Run full Python, maintenance and JavaScript suites with verified assets.

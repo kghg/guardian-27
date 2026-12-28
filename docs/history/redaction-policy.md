@@ -43,3 +43,24 @@ Owner-authorized redaction from [1a56d48](https://github.com/kghg/guardian-27/co
 | `reports/security-runs/20261211T034152Z-0ce41a7d.jsonl` | 6 | `e7d05446d0bec66d16ff0099273bfce3a95948d67f0174aa8d02f0adb7a28194` | `ad69f2a0e1e877b61bb386ce7b7b0778439122c6cdf17ea6b60f1856fffd0a74` |
 
 Verify each original with `git show 1a56d48:PATH | sha256sum` and compare the committed file to the redacted hash. Compare bytes after applying only the prefix substitution and parse each JSON line. Policy v10 changes the three protected text hashes only. The maintenance map follows those three hashes and the policy manifest. No runtime change. To reverse, review the original in private and preserve the current public masking. Independent release approval remains open.
+
+For an offline check from the root with the baseline available in Git, run the following. No original values are printed.
+
+```python
+import hashlib, json, pathlib, re, subprocess
+ledger = pathlib.Path("docs/history/redaction-policy.md").read_text()
+rows = re.findall(r"^\| `(reports/[^`]+)` \| (\d+) \| `([0-9a-f]{64})` \| `([0-9a-f]{64})` \|$", ledger, re.M)
+if len(set(r[0] for r in rows)) != 6 or sum(int(r[1]) for r in rows) != 39:
+    raise SystemExit("Check ledger scope")
+for path, count, before, after in rows:
+    old = subprocess.check_output(["git", "show", "1a56d48:" + path])
+    new = pathlib.Path(path).read_bytes()
+    masked, n = re.subn(rb"/(?:mnt/data|workspace)/[^/\s]+(?=/)", b"<WORKSPACE>", old)
+    if (masked != new or n != int(count) or hashlib.sha256(old).hexdigest() != before
+            or hashlib.sha256(new).hexdigest() != after):
+        raise SystemExit("Check redaction")
+    if path.endswith(".jsonl"):
+        for line in new.splitlines():
+            json.loads(line)
+print("Verified six records")
+```

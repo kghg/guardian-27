@@ -1,0 +1,41 @@
+Guardian 0.1.0-dev.1 policy experiment, 28 December 2026. Internal review only.
+Copyright 2026 Guardian contributors, each for their own work. Guardian code
+is AGPL-3.0-only. See LICENSE. No warranty. All editable scripts are present.
+From the extracted root, python3 review/build.py sources ../fresh.zip rebuilds
+the archive offline. Compare the SHA-256 against an independent trusted copy.
+This archive has no signature, engine, media model, updater or installation
+support. Do not use on a personal profile. It cannot replace Guardian.
+
+Layer 0 uses ShadowWhisperer BlockLists Adult under the Unlicense. Retain
+sources/sw-LICENSE and the original file with its header. Layers 1 and 2 use
+HaGeZi DNS Blocklists NSFW and DoH/VPN/proxy bypass under GPL version 3.
+Keep their original headers, GPL text in sources/hg-LICENSE and disclaimer
+in sources/hg-README.md. Source links and revisions are recorded in the SBOM.
+The original datasets remain separate under their published terms. Guardian
+contributors modified each layer on 28 December 2026 by removing comments,
+excluding selected hosts, sorting and grouping into Chromium rules. No
+endorsement is implied. Do not infer a grant for separate upstream inputs.
+
+This extension reads search parameters locally on HTTP(S) pages. A blocked
+query replaces the current page with a blank page after navigation. The
+publisher may already have received it. Missing and unknown queries are
+not classified. No logs, persistent storage, external calls or analytics
+are added. Use only synthetic pages inside a disposable offline machine.
+
+Additional independent inputs at StevenBlack/hosts revision
+eb148e08206b672f572f5c3f5c1ea014e2987707 under extensions/porn/.
+See sources/ for the five individual hosts files and third_party/licenses/
+for Steven Black's compilation notice and the following upstream terms.
+Each layer was adapted by Guardian contributors on 28 December 2026
+by parsing host lines, dropping invalid and duplicate entries, excluding
+selected shared services, sorting and grouping into navigation rules.
+Layer 3 BigDargon hostsVN https://github.com/bigdargon/hostsVN/ (MIT).
+Layers 4 and 5 Sinfonietta adult and snuff lists (MIT)
+https://github.com/Sinfonietta/hostfiles
+Layer 6 brijrajparmar27 host-sources, pornography list (CC BY 4.0)
+https://github.com/brijrajparmar27/host-sources
+Layer 7 Tiuxo hosts, pornography list (CC BY 4.0)
+https://github.com/tiuxo/hosts
+CC BY 4.0 terms at https://creativecommons.org/licenses/by/4.0/
+and third_party/licenses/CC-BY-4.0.txt. Individual input URLs are in
+the SBOM. No aggregate snapshot or Clefspeare13 file is included.

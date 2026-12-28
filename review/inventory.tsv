@@ -1,0 +1,52 @@
+development component	version	recorded terms only	origin or tracked file	lab decision
+cffi	2.1.1	MIT-0	https://pypi.org/project/cffi/2.1.1/	excluded
+coloredlogs	15.0.1	MIT	https://pypi.org/project/coloredlogs/15.0.1/	excluded
+cryptography	51.0.1	Apache-2.0 OR BSD-3-Clause	https://pypi.org/project/cryptography/51.0.1/	excluded
+flatbuffers	25.12.19	Apache-2.0	https://pypi.org/project/flatbuffers/25.12.19/	excluded
+humanfriendly	10.1	MIT	https://pypi.org/project/humanfriendly/10.1/	excluded
+mpmath	1.3.0	BSD-3-Clause	https://pypi.org/project/mpmath/1.3.0/	excluded
+nudenet	3.4.2	AGPL-3.0	https://pypi.org/project/nudenet/3.4.2/	excluded
+numpy	2.5.5	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0	https://pypi.org/project/numpy/2.5.5/	excluded
+onnxruntime	1.32.0	MIT	https://pypi.org/project/onnxruntime/1.32.0/	excluded
+opencv_python_headless	5.1.0.95	Apache-2.0	https://pypi.org/project/opencv_python_headless/5.1.0.95/	excluded
+packaging	26.4	Apache-2.0 OR BSD-2-Clause	https://pypi.org/project/packaging/26.4/	excluded
+pillow	13.0.0	MIT-CMU	https://pypi.org/project/pillow/13.0.0/	excluded
+protobuf	7.37.0	BSD-3-Clause	https://pypi.org/project/protobuf/7.37.0/	excluded
+pycparser	3.12	BSD-3-Clause	https://pypi.org/project/pycparser/3.12/	excluded
+pytesseract	0.3.13	Apache-2.0	https://pypi.org/project/pytesseract/0.3.13/	excluded
+sympy	1.14.0	BSD-3-Clause	https://pypi.org/project/sympy/1.14.0/	excluded
+NudeNet 320n weights	v3.4-weights	AGPL-3.0	https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights	excluded
+NudeNet 640m weights	v3.4-weights	AGPL-3.0	https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights	excluded
+viddexa/nsfw-detection-2-nano (ONNX export)	12e57200346246b37382f746e4d94d10b014f6a1	Apache-2.0	https://huggingface.co/viddexa/nsfw-detection-2-nano/tree/12e57200346246b37382f746e4d94d10b014f6a1	excluded
+ggml-tiny.bin	5359861c739e955e79d9a303bcbc70fb988958b1	MIT	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin	excluded
+ggml-base.bin	5359861c739e955e79d9a303bcbc70fb988958b1	MIT	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin	excluded
+ggml-tiny-q5_1.bin	5359861c739e955e79d9a303bcbc70fb988958b1	MIT	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-q5_1.bin	excluded
+ggml-base-q5_1.bin	5359861c739e955e79d9a303bcbc70fb988958b1	MIT	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin	excluded
+ggml-silero-v6.2.0.bin	9ffd54a1e1ee413ddf265af9913beaf518d1639b	MIT	https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin	excluded
+silero_vad.onnx	57053ec6ef95ab4704d380e3ff5b98c2f093586c	MIT	https://raw.githubusercontent.com/snakers4/silero-vad/57053ec6ef95ab4704d380e3ff5b98c2f093586c/src/silero_vad/data/silero_vad.onnx	excluded
+yamnet.tflite	fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675	Apache-2.0	https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/resolve/fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675/yamnet.tflite	excluded
+ggml-tiny-encoder.mlmodelc.zip	5359861c739e955e79d9a303bcbc70fb988958b1	MIT	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-encoder.mlmodelc.zip	excluded
+ggml-base-encoder.mlmodelc.zip	5359861c739e955e79d9a303bcbc70fb988958b1	MIT	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-encoder.mlmodelc.zip	excluded
+whisper.cpp-1.9.6.zip	1.9.6	MIT	https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.zip	excluded
+ai-edge-litert	2.4.1	Apache-2.0	https://pypi.org/project/ai-edge-litert/2.4.1/	excluded
+sb-porn-only.hosts	eb148e08206b672f572f5c3f5c1ea014e2987707	MIT AND CC-BY-4.0	https://raw.githubusercontent.com/StevenBlack/hosts/eb148e08206b672f572f5c3f5c1ea014e2987707/alternates/porn-only/hosts	excluded
+hagezi-nsfw.txt	f926561c795a9f3daa5ea5e4db202a1ea2840c68	GPL-3.0	https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/nsfw-onlydomains.txt	raw upstream with terms
+hagezi-bypass.txt	f926561c795a9f3daa5ea5e4db202a1ea2840c68	GPL-3.0	https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/doh-vpn-proxy-bypass-onlydomains.txt	raw upstream with terms
+ShadowWhisperer Adult source	ac07df3f4eb33b1a7f897a93ef645712b2fca160	Unlicense	https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/ac07df3f4eb33b1a7f897a93ef645712b2fca160/Lists/Adult	raw upstream with terms
+policy/domain_candidate/domains.txt	ac07df3f4eb33b1a7f897a93ef645712b2fca160	Unlicense	policy/domain_candidate/domains.txt	excluded
+policy/domain_candidate/quarantine.txt	ac07df3f4eb33b1a7f897a93ef645712b2fca160	Unlicense	policy/domain_candidate/quarantine.txt	excluded
+extension/expanded_domains_candidate.json	ac07df3f4eb33b1a7f897a93ef645712b2fca160	Unlicense	extension/expanded_domains_candidate.json	excluded
+policy/domain_public/adult_public.txt	27-rev-o	Mixed upstream terms (GPL-3.0, MIT, CC-BY-4.0)	policy/domain_public/adult_public.txt	excluded
+extension/adult_public_lists.json	27-rev-o	Mixed upstream terms (GPL-3.0, MIT, CC-BY-4.0)	extension/adult_public_lists.json	excluded
+policy/domain_public/bypass.txt	27-rev-o	GPL-3.0	policy/domain_public/bypass.txt	excluded
+extension/bypass_endpoints.json	27-rev-o	GPL-3.0	extension/bypass_endpoints.json	excluded
+policy/domain_public/allow.txt	27-rev-o	unresolved	policy/domain_public/allow.txt	excluded
+policy/domain_public/exceptions.txt	27-rev-o	unresolved	policy/domain_public/exceptions.txt	excluded
+extension/domain_exceptions.json	27-rev-o	unresolved	extension/domain_exceptions.json	excluded
+domains.seed.txt	27-rev-o	unresolved	domains.seed.txt	excluded
+policy/source.pdf	27-rev-o	unresolved	policy/source.pdf	excluded
+policy/source_records.json	27-rev-o	unresolved	policy/source_records.json	excluded
+extension/locked_search_data.js	27-rev-o	unresolved	extension/locked_search_data.js	excluded
+Tranco ranking	8PNVV	unresolved	https://tranco-list.eu/list/8PNVV	excluded
+Unicode data	17.0	Unicode-3.0	policy/unicode17_runtime.json	excluded
+ICU-derived confusables	76.1	Unicode notice in policy/ICU-LICENSE.txt	policy/icu_confusables.json	excluded

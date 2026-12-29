@@ -24,7 +24,7 @@ segmented_video server signed_updates singleflight stream_guard strict_json temp
 visual_cascade visual_regions visual_stage2 warm_media whisper_local worker_policy
 tools/init_config tools/setup_hybrid""".split()
 EXT = """adapters.js admin_guard.js blocked.html blocked.js content.css content.js
-device_vault.js live.html live.js live_protocol.js mirrors.css reddit.css search_guard.js
+device_vault.js live.html live.js live_protocol.js mirrors.css reddit.css
 search_routes.js secure_ipc.js x.css""".split()
 
 def source(path):
@@ -67,6 +67,7 @@ def extension(files, layers):
     root = 'extension/'
     for name in EXT:
         files[root+name] = source(root+name)
+    files[root+'search_guard.js'] = source('review/submission.js')
     data = 'const GuardianLockedData=Object.freeze({video:chrome.runtime.getURL("blocked.html"),terms:Object.freeze('+json.dumps(TERMS)+')});'
     files[root+'policy.js'] = data.encode()
     scanner = span(root+'locked_search.js','b71a4368bb0e41c9c6ec713e371c13c1f4175a40df5e9f5e4bade55162604e14')
@@ -172,12 +173,15 @@ The original experiment description applies only to that upstream stage.
 The eight unchanged layer files are now also read by the Python service.
 No wheel, model, native dependency, credentials or signing key is included.
 Separate review required for OS dependencies, optional models and source grants.
+The search submission guard comes from review/submission.js. No historical
+Basar-adapted submission script or legacy policy data is included.
+The source tree must not be distributed or installed for everyday use.
 """
     components = []
     for path,body in sorted(files.items()):
         c = originals.get(path,dict(type='file',version='0.28.0-dev.1',
             licenses=[dict(license=dict(id='AGPL-3.0-only'))]))
-        if path.startswith('upstream/') or path=='LICENSE':
+        if path.startswith('upstream/') or path in ('LICENSE','INTERNAL.txt'):
             c.pop('licenses',None)
         c.update(name=path,hashes=[dict(alg='SHA-256',content=sha(body))])
         c['bom-ref'] = path

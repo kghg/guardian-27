@@ -37,7 +37,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in extension/*.js; do node --check "$file"; done
+          node review/test_submission.js
+          for file in extension/*.js review/*.js; do node --check "$file"; done
           for suite in tests/test_*.js; do node "$suite"; done
   portable:
     strategy:
@@ -81,6 +82,7 @@ jobs:
         run: |
           set -eu
           python3 -BS maintenance/check_wheel_evidence.py
+          python3 -IB review/rules_evidence.py | cmp - review/rules-external.json
           py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
           test -x "$py"
           bash tools/smoke_rules_install.sh "$py"

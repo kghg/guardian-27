@@ -45,6 +45,14 @@ def test(inputs):
             cfg[k] = str(root/cfg[k])
         service = Guardian(cfg)
         require(len(service.public_domains|service.expanded_domains)==320473)
+        corpus = json.loads(subprocess.check_output(
+            ['node','-p',"JSON.stringify(require('./review/compare.js'))"]))
+        for kind in ('query','page'):
+            for group,values in corpus.items():
+                results = [service.check_text(q,kind)['decision'] for q in values]
+                print(kind,group,'block',results.count('block'),'allow',results.count('allow'))
+                require(results.count('block')==len(values) if group=='positives'
+                        else results.count('allow')>=12)
         for i in range(8):
             host = min(layer(i))
             require(service.check_url('https://sub.'+host+'/')['decision']=='block')

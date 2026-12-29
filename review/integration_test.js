@@ -21,3 +21,12 @@ for(const key of ['permissions','host_permissions'])assert.deepEqual(manifest[ke
 // Historical terms never enter the output tree. Only print aggregate results.
 const terms=new Set(JSON.parse(fs.readFileSync('policy/source_records.json')).map(x=>x.term));
 console.log('Historical query matches',Array.from(terms).filter(matches).length,terms.size);
+const {positives,negatives}=require('./compare.js');
+const durations=[];
+for(let i=0;i<12;i++){
+  const start=performance.now();
+  for(const q of positives.concat(negatives))matches(q);
+  if(i)durations.push(1000*(performance.now()-start)/(positives.length+negatives.length));
+}
+console.log('Integrated search TP FP median µs',positives.filter(matches).length,
+  negatives.filter(matches).length,durations.sort((a,b)=>a-b)[5]);

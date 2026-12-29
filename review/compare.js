@@ -8,6 +8,8 @@ const negatives = ['weather forecast','sexual health','sex education','classic m
  'news about pornography regulation','how to block porn','الصحة الجنسية','متحف العلوم','التربية الجنسية','توقعات الطقس',
  'كرة القدم','طرق حجب الإباحية','توعية عن المحتوى الإباحي','روايات أدبية'];
 const cases=positives.concat(negatives);
+module.exports={positives,negatives};
+if(require.main===module){
 const terms=new Set(JSON.parse(fs.readFileSync('policy/source_records.json')).map(x=>x.term));
 for(const [name,block] of [['legacy',x=>legacy.matches(x)],['lab',x=>current(x)==='block']]){
  const count=xs=>xs.filter(block).length;
@@ -25,3 +27,4 @@ assert.equal(current(''), 'unknown');
 assert.equal(current('x'.repeat(2049)), 'unknown');
 assert.equal(current('weather forecast'),'allow');
 assert.equal(current('أفلام للكبار'),'block');
+}

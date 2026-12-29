@@ -34,3 +34,25 @@ Only run the trusted checkout's verifier. It compares the entire archive to a fr
 If verification fails, stop and keep the old trusted installation offline. If a token is lost, stop the service, create fresh private settings, enroll the correct extension again and verify rejection of the old token. Never upload settings, keys or logs. If trust is lost, freeze upgrades and follow [key recovery](../docs/release-process.md).
 
 عند فشل التحقق أوقف التجربة ولا تتجاوز الخطأ. إذا فُقد رمز الاتصال، أوقف الخدمة وأنشئ إعدادات خاصة جديدة، وأعد ربط الإضافة وتأكد من رفض الرمز القديم. عند فقدان مفتاح الثقة أوقف التحديثات. لا ترسل إعداداتك أو مفاتيحك أو سجل التصفح. استخدم [قناة الأمان الخاصة](../SECURITY.md) للثغرات.
+
+## Integrated source experiment · نسخة متكاملة للفحص فقط
+
+يقرأ المحرك وChromium ملفات النطاقات الثمانية نفسها. تظل النسخة للتقييم المعزول فقط. لا تخلط ملفاتها مع ملفات التطوير أو تستخدمها لترقية تثبيت قائم.
+
+From a trusted repository root with the same eleven pinned inputs, run the following offline.
+
+```bash
+set -eu
+umask 077
+out=$(mktemp -d)
+python3.13 -IB review/test_integration.py "$INPUTS"
+python3.13 -IB review/integrate.py "$INPUTS" "$out/source"
+python3.13 -IB review/test_integration.py "$INPUTS" "$out/source"
+(cd "$out/source" && sha256sum --check --quiet SHA256SUMS)
+```
+
+The output is a private source tree with its own file inventory and checksums. Compare the SHA256SUMS digest against a trusted reproduction. A failed or incomplete tree must stay unused. The verifier loads only the trusted checkout's generator. Its two-argument mode compares a tree without executing its files. Keep the development tree separate. Never package test configurations, local dependencies or the old source TAR.
+
+The Python service and extension consume the same eight pinned layers. The builder selects generic algorithm sections by digest, replaces embedded vocabularies with independent terms and excludes the historical data, aliases, exceptions, personal topics and term modules. It keeps separate upstream notices and raw sources. Browser search also uses the lab intent matcher. Python uses the original scoring machinery with the new vocabulary. They can disagree. Short pages up to 120 characters now block on a positive exact, phrase or strong match even below the page score threshold. This may block benign short messages. Native URL filters cover selected query encodings, including subframes. Other requests can reach the provider first. Matched searches use a local block page. No additional permissions are requested.
+
+No model, third-party wheel, system runtime, installer, signer or user state is bundled. The hybrid setup helper requires separately verified development assets for testing. The source inventory cannot certify externally supplied components or adaptation rights. Review any code of uncertain origin, including Basar-derived guards, before distribution. Preserve the original development checks and the separate distribution hold.

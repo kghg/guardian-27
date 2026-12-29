@@ -1,0 +1,73 @@
+"""Offline reproducibility, exclusion and service tests. Use a trusted checkout."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from integrate import assemble, materialize, sha
+
+def require(condition):
+    if not condition:
+        raise ValueError('integrated review failed')
+
+def verify(inputs, root):
+    expected = assemble(inputs)
+    require(not root.is_symlink() and root.is_dir())
+    actual = {}
+    for p in root.rglob('*'):
+        require(not p.is_symlink())
+        if not p.is_dir():
+            require(p.is_file() and p.stat().st_nlink==1)
+            actual[p.relative_to(root).as_posix()] = p.read_bytes()
+    require(expected==actual)
+    components = json.loads(actual['sbom.cdx.json'])['components']
+    require(len(components)==len(actual)-2)
+    require({c['name']:c['hashes'][0]['content'] for c in components}==
+            {k:sha(v) for k,v in actual.items() if k not in ('sbom.cdx.json','SHA256SUMS')})
+    require(not any(k.startswith(('policy/','models/','wheelhouse/','reports/','extension/locked_search'))
+                    or k.endswith(('.pdf','.whl','terms_v3.py','source_records.json')) for k in actual))
+
+def test(inputs):
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)/'review'
+        materialize(inputs,root)
+        verify(inputs,root)
+        subprocess.run(['node','review/integration_test.js',root],check=True)
+        sys.path.insert(0,str(root))
+        from guardian import Guardian, DEFAULT_CONFIG
+        from worker_policy import WorkerPolicy
+        from domain_public import layer
+        marker = Path(tmp)/'markers'
+        marker.write_text('violet marker\nعلامة تجريبية\n',encoding='utf8')
+        cfg = dict(DEFAULT_CONFIG,protection_profile='rules-only',blocklist_extra=str(marker))
+        for k in ('domains_seed','domains','allowlist','blocklist'):
+            cfg[k] = str(root/cfg[k])
+        service = Guardian(cfg)
+        require(len(service.public_domains|service.expanded_domains)==320473)
+        for i in range(8):
+            host = min(layer(i))
+            require(service.check_url('https://sub.'+host+'/')['decision']=='block')
+        require(service.check_url('https://example.org/')['decision']=='allow')
+        for kind in ('page','query'):
+            for text in ('adult movies','إباحية','violet marker','علامة تجريبية'):
+                require(service.check_text(text,kind)['decision']=='block')
+            for text in ('weather report','adult learning','الصحة الجنسية','توقعات الطقس'):
+                require(service.check_text(text,kind)['decision']=='allow')
+        state = WorkerPolicy(cfg)
+        require(state.current())
+        (root/'extension/layer3.json').write_bytes(b'[]')
+        require(not state.current())
+        try:
+            Guardian(cfg)
+        except ValueError as error:
+            require(str(error)=='domain layer integrity')
+        else:
+            raise AssertionError('changed layer accepted')
+        print('PASS matching rebuild, inventory, domains, worker change and tamper rejection')
+
+if __name__=='__main__':
+    if len(sys.argv)==3:
+        verify(Path(sys.argv[1]),Path(sys.argv[2]))
+    else:
+        test(Path(sys.argv[1]))

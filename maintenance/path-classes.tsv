@@ -449,11 +449,15 @@ maintenance	review/SHA256SUMS
 critical	review/build.py
 maintenance	review/compare.js
 critical	review/guard.js
+critical	review/integrate.py
+maintenance	review/integration_test.js
 maintenance	review/inventory.tsv
+critical	review/layers.py
 maintenance	review/recovery.py
 maintenance	review/sbom.cdx.json
 critical	review/search.js
 documentation	review/sources.md
+maintenance	review/test_integration.py
 maintenance	review/test_lab.py
 maintenance	review/verify.py
 critical	rule_catalog.py

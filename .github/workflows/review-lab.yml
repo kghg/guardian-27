@@ -88,7 +88,8 @@ jobs:
           (cd "$dir/source" && sha256sum --quiet -c SHA256SUMS)
           cp tools/measure_local.py "$dir/source/tools/"
           for folder in models manifests wheelhouse; do ln -s "$PWD/$folder" "$dir/source/$folder"; done
-          cp ../review/{browser.py,browser.mjs,lab.mjs} "$dir/"
+          mkdir "$dir/review"
+          cp ../review/{browser.py,browser.mjs,lab.mjs} "$dir/review/"
           cd "$dir/source"
           sudo unshare --net bash -ec '
             ip link set lo up

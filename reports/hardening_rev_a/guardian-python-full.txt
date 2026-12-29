@@ -21,10 +21,10 @@ artifact_tool.rpc.client.RemoteError: Element ordering requires an owning elemen
 .......................E/usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 11282 is still running
   _warn("subprocess %s is still running" % self.pid,
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/mnt/data/v27-v1515-hardening/guardian/tests/../adult_filter.py:399: ResourceWarning: unclosed file <_io.FileIO name=4 mode='rb' closefd=True>
+<WORKSPACE>/guardian/tests/../adult_filter.py:399: ResourceWarning: unclosed file <_io.FileIO name=4 mode='rb' closefd=True>
   self._fuzzy_index = {key: frozenset(value) for key, value in index.items()}
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/mnt/data/v27-v1515-hardening/guardian/tests/../adult_filter.py:399: ResourceWarning: unclosed file <_io.FileIO name=6 mode='rb' closefd=True>
+<WORKSPACE>/guardian/tests/../adult_filter.py:399: ResourceWarning: unclosed file <_io.FileIO name=6 mode='rb' closefd=True>
   self._fuzzy_index = {key: frozenset(value) for key, value in index.items()}
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 .............................................................................................................
@@ -32,10 +32,10 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ERROR: test_actual_restart_rejects_previous_ciphertext (test_ipc_v20.SessionAndLockTests.test_actual_restart_rejects_previous_ciphertext)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/mnt/data/v27-v1515-hardening/guardian/tests/test_ipc_v20.py", line 62, in test_actual_restart_rejects_previous_ciphertext
+  File "<WORKSPACE>/guardian/tests/test_ipc_v20.py", line 62, in test_actual_restart_rejects_previous_ciphertext
     second,s2=launch()
               ~~~~~~^^
-  File "/mnt/data/v27-v1515-hardening/guardian/tests/test_ipc_v20.py", line 53, in launch
+  File "<WORKSPACE>/guardian/tests/test_ipc_v20.py", line 53, in launch
     raise RuntimeError('startup deadline')
 RuntimeError: startup deadline
 
@@ -43,7 +43,7 @@ RuntimeError: startup deadline
 ERROR: test_real_isolated_http (test_v13_security.Security.test_real_isolated_http)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/mnt/data/v27-v1515-hardening/guardian/tests/test_v13_security.py", line 49, in test_real_isolated_http
+  File "<WORKSPACE>/guardian/tests/test_v13_security.py", line 49, in test_real_isolated_http
     else:self.fail('server not ready')
          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
 AssertionError: server not ready
@@ -51,7 +51,7 @@ AssertionError: server not ready
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/mnt/data/v27-v1515-hardening/guardian/tests/test_v13_security.py", line 65, in test_real_isolated_http
+  File "<WORKSPACE>/guardian/tests/test_v13_security.py", line 65, in test_real_isolated_http
     proc.terminate();out,err=proc.communicate(timeout=5)
                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^
   File "/usr/lib/python3.13/subprocess.py", line 1222, in communicate

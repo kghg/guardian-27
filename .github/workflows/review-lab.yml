@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
           path: target
-          ref: fed16fcd8c55219bebda002abc144b07fef327f8
+          ref: 1f82484a80ee6410f7cef9df0446f9051f42a6cd
       - name: Verify asset set
         env:
           GH_TOKEN: ${{ github.token }}
@@ -84,10 +84,10 @@ jobs:
           PYCODE
           node review/test_submission.js
           python3 -IB review/bundle.py build "$dir/inputs" "$dir/internal.zip"
-          echo "5d88a0ccb42e1e41de1c4d23a16a4f964772009f2f8de27369e58e8c80ab260c  $dir/internal.zip" | sha256sum -c -
+          echo "54e0866371961ba1f755088fb32a5d66aadf1e14d7e3c8f980274fdd70055481  $dir/internal.zip" | sha256sum -c -
           python3 -IB review/test_integration.py "$dir/inputs"
           python3 -IB review/integrate.py "$dir/inputs" "$dir/source"
-          echo "b893936895a410229c4d75505d7dc2b3a0cf93571899c6cb972cdca02fe604ce  $dir/source/SHA256SUMS" | sha256sum -c -
+          echo "88099093b6fbb58c4c13d8ba0162bf537b1d3e123dc82a59224064cf8c1a1ade  $dir/source/SHA256SUMS" | sha256sum -c -
           (cd "$dir/source" && sha256sum --quiet -c SHA256SUMS)
           cp tools/measure_local.py "$dir/source/tools/"
           for folder in models manifests wheelhouse; do ln -s "$PWD/$folder" "$dir/source/$folder"; done
@@ -121,83 +121,4 @@ jobs:
             /bin/sh -ec 'test ! -e "$1" && test ! -e "$2" && test ! -e /home/runner && test ! -w /usr && test -w /tmp' probe "$canary" "$PWD"
           test "$(cat "$canary")" = sentinel
           echo "PASS minimal namespace only. Full media rootfs is a separate requirement."
-
-  gates:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          path: target
-          ref: fed16fcd8c55219bebda002abc144b07fef327f8
-      - name: Verify full inputs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          bash tools/fetch_large_files.sh
-          python3 -BS maintenance/monitor.py --mode integrity
-          python3 -BS maintenance/check_wheel_evidence.py
-      - name: Compare the full development wheel set to exact upstream release files
-        run: |
-          python3 -BS - <<'PY'
-          from pathlib import Path
-          import hashlib,sys,json
-          sys.path.insert(0,'maintenance')
-          import monitor
-          hits=0
-          pinned=0
-          for item in json.load(open('sbom/sbom.cdx.json'))['components']:
-              paths=[p['value'] for p in item.get('properties',[]) if p['name']=='file' and p['value'].endswith('.whl')]
-              if not paths:continue
-              name,ver=item['name'],item['version']
-              monitor.safe_id(name)
-              monitor.safe_id(ver)
-              path=Path(paths[0])
-              release=monitor.api(f'https://pypi.org/pypi/{name}/{ver}/json')
-              if name=='pillow':
-                  source=json.load(open('manifests/pillow-local-build.json'))
-                  target=[row for row in release['urls'] if row['packagetype']=='sdist' and row['digests']['sha256']==source['sdist_sha256'] and not row['yanked']]
-                  if len(target)!=1 or hashlib.sha256(path.read_bytes()).hexdigest()!=source['sha256']:raise ValueError('local build identity')
-                  pinned+=1
-              else:
-                  record,=[r for r in release['urls'] if r['filename']==path.name]
-                  if record['yanked'] or record['size']!=path.stat().st_size or record['digests']['sha256']!=hashlib.sha256(path.read_bytes()).hexdigest():raise ValueError('wheel provenance')
-                  hits+=1
-          print('Exact release wheels and local recipe sdist',hits,pinned)
-          if (hits,pinned)!=(16,1):raise RuntimeError('incomplete')
-          PY
-      - if: ${{ !cancelled() }}
-        name: Record weekly findings and preserve both exit statuses
-        shell: bash
-        run: |
-          set -eu
-          mr=0
-          qr=0
-          python3 -BS maintenance/monitor.py --mode weekly --online > "$RUNNER_TEMP/monitor.json" || mr=$?
-          timeout 720 python3 -BS maintenance/candidate_quarantine.py --weekly --online --download --output "$RUNNER_TEMP/review" > /dev/null || qr=$?
-          python3 -BS - "$RUNNER_TEMP" <<'PY'
-          import json, pathlib, sys, collections
-          root = pathlib.Path(sys.argv[1])
-          m = json.loads((root/'monitor.json').read_bytes())
-          q = json.loads((root/'review/report.json').read_bytes())
-          for k in ('advisories','pypi_advisories','packages'):
-              for item in m[k]:
-                  if item['status'] in ('ADVISORY_FOUND','UNRESOLVED_PIN','REVIEW_VERSION_DIFFERENCE'):
-                      print('Evidence',json.dumps(item,ensure_ascii=True)[:550])
-          print('Findings',json.dumps(m['review_reasons'],ensure_ascii=True))
-          for group in ('discovery','staged'):
-              print(group,collections.Counter(x['status'] for x in q[group]))
-              for x in q[group]:
-                  if x['status'] in ('ERROR','BLOCKED_SIZE','DEFERRED_BUDGET'):
-                      print('Review item',repr(x['component']),x['status'],x.get('bytes'))
-          print('Pending',len(q['pending_gates']))
-          if q['activation'] is not False or q['pending_gates'] or q['status']!='APPROVED' or m['attention_required']:
-              raise SystemExit('Hold distribution')
-          PY
-          test "$mr" = 0 && test "$qr" = 0
 

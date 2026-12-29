@@ -49,6 +49,17 @@ try {
   const required=JSON.parse(readFileSync('extension/manifest.json')).declarative_net_request.rule_resources;
   assert.deepEqual(enabled.sort(),required.filter(r=>r.enabled).map(r=>r.id).sort());
   const prefix=JSON.stringify('http://127.0.0.1:'+cfg.port)+','+JSON.stringify(cfg.token);
+  const terms = [...new Set(JSON.parse(readFileSync('policy/source_records.json','utf8')).map(r=>r.term))];
+  assert.equal(terms.length,919);
+  const report = await evaluate('[GuardianLockedData.record_count,GuardianLockedData.terms.length,GuardianLockedData.terms.filter(q=>GuardianCombinedSearch.matches(q)).length,GuardianLockedData.terms.filter(q=>GuardianCombinedSearch.additional(q)).length]');
+  assert.deepEqual(report,[2348,919,919,160]);
+  let blocked=0;
+  for(let i=0;i<terms.length;i+=16) {
+    const body = JSON.stringify({kind:'query',texts:terms.slice(i,i+16)});
+    blocked+=await evaluate('GuardianIPC.request('+prefix+',"/check/text",'+body+').then(x=>x.results.filter(r=>r.decision==="block" && r.reasons.includes("mandatory-search")).length)');
+  }
+  assert.equal(blocked,919);
+  console.log('PASS Chromium required 919/919 and encrypted Python required 919/919, supplement 160/919');
   for (const [text,decision] of [['weather forecast','allow'],['توقعات الطقس','allow'],['violet marker','block']]){
     const result=await evaluate('GuardianIPC.request('+prefix+',"/check/text",'+
       JSON.stringify({kind:'query',text})+').then(x=>x.decision)');

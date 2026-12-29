@@ -52,7 +52,7 @@ try {
   await send('Page.navigate',{url:'chrome-extension://'+ident+'/manifest.json'},sessionId);
   await pause(1000);
   const list=await read('chrome.declarativeNetRequest.getEnabledRulesets()');
-  assert.equal(list?.length,9,'Expected nine rulesets');
+  assert.equal(list?.length,13,'Expected thirteen rulesets');
   for(const [query,blocked] of [['weather forecast',false],['adult videos',true],['الطقس',false],['أفلام للكبار',true]]){
     const test=url+'?q='+encodeURIComponent(query);
     const before=arrivals;
@@ -62,7 +62,7 @@ try {
     if(blocked)assert.equal(response.errorText,'net::ERR_BLOCKED_BY_CLIENT');
     if(!blocked)assert.equal(await read('document.title'),'Neutral fixture');
   }
-  console.log('PASS nine enabled layers and four synthetic local navigations');
+  console.log('PASS thirteen enabled layers and four synthetic local navigations');
   await send('Page.navigate',{url},sessionId);
   await pause(800);
   assert.equal(await read(`(()=>{

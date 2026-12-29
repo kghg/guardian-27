@@ -95,7 +95,9 @@ The [Linux review](https://github.com/kghg/guardian-27/actions/runs/52367456063)
 
 ### P0 · Distribution prerequisites
 
-- [ ] Establish documented authority and terms for the policy PDF, extracted records, generated JS, all rule variants, custom lists and exclusions. Otherwise require owner review before changing mandatory coverage. Compare accepted and rejected queries and browser admission against the baseline.
+The [integrated review](project-review.md) verifies an internal source tree only. The companion [rules dependency inventory](../review/rules-external.json) covers three separately installed wheels, two native objects and five notices. It does not clear system libraries, hybrid media, native linkage or the repository-wide quarantine. The eight human gates cannot be satisfied by a successful download.
+
+- [ ] Establish documented authority and terms for the policy PDF, extracted records, generated JS, all rule variants, custom lists and exclusions. The owner authorized exclusion. Confirm the [integrated build](../review/README.md) and corresponding source exclude every unresolved derivative, including embedded data. Compare accepted and rejected queries and browser admission against the baseline.
 - [ ] Record successful regression, Linux installation and portable Ubuntu, Windows and macOS jobs on the target. Keep infrastructure cancellations distinct from test failures.
 - [ ] Obtain fresh passing candidate quarantine and supply-chain runs on the target. Record collection failures, compatibility failures and outstanding human approvals separately. Preserve size, origin and digest checks.
 

@@ -4,7 +4,34 @@
 
 Guardian combines a Chromium extension and a local Python service for Arabic and English adult-content filtering. It can miss content and block benign pages. Start with [isolated setup](installation.md), [limitations](KNOWN_LIMITATIONS.md) and [support](../SUPPORT.md). The Rev N large-file collection is insufficient to install the product.
 
-## Release decision after the source review
+## Integrated source review · 29 December 2026
+
+**غير جاهز للإصدار.** توجد الآن نسخة فحص مستقلة تدمج القوائم البديلة مع الإضافة والمحرك. تحسن حجب علامات الصفحات الاصطناعية، وبقي انخفاض التغطية التاريخية وعوائق التوريد والعزل. لا توزّع الملفات أو تستخدمها لترقية جهاز فعلي.
+
+[Integrated rehearsal](../review/README.md) at [c313460](https://github.com/kghg/guardian-27/commit/c3134600454930e786de3add76577eaac4d7801d) supersedes the standalone lab for integration testing only. The ordinary development checkout still contains disputed materials. The allowlisted output does not include the old search data, personal topic list, embedded vocabularies, merged hosts, policy extractions or precompiled historical navigation rules. It preserves the eight separate layers and adds 120 native navigation filters. Python reads the same layer bytes as Chromium. A modified layer invalidated worker state and prevented engine startup. The new [submission guard](../review/submission.js) uses only trusted explicit events. The synthetic unit test recorded zero value reads for an untrusted event and six sensitive or ambiguous control groups.
+
+### Chromium and external packages
+
+The [isolated Ubuntu runner](https://github.com/kghg/guardian-27/actions/runs/52445242623/job/162237824784) rebuilt the same ZIP and loaded the integrated extension in Chromium 156 with the network namespace restricted to loopback. Rules and hybrid workers passed encrypted text decisions, invalid-media handling and the hybrid neutral PNG check. Nine layers were enabled. Two synthetic navigation requests were blocked before local server receipt and two controls arrived. A trusted Enter event on a synthetic form reached the local block page. The new submission guard was tested on limited fixtures only. Manual profile enrollment and other sites are unverified.
+
+All three external test wheels matched exact PyPI sizes and hashes. Neither OSV nor PyPI returned an advisory for these three versions during this run. Pillow and Brotli reviews remain open for the wider environment. The job **failed** at the separate Bubblewrap step. The runner denied loopback address setup. No isolation or distribution approval follows.
+
+### Local integrated results
+
+- The 94-entry internal source ZIP rebuilt identically. The [build instructions](../review/README.md) pin its size and digest. Its 92-component CycloneDX 1.5 inventory passed local schema validation. A one-use Ed25519 receipt passed. Changing the key, signature, digest or archive failed verification. No signing identity or release was created.
+- Among 919 historical queries, 160 still matched and 759 were lost. On the 32 visible development examples, both the integrated search matcher and Python query and page decisions blocked 16/16 positives and 4/16 benign inputs. The original search matcher blocked 13/16 and 7/16 respectively. These examples cannot establish comparable real-world protection. Extension files total 7,643,302 bytes uncompressed, versus 9,492,175 in development. Browser policy and Python scoring are still distinct.
+- Linux CPython 3.13.5 IPC used the same temporary markers as the earlier study. All three profiles blocked 12/12 query and 12/12 short page markers and allowed both sets of 20 neutral controls. On f1949e3 the page count was 0/12. The new logic can overblock benign short pages. Both hybrid trials used separate verified development assets outside the source inventory. Each allowed neutral PNG, GIF and six short color clips. The one-minute clip remained unknown. There was no positive media accuracy corpus.
+- [The lifecycle exercise](../review/exercise.py) ran the previous f1949e3 development service, clean integrated rules staging and return in temporary directories. Five recovery runs passed. This exercises fresh configurations, interrupted setup, collision refusal and old-token rejection. It does not transfer a user profile, recover a signing key or validate an installed platform upgrade.
+
+| Integrated IPC | Arabic query median µs | English query median µs | Child peak KiB |
+| --- | ---: | ---: | ---: |
+| Rules | 2987.5 | 2901 | 83436 |
+| 320n-s2 | 2747 | 2716.5 | 240760 |
+| Dual | 2237 | 2268 | 687536 |
+
+The rules process used more peak memory than the f1949e3 measurement of 65,248 KiB. It now parses eight JSON rule layers. Host scheduling and cache state were uncontrolled. No performance guarantee follows. The experiment is unsigned, unapproved and unsuitable for user protection. The full [release checklist](release-process.md) remains binding.
+
+## Previous standalone source review
 
 **غير جاهز للنشر.** تجربة القوائم منفصلة عن إضافة التطوير ولا توفّر الحماية نفسها. لا توزّع ملفات التطوير أو الأرشيف التجريبي. لم تُجمع نتائج من مستخدمين حقيقيين في هذه المراجعة.
 

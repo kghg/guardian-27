@@ -55,4 +55,23 @@ The output is a private source tree with its own file inventory and checksums. C
 
 The Python service and extension consume the same eight pinned layers. The builder selects generic algorithm sections by digest, replaces embedded vocabularies with independent terms and excludes the historical data, aliases, exceptions, personal topics and term modules. It keeps separate upstream notices and raw sources. Browser search also uses the lab intent matcher. Python uses the original scoring machinery with the new vocabulary. They can disagree. Short pages up to 120 characters now block on a positive exact, phrase or strong match even below the page score threshold. This may block benign short messages. Native URL filters cover selected query encodings, including subframes. Other requests can reach the provider first. Matched searches use a local block page. No additional permissions are requested.
 
-No model, third-party wheel, system runtime, installer, signer or user state is bundled. The hybrid setup helper requires separately verified development assets for testing. The source inventory cannot certify externally supplied components or adaptation rights. Review any code of uncertain origin, including Basar-derived guards, before distribution. Preserve the original development checks and the separate distribution hold.
+No model, third-party wheel, system runtime, installer, signer or user state is bundled. The hybrid setup helper requires separately verified development assets for testing. The source inventory cannot certify externally supplied components or adaptation rights. The new [submission guard](submission.js) replaces the historical Basar-adapted script in this output. It handles explicit trusted events and skips sensitive or ambiguous field groups. Review any remaining code of uncertain origin before distribution. Preserve the original development checks and the separate distribution hold.
+
+### Integrated delivery rehearsal
+
+Only the source-only ZIP built below has the integrated profile. Never distribute these bytes. Never load the archive as an upgrade. Archive generation runs twice and compares the result without extracting untrusted files. Neither digest supplies publisher authentication.
+
+```bash
+python3.13 -IB review/bundle.py build "$INPUTS" "$out/internal.zip"
+python3.13 -IB review/bundle.py verify "$INPUTS" "$out/internal.zip"
+python3.13 -IB review/rules_evidence.py | cmp - review/rules-external.json
+node review/test_submission.js
+```
+
+Expected size is 15,227,584 bytes. SHA-256 is `5d88a0ccb42e1e41de1c4d23a16a4f964772009f2f8de27369e58e8c80ab260c`. The inner SHA256SUMS digest is `b893936895a410229c4d75505d7dc2b3a0cf93571899c6cb972cdca02fe604ce`. The 94 entries include editable runtime sources, eight rule layers, source inputs, notices, checksums and 92 CycloneDX component records. Reproduction requires this trusted checkout. The [external inventory](rules-external.json) describes the separate Linux rules trial including two native objects and five license files. These wheels are excluded from the ZIP. No hybrid runtime or operating system dependency closure is certified.
+
+In an isolated, unprivileged, loopback-only Linux environment with CPython 3.13, Git history including f1949e3, the local wheelhouse and pip with --python support, run `python3.13 -IB review/exercise.py "$INPUTS"`. A private previous development runtime is reconstructed temporarily. The exercise starts each service separately and uses fresh settings. It covers previous-service restart after an interrupted replacement, token replacement, rejection of the old token, reinstall and fallback. Never import old policy paths, credentials or trust state into the new tree. This does not migrate a real profile, validate model downgrade protection or recover lost signing keys.
+
+With verified cryptography available, `python3.13 -IB review/test_receipt.py "$INPUTS" "$out/internal.zip"` uses an ephemeral Ed25519 key for negative and positive tests. It produces no trusted signature. To check the three exact test wheels against PyPI and OSV on a separate online review runner, use `python3.13 -IB review/rules_evidence.py --online`. This sends public package names and versions only. Keep the full weekly gates in place.
+
+إذا فشل التحقق، لا تشغّل الحزمة. احتفظ بالنسخة السابقة الموثوقة دون اتصال. عند فقد رمز الاتصال أنشئ إعدادات خاصة جديدة وأعد ربط الإضافة وتأكد من رفض الرمز القديم. لا تشارك ملفات الإعدادات أو المفاتيح.

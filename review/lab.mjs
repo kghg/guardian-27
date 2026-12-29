@@ -63,6 +63,25 @@ try {
     if(!blocked)assert.equal(await read('document.title'),'Neutral fixture');
   }
   console.log('PASS nine enabled layers and four synthetic local navigations');
+  await send('Page.navigate',{url},sessionId);
+  await pause(800);
+  assert.equal(await read(`(()=>{
+    const f=document.createElement('form');
+    f.setAttribute('role','search');
+    const input=document.createElement('input');
+    input.type='search';input.name='q';input.value='adult movies';
+    f.append(input);
+    f.onsubmit=e=>{e.preventDefault();window.testSubmitted=true};
+    document.body.append(f);input.focus();
+    return document.activeElement===input;
+  })()`),true);
+  await pause(200);
+  assert.equal(await read('location.href'),url);
+  await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13},sessionId);
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13},sessionId);
+  await pause(1300);
+  assert.equal(await read('location.href'),'chrome-extension://'+ident+'/blocked.html');
+  console.log('PASS actual trusted Enter and local interstitial');
 } finally {
   server.close();
   proc.kill('SIGTERM');

@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
           path: target
-          ref: 641007bd11b49747dc383ab373d7d0ab8349f0eb
+          ref: c3134600454930e786de3add76577eaac4d7801d
       - name: Verify asset set
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,9 +82,12 @@ jobs:
               subprocess.run(['curl','--max-time','60','-fsS','--retry','2',url,'-o',dest],check=True)
               pinned(dest,digest)
           PYCODE
+          node review/test_submission.js
+          python3 -IB review/bundle.py build "$dir/inputs" "$dir/internal.zip"
+          echo "5d88a0ccb42e1e41de1c4d23a16a4f964772009f2f8de27369e58e8c80ab260c  $dir/internal.zip" | sha256sum -c -
           python3 -IB review/test_integration.py "$dir/inputs"
           python3 -IB review/integrate.py "$dir/inputs" "$dir/source"
-          echo "90da058f3bceaa4c6a136a076ac0bcef0810e5ef6c083170403726a04feacb2b  $dir/source/SHA256SUMS" | sha256sum -c -
+          echo "b893936895a410229c4d75505d7dc2b3a0cf93571899c6cb972cdca02fe604ce  $dir/source/SHA256SUMS" | sha256sum -c -
           (cd "$dir/source" && sha256sum --quiet -c SHA256SUMS)
           cp tools/measure_local.py "$dir/source/tools/"
           for folder in models manifests wheelhouse; do ln -s "$PWD/$folder" "$dir/source/$folder"; done
@@ -99,6 +102,11 @@ jobs:
             ip link set lo up
             exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/source/extension"
           ' lab "$(id -un)" "$dir"
+      - name: Cross-check three exact external rules wheels
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -IB review/rules_evidence.py --online > "$RUNNER_TEMP/rules.json"
+          cmp "$RUNNER_TEMP/rules.json" review/rules-external.json
       - if: ${{ !cancelled() }}
         name: Probe unprivileged Bubblewrap boundaries with a synthetic sentinel
         shell: bash

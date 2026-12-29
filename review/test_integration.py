@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from integrate import assemble, materialize, sha
+from integrate import REQUIRED, assemble, materialize, sha
 
 def require(condition):
     if not condition:
@@ -25,8 +25,19 @@ def verify(inputs, root):
     require(len(components)==len(actual)-2)
     require({c['name']:c['hashes'][0]['content'] for c in components}==
             {k:sha(v) for k,v in actual.items() if k not in ('sbom.cdx.json','SHA256SUMS')})
-    require(not any(k.startswith(('policy/','models/','wheelhouse/','reports/','extension/locked_search'))
-                    or k.endswith(('.pdf','.whl','terms_v3.py','source_records.json')) for k in actual))
+    require(set(REQUIRED)<=actual.keys())
+    for path in REQUIRED:
+        if path.endswith('.json') and path.startswith('extension/'):
+            before=json.loads(Path(path).read_bytes())
+            for rule in before:
+                if rule['action']['type']=='redirect':
+                    rule['action']['redirect']={'extensionPath':'/blocked.html'}
+            require(before==json.loads(actual[path]))
+        else:
+            require(sha(actual[path])==REQUIRED[path])
+    require(not any('licenses' in c for c in components if c['name'] in REQUIRED))
+    require(not any(k.startswith(('models/','wheelhouse/','reports/'))
+                    or k.endswith(('.whl','terms_v3.py')) for k in actual))
 
 def test(inputs):
     with tempfile.TemporaryDirectory() as tmp:
@@ -45,6 +56,11 @@ def test(inputs):
             cfg[k] = str(root/cfg[k])
         service = Guardian(cfg)
         require(len(service.public_domains|service.expanded_domains)==320473)
+        records = root/'policy/source_records.json'
+        words = {r['term'] for r in json.loads(records.read_bytes())}
+        require(len(words)==919)
+        require(all('mandatory-search' in service.check_api_text(q,'query')['reasons'] for q in words))
+        print('Python mandatory search 919/919')
         corpus = json.loads(subprocess.check_output(
             ['node','-p',"JSON.stringify(require('./review/compare.js'))"]))
         for kind in ('query','page'):
@@ -64,6 +80,17 @@ def test(inputs):
                 require(service.check_text(text,kind)['decision']=='allow')
         state = WorkerPolicy(cfg)
         require(state.current())
+        saved = records.read_bytes()
+        records.write_bytes(b'[]')
+        require(not state.current())
+        try:
+            Guardian(cfg)
+        except ValueError as error:
+            require(str(error)=='mandatory search integrity')
+        else:
+            raise AssertionError('changed word index accepted')
+        records.write_bytes(saved)
+        state = WorkerPolicy(cfg)
         (root/'extension/layer3.json').write_bytes(b'[]')
         require(not state.current())
         try:

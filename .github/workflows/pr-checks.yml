@@ -31,6 +31,7 @@ jobs:
           python3 -BS maintenance/test_media_dependencies.py
           python3 -BS maintenance/test_paths.py
           python3 -BS tests/test_locked_dnr.py
+          python3 -BS tests/test_mandatory_search.py
       - name: Legacy rule fixtures
         run: python3 -S tests/test_filter.py
       - name: Extension syntax and JavaScript tests

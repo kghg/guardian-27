@@ -127,6 +127,8 @@ def load_config(path="guardian_config.json"):
 class Guardian:
     def __init__(self, cfg):
         install_runtime_privacy()
+        from mandatory_search import MandatorySearch
+        self.mandatory_search = MandatorySearch()
         self.policy_id=secrets.token_hex(16)
         from profiles import apply_profile
         self.cfg = apply_profile(cfg)
@@ -289,7 +291,10 @@ class Guardian:
             self._event("circumvention", "alert", circ[:5])
         reasons = sorted({k for k, _ in r["hits"]})[:6]
         ml, decision = None, "allow"
-        if r["blocked"] and r["score"] >= thr:
+        if kind == "query" and self.mandatory_search.matches(text):
+            decision = "block"
+            reasons = ["mandatory-search", *reasons[:5]]
+        elif r["blocked"] and r["score"] >= thr:
             decision = "block"
         elif kind not in ("page",):
             if self.model is not None and len(text) <= 600:

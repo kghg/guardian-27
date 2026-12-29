@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
           path: target
-          ref: f1949e3de4f81fef81e42baebf69b599515e8e2e
+          ref: 641007bd11b49747dc383ab373d7d0ab8349f0eb
       - name: Verify asset set
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,16 +82,21 @@ jobs:
               subprocess.run(['curl','--max-time','60','-fsS','--retry','2',url,'-o',dest],check=True)
               pinned(dest,digest)
           PYCODE
-          python3 -B review/build.py "$dir/inputs" "$dir/policy-lab.zip"
-          echo "b8e18cc97c3fb0bc884286603371eba53feebdcd90c04bd6b9196e2f6f0d2e04  $dir/policy-lab.zip" | sha256sum -c -
-          unzip -q "$dir/policy-lab.zip" 'extension/*' -d "$dir/lab"
+          python3 -IB review/test_integration.py "$dir/inputs"
+          python3 -IB review/integrate.py "$dir/inputs" "$dir/source"
+          echo "90da058f3bceaa4c6a136a076ac0bcef0810e5ef6c083170403726a04feacb2b  $dir/source/SHA256SUMS" | sha256sum -c -
+          (cd "$dir/source" && sha256sum --quiet -c SHA256SUMS)
+          cp tools/measure_local.py "$dir/source/tools/"
+          for folder in models manifests wheelhouse; do ln -s "$PWD/$folder" "$dir/source/$folder"; done
+          cp ../review/{browser.py,browser.mjs,lab.mjs} "$dir/"
+          cd "$dir/source"
           sudo unshare --net bash -ec '
             ip link set lo up
             exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB ../review/browser.py "$2/browser/usr/lib/chromium/chromium"
           ' review "$(id -un)" "$dir"
           sudo unshare --net bash -ec '
             ip link set lo up
-            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/lab/extension"
+            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/source/extension"
           ' lab "$(id -un)" "$dir"
       - if: ${{ !cancelled() }}
         name: Probe unprivileged Bubblewrap boundaries with a synthetic sentinel

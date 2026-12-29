@@ -89,8 +89,8 @@
   "extension/search_routes.js": "2999bca5231e90c758720a4890be19a22939228bf7d47d19dec97fac7c2bbdcb",
   "extension/secure_ipc.js": "6306e62e172792098ea7df28bf9ad8340748c92dbc54d3a0be0bf97bab4ad80e",
   "extension/x.css": "2a65becc910d72a2a23021194da4753c8940be7a04f50992d70267a9c68e632b",
-  "filesystem_sandbox.py": "9a6b188f36fc24184bd972676970385b7522c11d094eb619b236121c79dedced",
-  "guardian.py": "b02540182f213f03dcfcd147e5c72e90fe714d915ec137c3729a8dee097dd638",
+  "filesystem_sandbox.py": "3eed18ad3ec2beea3fdf5ec6237aad9d39301b031bddcf01f95eb869bed72287",
+  "guardian.py": "f5fe156fd90b88f3628d9185f17cc699b9d5bf32662ca653131e3fdb98ffe467",
   "local_models.py": "7aa75e89422b89d3a430c713f82e195227c1fa4e4fdbbabf0a71bd8146d34aed",
   "local_player.py": "936b3819965202b8b1d4125a22f474cff010e36f4ae1b8693bfbe329a2693cc2",
   "maintenance/README_AR.md": "d70fa3aa97c8aabc1aff0c5c121d5a3850579fa14e8ca24b25aecbdf211274c3",
@@ -118,6 +118,7 @@
   "maintenance/test_wheel_security.py": "1b8351186b94af15c95016f02b3031c757abb0995d1195cfd3087d5c6105971b",
   "maintenance/update_check.py": "e6241d4aa7fe28aed739908abe23d69ed65a9ac9f21f3a68af7d8740baa33b62",
   "maintenance/wheel_security.py": "80e162cd7cdaf26a3e9852f70f99be1e5f66901d895e079c95b3702a9327cf8d",
+  "mandatory_search.py": "29f814b6bda2624976f21f595aea62ea1fce35485b60c52280f5557779c37d74",
   "manifests/MODEL_SOURCES.md": "aba4ee965ed025301418437cae1a1c966d5020ba9a2f52ed5ce4fe8268e0e170",
   "manifests/TEST_ENVIRONMENT.json": "789fc4501f80248ddc8257cd230a46163ecbd5b7bca8ca42febadf81a743a7bd",
   "manifests/bundled-wheels.candidate.lock": "9e4e018962c11e12204982ac7cfc5f34573caa0129d3ddc00007dd29d0056d9d",
@@ -172,7 +173,7 @@
   "policy/domain_public/exceptions.txt": "476f7d877c575a2a9787bfd658118e753640f951a85c94c16d4ba659cc3a0283",
   "policy/domain_public/provenance.json": "7ca0ce901edff06ae50f876ed34b504faab9351b910915b52f638114b0a36d3f",
   "policy/icu_confusables.json": "32a1856bb1007c700af8a6bcfccafe64afa008728cfb2ff1b3b50d74042db3f1",
-  "policy/integrity.json": "4527f1fad82e5f6a0439adbbda85b04a17ff52c70a9c0c0a07925aae520e348b",
+  "policy/integrity.json": "2678104d2b7bd1b115f8d94608cd658d2f797cfcc0789acb01c9be3ca2656c71",
   "policy/locked_dnr_compat.meta.json": "4e2ad3920ff38f39033f068f836c76f2f5d4cf27197866c2f3d7cf44e5485268",
   "policy/portable_contract.json": "03177100e6b46b375d6fa33147a793d537b0429e6fee99a8d6b8f5c22e36c092",
   "policy/search_aliases_v17.json": "b10eef00511c2eb752f822643e0f615aba2cd4363d3f789bd9724215cabbe66f",
@@ -537,5 +538,5 @@
   "wheelhouse/pytesseract-0.3.13-py3-none-any.whl": "7a99c6c2ac598360693d83a416e36e0b33a67638bb9d77fdcac094a3589d4b34",
   "wheelhouse/sympy-1.14.0-py3-none-any.whl": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
   "whisper_local.py": "d524f88bd71e2cb09cca5afeefadb8d8b56b8a13be86c44d75d00e7e71bc66e8",
-  "worker_policy.py": "690926f030ceb32f20f3f70347c99ee196c6614052c18644b5cfd93e90fbf0ec"
+  "worker_policy.py": "61ac0daf199ce58ea8d405fbad7da6861a3703cecbc39876afc45935be07acd7"
 }

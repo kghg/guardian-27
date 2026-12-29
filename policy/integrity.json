@@ -30,7 +30,10 @@
     "extension/locked_search.js": "b71a4368bb0e41c9c6ec713e371c13c1f4175a40df5e9f5e4bade55162604e14",
     "extension/locked_search_data.js": "fc29f0101bdef26175ffac18c22f270ec1077c34ddebda0d161f755f47791fd1",
     "extension/locked_search_dnr.json": "064071e0bbfa6ddd020a79c74634a609577e7d343f9868c976ca40934ce13596",
+    "extension/locked_search_dnr_compat.json": "d046c28dd4e10bd39842b99741d48e97311054f58a1fb63d99c8f036b00fb3dc",
     "extension/locked_search_frames.json": "e6354feadee8c1a1244bfe7f64a8420be49dc611578595d479c058ff6a74e376",
+    "extension/locked_search_frames_compat.json": "010fd8a3502a56725aff990a9b7a781f9e9c237e6ba910a6da2da993d97f6e4e",
+    "extension/locked_search_fuzzy_exceptions.js": "de5c5a59113ed52745fccd60665d74e145b8ad742aa02e378fccf4a8fbc7e228",
     "extension/manifest.json": "236c98ab6a5026b4af67085d8c5142ec880eb4a4b6e0dec27752602d1abcb84e",
     "extension/mirrors.css": "1524234c68de2f3351e483772da61ed7a958566dcae48c1443f619f78c1f078c",
     "extension/options.html": "6e14c357d6ea675968cf980f4c3eb3b04ee3a91826155e6fb45cd53602011699",
@@ -41,9 +44,10 @@
     "extension/search_routes.js": "2999bca5231e90c758720a4890be19a22939228bf7d47d19dec97fac7c2bbdcb",
     "extension/secure_ipc.js": "6306e62e172792098ea7df28bf9ad8340748c92dbc54d3a0be0bf97bab4ad80e",
     "extension/x.css": "2a65becc910d72a2a23021194da4753c8940be7a04f50992d70267a9c68e632b",
-    "guardian.py": "b02540182f213f03dcfcd147e5c72e90fe714d915ec137c3729a8dee097dd638",
+    "guardian.py": "f5fe156fd90b88f3628d9185f17cc699b9d5bf32662ca653131e3fdb98ffe467",
     "local_models.py": "7aa75e89422b89d3a430c713f82e195227c1fa4e4fdbbabf0a71bd8146d34aed",
     "local_player.py": "936b3819965202b8b1d4125a22f474cff010e36f4ae1b8693bfbe329a2693cc2",
+    "mandatory_search.py": "29f814b6bda2624976f21f595aea62ea1fce35485b60c52280f5557779c37d74",
     "manifests/bundled-wheels.candidate.lock": "9e4e018962c11e12204982ac7cfc5f34573caa0129d3ddc00007dd29d0056d9d",
     "media_scan.py": "400e74f9d609dc749b413fea9650a35ee6f79f7f8cc4bcef4bb4d4c563ed5538",
     "model_trust.py": "c4d61d0739145b7342aca9ec4702ed70f4d3874a73e2810607a01fa4181d3603",
@@ -241,5 +245,5 @@
     "wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl": "da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4",
     "whisper_local.py": "d524f88bd71e2cb09cca5afeefadb8d8b56b8a13be86c44d75d00e7e71bc66e8"
   },
-  "version": 10
+  "version": 11
 }

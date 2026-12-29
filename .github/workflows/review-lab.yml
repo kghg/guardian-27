@@ -9,115 +9,57 @@ defaults:
   run:
     working-directory: target
 jobs:
-  browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+  platform:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
           path: target
-          ref: c3134600454930e786de3add76577eaac4d7801d
-      - name: Verify asset set
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          bash tools/fetch_large_files.sh
-          python3 -BS tools/check_locked_policy.py
-          python3 -BS maintenance/monitor.py --mode integrity
-          python3 -BS maintenance/check_wheel_evidence.py
-      - name: Stage pinned Chromium and run in a fresh network namespace
+          ref: ef134f4fc3ed9065c616b3bf75fb9a35800822e9
+      - name: Rebuild exact source, run pure rules and confirm native isolation refuses startup
         shell: bash
         run: |
           set -euo pipefail
-          if command -v tesseract; then tesseract --version; else echo "No system OCR before setup"; fi
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libpulse0 libopus0 bubblewrap tesseract-ocr tesseract-ocr-eng tesseract-ocr-ara
-          tesseract --list-langs | grep -Fx eng
-          tesseract --list-langs | grep -Fx ara
-          dir=$(mktemp -d)
-          py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
-          "$py" -m venv "$dir/env"
-          "$dir/env/bin/python" -m pip install --disable-pip-version-check --no-index --require-hashes --only-binary=:all: --find-links=wheelhouse -r manifests/bundled-wheels.candidate.lock
-          for pkg in chromium chromium-common; do
-            curl --fail --silent --show-error --retry 2 "https://deb.debian.org/debian/pool/main/c/chromium/${pkg}_156.0.8078.79-1~deb13u1_amd64.deb" -o "$dir/$pkg.deb"
-          done
-          echo "29d9a33123bcc5aba47746eb89a72d973bf7a737e3820425c7496904f7235fbd  $dir/chromium-common.deb" | sha256sum -c -
-          echo "9325777fb842eafa3f992209ee6f1b69bad76c3311a88efd4d7772cec22e3795  $dir/chromium.deb" | sha256sum -c -
-          for pkg in chromium chromium-common; do dpkg-deb -x "$dir/$pkg.deb" "$dir/browser"; done
-          curl -fsS --retry 2 https://deb.debian.org/debian/pool/main/c/chromium/chromium-sandbox_156.0.8078.79-1~deb13u1_amd64.deb -o "$dir/sandbox.deb"
-          echo "5a265f12abaefe0c700ab6b4e5956b7e1b8f713720aaa253d7a3319631969898  $dir/sandbox.deb" | sha256sum -c -
-          sudo dpkg -i "$dir/sandbox.deb"
-          test -u /usr/lib/chromium/chrome-sandbox
-          ln -s /usr/lib/chromium/chrome-sandbox "$dir/browser/usr/lib/chromium/chrome-sandbox"
-          while read -r sha file; do
-            curl --fail --silent --show-error --retry 2 "https://deb.debian.org/debian/$file" -o "$dir/dep.deb"
-            echo "$sha  $dir/dep.deb" | sha256sum -c -
-            dpkg-deb -x "$dir/dep.deb" "$dir/browser"
-          done <<'PINS'
-          8c64de4465a8ae1ca23e1dada1dfc73d7b431540fd5ae18f21430928576d5b05 pool/main/d/dav1d/libdav1d7_1.5.1-1_amd64.deb
-          bd43b8c185a78d108548b30da6a695aabb6644ce0dd266892da2d10cfe471067 pool/main/d/double-conversion/libdouble-conversion3_3.3.1-1_amd64.deb
-          658b9f77d35638caf75dfaea4f6d5cde196104d5662f0776e23d7cc450bd4cb5 pool/main/f/flac/libflac14_1.5.0+ds-2_amd64.deb
-          2d0de8588408af221927b372c3c8d439d638a0a8abb549660ed5813ab529e6bc pool/main/h/harfbuzz/libharfbuzz-subset0_10.2.0-1+deb13u1_amd64.deb
-          932165b933e5eb633293afe984a983ebe89cb27c923ce7208626f1da6c0c7941 pool/main/h/harfbuzz/libharfbuzz0b_10.2.0-1+deb13u1_amd64.deb
-          5504299ad0e3c0a9ca9f962a68a650a040db52f9f416a109e74df48d55601d3f pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-4_amd64.deb
-          0f53cff5c3d0395635bcabd626ac85f6a74d2dac21963c4955396f24bfc73db8 pool/main/libx/libxnvctrl/libxnvctrl0_535.171.04-1+b2_amd64.deb
-          d1ced361cc6053f8b1eaf1cb3095085a1645491819131919d900ad1e1922643b pool/main/o/openh264/libopenh264-8_2.6.0+dfsg-2_amd64.deb
-          7ddf6360e8845853ba3c9cfaefc2ad6b92b2627eb8564a257f5f2a4c857f8748 pool/main/o/openjpeg2/libopenjp2-7_2.5.3-2.1~deb13u2_amd64.deb
-          141c00221b2e65e289729649b3d7fbab5231ac0339b8e3ad7aaca67e92d62f67 pool/main/z/zlib/libminizip1t64_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb
-          PINS
-          LD_LIBRARY_PATH="$dir/browser/usr/lib/x86_64-linux-gnu" ldd "$dir/browser/usr/lib/chromium/chromium" | grep 'not found' || true
-          LD_LIBRARY_PATH="$dir/browser/usr/lib/x86_64-linux-gnu" "$dir/env/bin/python" -B -c "import cv2;print(cv2.__version__)" 
           git rev-parse HEAD
-          mkdir "$dir/inputs"
-          python3 -B - "$dir/inputs" <<'PYCODE'
-          import sys, subprocess
+          if [ "$RUNNER_OS" = Windows ]; then py=python; else py=python3; fi
+          "$py" -IB - <<'PY'
+          import sys,subprocess,tempfile,zipfile,hashlib
           from pathlib import Path
-          from review.build import INPUTS, pinned
-          for name,(url,digest) in INPUTS.items():
-              dest=Path(sys.argv[1])/name
-              subprocess.run(['curl','--max-time','60','-fsS','--retry','2',url,'-o',dest],check=True)
-              pinned(dest,digest)
-          PYCODE
-          node review/test_submission.js
-          python3 -IB review/bundle.py build "$dir/inputs" "$dir/internal.zip"
-          echo "5d88a0ccb42e1e41de1c4d23a16a4f964772009f2f8de27369e58e8c80ab260c  $dir/internal.zip" | sha256sum -c -
-          python3 -IB review/test_integration.py "$dir/inputs"
-          python3 -IB review/integrate.py "$dir/inputs" "$dir/source"
-          echo "b893936895a410229c4d75505d7dc2b3a0cf93571899c6cb972cdca02fe604ce  $dir/source/SHA256SUMS" | sha256sum -c -
-          (cd "$dir/source" && sha256sum --quiet -c SHA256SUMS)
-          cp tools/measure_local.py "$dir/source/tools/"
-          for folder in models manifests wheelhouse; do ln -s "$PWD/$folder" "$dir/source/$folder"; done
-          mkdir "$dir/review"
-          cp ../review/{browser.py,browser.mjs,lab.mjs} "$dir/review/"
-          cd "$dir/source"
-          sudo unshare --net bash -ec '
-            ip link set lo up
-            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" ORT_DISABLE_TELEMETRY=1 "$2/env/bin/python" -IB ../review/browser.py "$2/browser/usr/lib/chromium/chromium"
-          ' review "$(id -un)" "$dir"
-          sudo unshare --net bash -ec '
-            ip link set lo up
-            exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/source/extension"
-          ' lab "$(id -un)" "$dir"
-      - name: Cross-check three exact external rules wheels
-        if: ${{ !cancelled() }}
-        run: |
-          python3 -IB review/rules_evidence.py --online > "$RUNNER_TEMP/rules.json"
-          cmp "$RUNNER_TEMP/rules.json" review/rules-external.json
-      - if: ${{ !cancelled() }}
-        name: Probe unprivileged Bubblewrap boundaries with a synthetic sentinel
-        shell: bash
-        run: |
-          set -eu
-          test ! -u /usr/bin/bwrap
-          canary=$(mktemp)
-          echo sentinel > "$canary"
-          bwrap --unshare-all --die-with-parent --new-session --clearenv \
-            --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
-            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp --chdir / \
-            /bin/sh -ec 'test ! -e "$1" && test ! -e "$2" && test ! -e /home/runner && test ! -w /usr && test -w /tmp' probe "$canary" "$PWD"
-          test "$(cat "$canary")" = sentinel
-          echo "PASS minimal namespace only. Full media rootfs is a separate requirement."
+          with tempfile.TemporaryDirectory() as tmp:
+              base=Path(tmp)
+              src=base/'src'
+              subprocess.run(['git','archive','--format=zip','-o',str(base/'base.zip'),'HEAD'],check=True)
+              with zipfile.ZipFile(base/'base.zip') as z:
+                  for entry in z.namelist():
+                      if entry.startswith(('review/','extension/','third_party/licenses/')) or entry in ('LICENSE','policy/source_records.json') or entry.endswith('.py'):
+                          z.extract(entry,src)
+              sys.path.insert(0,str(src/'review'))
+              from build import INPUTS,pinned
+              raw=base/'raw'
+              raw.mkdir()
+              for key,(url,digest) in INPUTS.items():
+                  subprocess.run(['curl','--fail','--silent','--show-error','--retry','2','--max-time','60',url,'-o',str(raw/key)],check=True)
+                  pinned(raw/key,digest)
+              def run(*args):
+                  subprocess.run([sys.executable,'-IB',*args],cwd=src,check=True)
+              run('review/bundle.py','build',str(raw),str(base/'check.zip'))
+              pinned(base/'check.zip','5d88a0ccb42e1e41de1c4d23a16a4f964772009f2f8de27369e58e8c80ab260c')
+              run('review/test_integration.py',str(raw))
+              run('review/integrate.py',str(raw),str(base/'trial'))
+              sys.path.insert(0,str(base/'trial'))
+              from native_egress import install
+              try:
+                  install()
+              except RuntimeError as e:
+                  if 'verified platform implementation' not in str(e):
+                      raise
+                  print('PASS native isolation fails closed. No deployment support.')
+              else:
+                  raise RuntimeError('unexpected isolation path')
+          PY

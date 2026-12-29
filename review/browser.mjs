@@ -55,6 +55,12 @@ try {
     assert.equal(result,decision);
   }
   assert.equal(await evaluate('GuardianIPC.request('+prefix+',"/check/image",new Uint8Array([0]),true).then(x=>x.decision,()=>"unavailable") .then(x=>x!=="allow")'),true);
+  if(cfg.protection_profile==='local-ai'){
+    const image=Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAYElEQVR4nO3PQQ0AIBDAsAP/nkEEj4ZkVbCtmTM/2zrgVQNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgPaBVCHAX/y3CvgAAAAAElFTkSuQmCC','base64'));
+    const neutral=await evaluate('GuardianIPC.request('+prefix+',"/check/image",new Uint8Array('+JSON.stringify(image)+'),true).then(x=>[x.decision,Boolean(x.render_data)])');
+    assert.deepEqual(neutral,['allow',true]);
+    console.log('PASS hybrid encrypted PNG and render data');
+  }
   console.log('Browser worker, enabled rulesets, encrypted decisions and invalid media passed');
 } finally {
   proc.kill('SIGTERM');

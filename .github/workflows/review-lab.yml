@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
           path: target
-          ref: 4fa0d1f3beb80edb32a14ebc5b9351cf9e2aad78
+          ref: f1949e3de4f81fef81e42baebf69b599515e8e2e
       - name: Verify asset set
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libpulse0 libopus0
+          sudo apt-get install -y --no-install-recommends libpulse0 libopus0 bubblewrap
           dir=$(mktemp -d)
           py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
           "$py" -m venv "$dir/env"
@@ -89,6 +89,19 @@ jobs:
             ip link set lo up
             exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/lab/extension"
           ' lab "$(id -un)" "$dir"
+      - name: Probe unprivileged Bubblewrap boundaries with a synthetic sentinel
+        shell: bash
+        run: |
+          set -eu
+          test ! -u /usr/bin/bwrap
+          canary=$(mktemp)
+          echo sentinel > "$canary"
+          bwrap --unshare-all --die-with-parent --new-session --clearenv \
+            --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp --chdir / \
+            /bin/sh -ec 'test ! -e "$1" && test ! -e "$2" && test ! -e /home/runner && test ! -w /usr && test -w /tmp' probe "$canary" "$PWD"
+          test "$(cat "$canary")" = sentinel
+          echo "PASS minimal namespace only. Full media rootfs is a separate requirement."
   gates:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -100,7 +113,7 @@ jobs:
         with:
           persist-credentials: false
           path: target
-          ref: 4fa0d1f3beb80edb32a14ebc5b9351cf9e2aad78
+          ref: f1949e3de4f81fef81e42baebf69b599515e8e2e
       - name: Verify full inputs
         env:
           GH_TOKEN: ${{ github.token }}

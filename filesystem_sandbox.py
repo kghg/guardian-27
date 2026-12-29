@@ -145,6 +145,7 @@ def build_plan(cfg, worker):
     # Exclude hidden files, environment, reports, wheels and signing material.
     for code in sorted(APP.glob("*.py")):
         bind_file(code, "/app/" + code.name)
+    bind_file(APP/"policy/source_records.json", "/app/policy/source_records.json")
     for key in FILE_KEYS:
         if cfg.get(key):
             child[key] = bind_file(cfg[key], "/inputs/" + key, optional=key in FILE_KEYS[:5])

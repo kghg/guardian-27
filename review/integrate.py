@@ -18,7 +18,7 @@ TERMS = ('porn pornography pornographic xxx nsfw erotica hentai بورنو إب�
          + [a+' '+b for a in ('أفلام','مقاطع','صور','فيديوهات','مواقع','مشاهد')
             for b in ('للكبار','جنسية','إباحية','ساخنة')])
 ENGINE = """audio_signals bounded_file decoder_sandbox evidence filesystem_sandbox
-local_models local_player media_process media_scan model_trust native_egress portable_policy
+mandatory_search local_models local_player media_process media_scan model_trust native_egress portable_policy
 process_lock profiles provider_contract rule_catalog runtime_privacy search_redirect secure_ipc
 segmented_video server signed_updates singleflight stream_guard strict_json temporal
 visual_cascade visual_regions visual_stage2 warm_media whisper_local worker_policy
@@ -63,20 +63,40 @@ class T:
     return (take(16,213)+constants+'POLICY = '+repr(TERMS)+'\n'+take(306,310)
             +take(319,359)+factory+take(397,572)).encode()
 
+REQUIRED = {
+    "policy/source.pdf": "f80dfbe04a4fbba71c39806021d9dbc98e9fdfdbf3702421ed8016d50895211d",
+    "policy/source_records.json": "23927691143d399eb92217874c6aa16b4f339a2b372797bec18610677308c3d7",
+    "policy/source_pages.txt": "1690341508760da05759df6d7368dbe2f38aa489bdcdd850406cc5a423f7a7f4",
+    "policy/ICU-LICENSE.txt": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68",
+    "policy/unicode17/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "policy/UNICODE_PROVENANCE.md": "b1481786ed8204bd8aae12ce99fd8fed568e6b344344953eebd0e35f0decc663",
+    "policy/search_aliases_v17.json": "b10eef00511c2eb752f822643e0f615aba2cd4363d3f789bd9724215cabbe66f",
+    "extension/locked_search.js": "b71a4368bb0e41c9c6ec713e371c13c1f4175a40df5e9f5e4bade55162604e14",
+    "extension/locked_search_data.js": "fc29f0101bdef26175ffac18c22f270ec1077c34ddebda0d161f755f47791fd1",
+    "extension/locked_search_dnr.json": "064071e0bbfa6ddd020a79c74634a609577e7d343f9868c976ca40934ce13596",
+    "extension/locked_search_dnr_compat.json": "d046c28dd4e10bd39842b99741d48e97311054f58a1fb63d99c8f036b00fb3dc",
+    "extension/locked_search_frames.json": "e6354feadee8c1a1244bfe7f64a8420be49dc611578595d479c058ff6a74e376",
+    "extension/locked_search_frames_compat.json": "010fd8a3502a56725aff990a9b7a781f9e9c237e6ba910a6da2da993d97f6e4e",
+    "extension/locked_search_fuzzy_exceptions.js": "de5c5a59113ed52745fccd60665d74e145b8ad742aa02e378fccf4a8fbc7e228"
+}
+
 def extension(files, layers):
     root = 'extension/'
     for name in EXT:
         files[root+name] = source(root+name)
-    files[root+'search_guard.js'] = source('review/submission.js')
-    data = 'const GuardianLockedData=Object.freeze({video:chrome.runtime.getURL("blocked.html"),terms:Object.freeze('+json.dumps(TERMS)+')});'
-    files[root+'policy.js'] = data.encode()
-    scanner = span(root+'locked_search.js','b71a4368bb0e41c9c6ec713e371c13c1f4175a40df5e9f5e4bade55162604e14')
-    core = 'const GuardianLockedSearch=(()=>{\n'+source('review/search.js').decode()+scanner(97,141)+"""
- const normalize = q => q.normalize('NFKD').toLowerCase().replace(/[\u0640\\p{M}\\p{Cf}]/gu,'')
+    for path,digest in REQUIRED.items():
+        files[path] = pinned(ROOT/path,digest)
+    files[root+'search_guard.js'] = source('review/submission.js').replace(
+        b'GuardianLockedSearch',b'GuardianCombinedSearch')
+    # The protected implementation and data remain byte-identical. Compose only
+    # at the entry points. Never route an integrated match to the external video.
+    core = 'const GuardianCombinedSearch=(()=>{\n'+source('review/search.js').decode()+"""
+ const extra = Object.freeze("""+json.dumps(TERMS)+""");
+ const normalize = q => q.normalize('NFKD').toLowerCase().replace(/[\\u0640\\p{M}\\p{Cf}]/gu,'')
    .replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
- const phrases = GuardianLockedData.terms.map(x=>' '+normalize(x)+' ');
+ const phrases = extra.map(x=>' '+normalize(x)+' ');
  function contains(q){const text=" "+normalize(q)+" ";return phrases.some(p=>text.includes(p));}
- function matches(q){
+ function additional(q){
    if(typeof q!=='string'||q.length>2048)return true;
    for(let i=0;i<=3;i++){
      if(classify(q)==='block'||contains(q))return true;
@@ -85,13 +105,14 @@ def extension(files, layers):
      try{q=decodeURIComponent(q);}catch{return true;}
    }
  }
- return Object.freeze({matches,createTextScanner,video:GuardianLockedData.video});
+ function matches(q){return GuardianLockedSearch.matches(q)||additional(q);}
+ return Object.freeze({matches,additional,extra,video:chrome.runtime.getURL("blocked.html")});
 })();
 """
     files[root+'search.js'] = core.encode()
     topic = span(root+'personal_topic.js','8db9e90e2eeaf0ca8a421617d199a015b08a8f657552ae8c1a83dd9ede5d45c7')
     files[root+'personal_topic.js'] = (topic(5,9)+'  const maps = {};\n'+topic(12,41)
-        +'  const terms = GuardianLockedData.terms;\n  const core = GuardianLockedSearch;\n'+topic(62,None)).encode()
+        +'  const terms = GuardianCombinedSearch.extra;\n  const core = GuardianLockedSearch;\n'+topic(62,None)).encode()
     old = ['locked_search_data.js','locked_search_fuzzy_exceptions.js','locked_search.js']
     manifest = json.loads(source(root+'manifest.json'))
     scripts = manifest['content_scripts'][0]['js']
@@ -99,15 +120,27 @@ def extension(files, layers):
     line = ','.join(json.dumps(x) for x in old)
     if scripts[:3]!=old or bg.count(line)!=1:
         raise ValueError('review script order')
-    files[root+'background.js'] = bg.replace(line,'"policy.js","search.js"').encode()
-    scripts[:3] = ['policy.js','search.js']
+    files[root+'background.js'] = bg.replace(line,line+',"search.js"').replace(
+        'GuardianLockedSearch','GuardianCombinedSearch').encode()
+    scripts.insert(3,'search.js')
+    locked = [r for r in manifest['declarative_net_request']['rule_resources']
+              if r['id'].startswith('guardian_locked_')]
+    if len(locked)!=4 or not all(r['enabled'] for r in locked):
+        raise ValueError('mandatory ruleset missing')
+    for resource in locked:
+        key = root+resource['path']
+        rules = json.loads(files[key])
+        for rule in rules:
+            if rule['action']['type']=='redirect':
+                rule['action'] = {'type':'redirect','redirect':{'extensionPath':'/blocked.html'}}
+        files[key] = encode(rules)
     html = pinned(ROOT/root/'options.html','6e14c357d6ea675968cf980f4c3eb3b04ee3a91826155e6fb45cd53602011699').decode().splitlines()
     html[31] = '<p id="lockedInfo" role="status"></p>'
     html[36] = '<label for="redirectVideo">صفحة الحجب المحلية</label>'
-    html[54:56] = ['<script src="policy.js"></script>']
+    html[54:55] = ['<script src="locked_search_data.js"></script>']
     files[root+'options.html'] = ('\n'.join(html)+'\n').encode()
     js = pinned(ROOT/root/'options.js','58c39e960560a033bc83c1200dd741187ef9ad838affabe8682e9b33b6a0462b').decode().splitlines()
-    js[18] = "$('lockedInfo').textContent='سياسة تجريبية محلية | Internal evaluation';"
+    js[19] = "$('redirectVideo').value=chrome.runtime.getURL('blocked.html');"
     files[root+'options.js'] = ('\n'.join(js)+'\n').encode()
     manifest.update(name='Guardian integrated review ONLY',version='0.28.0.1',
                     description='Experimental local policy. No deployment approval.')
@@ -123,7 +156,7 @@ def extension(files, layers):
                 rules.append(dict(id=len(rules)+1,action=dict(type='block'),
                     condition=dict(urlFilter=sep+key+'='+word+'^',resourceTypes=['main_frame','sub_frame'])))
     files[root+'navigation.json'] = encode(rules)
-    manifest['declarative_net_request']['rule_resources'] = layers + [
+    manifest['declarative_net_request']['rule_resources'] = locked + layers + [
         dict(id='navigation',path='navigation.json',enabled=True)]
     files[root+'manifest.json'] = encode(manifest)
 
@@ -145,20 +178,20 @@ def assemble(inputs):
     for name in ENGINE:
         files[name+'.py'] = source(name+'.py')
     files['adult_filter.py'] = engine_filter()
-    mount = span('filesystem_sandbox.py','9a6b188f36fc24184bd972676970385b7522c11d094eb619b236121c79dedced')
-    worker = span('worker_policy.py','690926f030ceb32f20f3f70347c99ee196c6614052c18644b5cfd93e90fbf0ec')
-    files['filesystem_sandbox.py'] = (mount(1,164)+"""
+    mount = span('filesystem_sandbox.py','3eed18ad3ec2beea3fdf5ec6237aad9d39301b031bddcf01f95eb869bed72287')
+    worker = span('worker_policy.py','61ac0daf199ce58ea8d405fbad7da6861a3703cecbc39876afc45935be07acd7')
+    files['filesystem_sandbox.py'] = (mount(1,165)+"""
     for i in range(8):
         name = f'layer{i}.json'
         bind_file(APP/'extension'/name, '/app/extension/'+name)
-"""+mount(170,None)).encode()
-    files['worker_policy.py'] = (worker(1,18)+"""
+"""+mount(171,None)).encode()
+    files['worker_policy.py'] = (worker(1,19)+"""
         paths.extend(Path(__file__).resolve().parent/'extension'/f'layer{i}.json' for i in range(8))
-"""+worker(21,None)).encode()
-    engine = pinned(ROOT/'guardian.py','b02540182f213f03dcfcd147e5c72e90fe714d915ec137c3729a8dee097dd638').decode()
+"""+worker(22,None)).encode()
+    engine = pinned(ROOT/'guardian.py','f5fe156fd90b88f3628d9185f17cc699b9d5bf32662ca653131e3fdb98ffe467').decode()
     # Keep the existing page threshold for weak or incidental evidence.
-    engine = engine.replace('if r["blocked"] and r["score"] >= thr:',
-        '''if r["blocked"] and (r["score"] >= thr or
+    engine = engine.replace('elif r["blocked"] and r["score"] >= thr:',
+        '''elif r["blocked"] and (r["score"] >= thr or
                 (kind == "page" and len(text) <= 120 and
                  any(k in ("exact","phrase","strong") for k,_ in r["hits"]))):''')
     files['guardian.py'] = engine.replace('Rev O: StevenBlack porn-only + HaGeZi NSFW delta (policy/domain_public)','Reviewed DNR layers').encode()
@@ -175,14 +208,19 @@ No wheel, model, native dependency, credentials or signing key is included.
 Separate review required for OS dependencies, optional models and source grants.
 The search submission guard comes from review/submission.js. No historical
 Basar-adapted submission script or legacy policy data is included.
+Mandatory Search is enabled. Word redistribution rights remain unresolved.
+Consult WORD-RIGHTS.md, policy/ICU-LICENSE.txt and policy/unicode17/LICENSE.txt.
 The source tree must not be distributed or installed for everyday use.
 """
+    files['WORD-RIGHTS.md'] = source('review/WORD-RIGHTS.md')
     components = []
     for path,body in sorted(files.items()):
         c = originals.get(path,dict(type='file',version='0.28.0-dev.1',
             licenses=[dict(license=dict(id='AGPL-3.0-only'))]))
-        if path.startswith('upstream/') or path in ('LICENSE','INTERNAL.txt'):
+        if path.startswith('upstream/') or path in ('LICENSE','INTERNAL.txt','WORD-RIGHTS.md') or path in REQUIRED:
             c.pop('licenses',None)
+        if path in REQUIRED:
+            c['properties'] = [dict(name='guardian:rights',value='See WORD-RIGHTS.md. No blanket grant.')]
         c.update(name=path,hashes=[dict(alg='SHA-256',content=sha(body))])
         c['bom-ref'] = path
         components.append(c)

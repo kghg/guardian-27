@@ -89,7 +89,7 @@ Recheck with `node tests/test_locked_search.js` and `python3 -BS tests/test_lock
 
 ### Owner direction and current disposition
 
-The owner confirmed that the PDF was collected from external sources. No blanket rights were granted. The owner authorized excluding unresolved layers even at a measured cost to coverage. [PR #56](https://github.com/kghg/guardian-27/pull/56) produces a separate, unsigned experiment. It excludes all PDF sections and the disputed aggregate. It retains 160 of 919 historical query matches, with 1,661 raw suffix losses and zero expansion in the measured domain union. No deployed protections were replaced. The ordinary development source TAR and extension ZIP still contain restricted inputs. Do not ship either.
+The owner confirmed that the PDF was collected from external sources. No blanket rights were granted. The owner now requires all words in the internal integrated build and has not authorized publication. The following measurements describe the earlier control only. [PR #56](https://github.com/kghg/guardian-27/pull/56) produces a separate, unsigned experiment. It excludes all PDF sections and the disputed aggregate. It retains 160 of 919 historical query matches, with 1,661 raw suffix losses and zero expansion in the measured domain union. No deployed protections were replaced. The ordinary development source TAR and extension ZIP still contain restricted inputs. Do not ship either.
 
 The [Linux review](https://github.com/kghg/guardian-27/actions/runs/52367456063) exercised the development worker in two modes. Its independent gates job failed. Keep the three decision types separate. A blocked Torch package is a size limit, unresolved advisories and native findings need engineering review, and owner approval can only follow all technical gates.
 
@@ -97,7 +97,7 @@ The [Linux review](https://github.com/kghg/guardian-27/actions/runs/52367456063)
 
 The [integrated review](project-review.md) verifies an internal source tree only. The companion [rules dependency inventory](../review/rules-external.json) covers three separately installed wheels, two native objects and five notices. It does not clear system libraries, hybrid media, native linkage or the repository-wide quarantine. The eight human gates cannot be satisfied by a successful download.
 
-- [ ] Establish documented authority and terms for the policy PDF, extracted records, generated JS, all rule variants, custom lists and exclusions. The owner authorized exclusion. Confirm the [integrated build](../review/README.md) and corresponding source exclude every unresolved derivative, including embedded data. Compare accepted and rejected queries and browser admission against the baseline.
+- [ ] Establish documented authority and terms for the policy PDF, extracted records, generated JS, all rule variants, custom lists and exclusions. Keep all mandatory records active. Verify the [integrated build](../review/README.md) and [rights ledger](../review/WORD-RIGHTS.md). Hold public distribution while grants are unresolved. Compare accepted and rejected queries and browser admission against the baseline.
 - [ ] Record successful regression, Linux installation and portable Ubuntu, Windows and macOS jobs on the target. Keep infrastructure cancellations distinct from test failures.
 - [ ] Obtain fresh passing candidate quarantine and supply-chain runs on the target. Record collection failures, compatibility failures and outstanding human approvals separately. Preserve size, origin and digest checks.
 

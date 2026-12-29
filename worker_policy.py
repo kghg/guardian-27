@@ -16,6 +16,7 @@ class WorkerPolicy:
     def __init__(self,cfg):
         self.cwd = os.getcwd()
         paths = [Path(cfg[k]) for k in _KEYS if cfg.get(k)]
+        paths.append(Path(__file__).resolve().parent/"policy/source_records.json")
         if cfg.get("domain_expansion_enabled"):
             paths.append(Path(__file__).resolve().parent/"policy/domain_candidate/domains.txt")
         if cfg.get("signed_rules_root"):

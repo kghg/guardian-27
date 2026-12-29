@@ -190,6 +190,7 @@ critical	maintenance/trials/checkst.lock
 critical	maintenance/trials/lite25.lock
 critical	maintenance/update_check.py
 critical	maintenance/wheel_security.py
+critical	mandatory_search.py
 critical	manifests/MODEL_SOURCES.md
 critical	manifests/TEST_ENVIRONMENT.json
 critical	manifests/bundled-wheels.candidate.lock
@@ -446,6 +447,7 @@ critical	requirements.txt
 documentation	review/NOTICES.txt
 documentation	review/README.md
 maintenance	review/SHA256SUMS
+documentation	review/WORD-RIGHTS.md
 critical	review/build.py
 critical	review/bundle.py
 maintenance	review/compare.js
@@ -513,6 +515,7 @@ maintenance	tests/test_local_player.js
 maintenance	tests/test_locked_dnr.py
 maintenance	tests/test_locked_search.js
 maintenance	tests/test_locked_spaced_leet.js
+maintenance	tests/test_mandatory_search.py
 maintenance	tests/test_measure_local.py
 maintenance	tests/test_optional_host_privacy.js
 maintenance	tests/test_ort_privacy.py

@@ -33,8 +33,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if command -v tesseract; then tesseract --version; else echo "No system OCR before setup"; fi
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libpulse0 libopus0 bubblewrap
+          sudo apt-get install -y --no-install-recommends libpulse0 libopus0 bubblewrap tesseract-ocr tesseract-ocr-eng tesseract-ocr-ara
+          tesseract --list-langs | grep -Fx eng
+          tesseract --list-langs | grep -Fx ara
           dir=$(mktemp -d)
           py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.13.*/x64/bin/python3.13' -print -quit)
           "$py" -m venv "$dir/env"

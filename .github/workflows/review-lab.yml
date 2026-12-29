@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
           path: target
-          ref: 1f82484a80ee6410f7cef9df0446f9051f42a6cd
+          ref: 84d0792a932ce2e9b5a5c086e71e64e8c9ac86d4
       - name: Verify asset set
         env:
           GH_TOKEN: ${{ github.token }}

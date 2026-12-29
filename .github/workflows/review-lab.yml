@@ -59,7 +59,18 @@ jobs:
               with sample.open('rb') as stream:
                   a,b=sample.lstat(),os.fstat(stream.fileno())
                   print('Metadata differences',[n for n in ('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns') if getattr(a,n)!=getattr(b,n)])
-              run('review/test_integration.py',str(raw))
+              run('-c',"""import runpy,sys
+          try:
+              runpy.run_path('review/test_integration.py',run_name='__main__')
+          except ValueError as ex:
+              tb=ex.__traceback__
+              while tb.tb_next: tb=tb.tb_next
+              meta=tb.tb_frame.f_locals
+              if 'before' in meta and 'opened' in meta:
+                  a,b=meta['before'],meta['opened']
+                  print('Actual metadata differences',[n for n in ('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns') if getattr(a,n)!=getattr(b,n)])
+              raise
+          """,str(raw))
               run('review/integrate.py',str(raw),str(base/'trial'))
               sys.path.insert(0,str(base/'trial'))
               from native_egress import install

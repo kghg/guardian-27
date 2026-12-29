@@ -88,3 +88,9 @@ Search [issues](https://github.com/kghg/guardian-27/issues) for duplicates. Ment
 | E3 Experienced packager | Rehearse one clean [trial build](docs/packaging.md) | Compare independently rebuilt bytes and report only the revision, check outcomes and discrepancies. Do not attach archives or sign anything. |
 
 For new paths follow [classification and integrity review](docs/integrity-design.md). Link the relevant [roadmap](docs/roadmap.md) row. Maintainers use the [review cycle](docs/maintainer-guide.md).
+
+## Policy review tasks
+
+- **D4 First contribution.** Review one Arabic recovery step in [the lab instructions](review/README.md). Keep English and Arabic outcomes aligned and verify that the report never requests private settings.
+- **R2 Data reviewer.** Audit one [individual upstream layer](review/sources.md). Match the SHA-256, revision, original grant and change notice. Report missing evidence without importing data.
+- **T3 Experienced developer.** Add an independently authored benign near miss and an invented positive example to the comparison fixture. Report both implementations, failures and historical overlap separately. Never infer a license from a match or copy the old term list into new rules.

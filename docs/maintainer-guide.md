@@ -15,3 +15,5 @@ The maintainer owns triage and records the reviewer, commit, outcome, open risk 
 | Before any release and after a failed rollout | Follow the [release checklist](release-process.md). Freeze on a failed gate. Rehearse rollback with a trusted package and preserve policy sequence. | Require clean platform records, independent signature checks, source and notices, recovery results and explicit owner approval for exact assets. If recovery fails, keep publication frozen. |
 
 For handoff, record the last reviewed revision, pending private review by reference only in the private channel, public blockers, next reviewer and next review date. If a review is overdue, mark evidence stale. Never infer a pass from silence. Keep routine CI on standard runners and require a separate decision for any paid service.
+
+Keep [experimental builds](../review/README.md) out of user releases. For each new layer verify its pinned bytes, notices, source and terms, repeat the mutation and overlap checks, review missed protections and update the inventory. Compare effective browser and engine decisions before any promotion. Track CI cancellations separately from failed tests.

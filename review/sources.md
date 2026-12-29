@@ -1,4 +1,8 @@
-# Distribution decisions · 28 December 2026
+# Source decisions
+
+The [current mandatory word ledger](WORD-RIGHTS.md) governs the integrated build. The exclusions below describe only the historical supplement-only control. Its standalone inventory is distinct from the integrated source ZIP, which contains the compilation and its derivatives and cannot be redistributed.
+
+## Historical supplement comparison · 28 December 2026
 
 Only the allowlisted lab files in [the archive inventory](sbom.cdx.json) enter the private experiment. No optional install-time downloads. All remaining [development SBOM](../sbom/sbom.cdx.json) entries stay outside it. The review makes no grant for material already accessible through Git.
 

@@ -1,10 +1,36 @@
 # Guardian 27 · تقرير الأقسام التسعة
 
-**28 December 2026 · Hold public distribution.** اكتملت أعمال التجهيز الداخلي الموثقة، وما زالت حقوق التوزيع والأمان والعزل والتوقيع والاستعادة تتطلب أدلة مستقلة. لا توجد هنا نتيجة اعتماد لمنصة أو تقدير لعدد المستخدمين.
+**29 December 2026 · Hold public distribution.** اكتملت أعمال التجهيز الداخلي الموثقة، وما زالت حقوق التوزيع والأمان والعزل والتوقيع والاستعادة تتطلب أدلة مستقلة. لا توجد هنا نتيجة اعتماد لمنصة أو تقدير لعدد المستخدمين.
 
 Guardian combines a Chromium extension and a local Python service for Arabic and English adult-content filtering. It can miss content and block benign pages. Start with [isolated setup](installation.md), [limitations](KNOWN_LIMITATIONS.md) and [support](../SUPPORT.md). The Rev N large-file collection is insufficient to install the product.
 
-## Integrated source review · 29 December 2026
+## Mandatory Search restored · 29 December 2026
+
+**البحث بالكلمات إلزامي.** تشمل النسخة المتكاملة جميع السجلات والمصطلحات. القوائم الإضافية تكمّل الحماية. النشر معلّق إلى حين إثبات حقوق التوزيع وإغلاق بقية البوابات.
+
+At fed16fc the checkout extension retained the locked scripts. The private integrated generator had replaced their imports, content scripts and rulesets. Its Python filter used independent vocabulary. The current [integrated source build](../review/README.md) preserves the PDF as evidence, reads the verified JSON in both Python profiles and loads the generated data and complete matcher in Chromium. The PDF is never parsed during browsing. All 919 terms, including terms from sections named as exceptions, are mandatory search inputs. This scope does not turn every search word into an unconditional page or chat block.
+
+| Measured scope | Development extension | Integrated at fed16fc | Integrated now |
+|---|---:|---:|---:|
+| Source records represented | 2,348 | 0 | 2,348 |
+| Distinct mandatory entries | 919 | 0 | 919 |
+| Original queries matched | 919 | 160 | 919 |
+| Mandatory native search rules | 11,288 | 0 | 11,288 |
+| Supplemental search filters | 0 | 120 | 120 |
+| Other native rules | 667 | 807 | 807 |
+| Total native rules | 11,955 | 927 | 12,215 |
+
+The four protected sets contain 400 main-frame regex, 400 subframe regex and 5,244 compatibility rules for each frame type. The integrated generator keeps the conditions, priorities and IDs while redirecting main-frame matches to a local page. The 120 filters and eight independent domain layers remain enabled. These are compiled rule counts, not distinct terms or a guarantee that every request is intercepted.
+
+On the same 32 visible synthetic examples the combined browser matcher blocked 16 of 16 positives and 7 of 16 benign queries. The supplement alone blocked 16 and 4. Three more benign examples were caught by the mandatory policy. The original checkout matcher blocked 13 and 7. Python blocked 16 positives and 4 benign inputs for both query and page scoring. No real-world accuracy estimate follows. Coverage of every historical input does not guarantee parity on obfuscated phrases.
+
+[Word provenance](../review/WORD-RIGHTS.md) remains unresolved. Do not publish. The v11 integrity transition adds the Python loader, two compatibility files and fuzzy exceptions to the existing 239 entries. The previous 539-entry maintenance inventory adds the loader. Reviewed changes cover guardian.py, the read-only record mount in filesystem_sandbox.py, worker_policy.py change tracking and the policy manifest. The PDF, records, generated JS and original native rule files retain their old digests. Review the runtime changes at [4b0a4d3](https://github.com/kghg/guardian-27/commit/4b0a4d3a39f2edc63789721104b7f57a7df51096) and the separate [manifest transition](https://github.com/kghg/guardian-27/commit/1f82484a80ee6410f7cef9df0446f9051f42a6cd).
+
+The [isolated browser run](https://github.com/kghg/guardian-27/actions/runs/52487022302/job/162375475687) on [the protected transition](https://github.com/kghg/guardian-27/commit/1f82484a80ee6410f7cef9df0446f9051f42a6cd) rebuilt the ZIP to its pinned hash. In each of rules-only and hybrid 320n-s2, Chromium matched 919/919 and encrypted requests in batches of at most 16 returned 919/919 Python blocks tagged mandatory-search. All 13 enabled sets were observed. Four local navigation controls and trusted Enter passed. This exercises the local matcher and transport, not live searches against providers. The separate Bubblewrap step failed with RTM_NEWADDR denied, keeping isolation approval open.
+
+The ZIP grew from 15,227,584 to 19,698,594 bytes. Uncompressed extension files grew from 7,643,302 to 11,218,183 bytes. In a local Node VM comparison of the two integrated search matchers, 31 alternating batches of 32 visible queries after five warmups gave medians of 3.23 and 68.69 microseconds per query. This excludes browser navigation, DNR and IPC. The [integrated tests](../review/integration_test.js) also report standalone batch timing. Variability is expected.
+
+## Historical integrated source review before mandatory restoration
 
 **غير جاهز للإصدار.** توجد الآن نسخة فحص مستقلة تدمج القوائم البديلة مع الإضافة والمحرك. تحسن حجب علامات الصفحات الاصطناعية، وبقي انخفاض التغطية التاريخية وعوائق التوريد والعزل. لا توزّع الملفات أو تستخدمها لترقية جهاز فعلي.
 

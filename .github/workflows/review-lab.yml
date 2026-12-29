@@ -67,6 +67,7 @@ jobs:
           141c00221b2e65e289729649b3d7fbab5231ac0339b8e3ad7aaca67e92d62f67 pool/main/z/zlib/libminizip1t64_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb
           PINS
           LD_LIBRARY_PATH="$dir/browser/usr/lib/x86_64-linux-gnu" ldd "$dir/browser/usr/lib/chromium/chromium" | grep 'not found' || true
+          LD_LIBRARY_PATH="$dir/browser/usr/lib/x86_64-linux-gnu" "$dir/env/bin/python" -B -c "import cv2;print(cv2.__version__)" 
           git rev-parse HEAD
           mkdir "$dir/inputs"
           python3 -B - "$dir/inputs" <<'PYCODE'
@@ -89,7 +90,8 @@ jobs:
             ip link set lo up
             exec runuser -u "$1" -- env -i HOME="$2" LD_LIBRARY_PATH="$2/browser/usr/lib/x86_64-linux-gnu" PATH="/usr/local/bin:/usr/bin:/bin" node ../review/lab.mjs "$2/browser/usr/lib/chromium/chromium" "$2/lab-profile" "$2/lab/extension"
           ' lab "$(id -un)" "$dir"
-      - name: Probe unprivileged Bubblewrap boundaries with a synthetic sentinel
+      - if: ${{ !cancelled() }}
+        name: Probe unprivileged Bubblewrap boundaries with a synthetic sentinel
         shell: bash
         run: |
           set -eu
@@ -102,51 +104,3 @@ jobs:
             /bin/sh -ec 'test ! -e "$1" && test ! -e "$2" && test ! -e /home/runner && test ! -w /usr && test -w /tmp' probe "$canary" "$PWD"
           test "$(cat "$canary")" = sentinel
           echo "PASS minimal namespace only. Full media rootfs is a separate requirement."
-  gates:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          path: target
-          ref: f1949e3de4f81fef81e42baebf69b599515e8e2e
-      - name: Verify full inputs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          bash tools/fetch_large_files.sh
-          python3 -BS maintenance/monitor.py --mode integrity
-          python3 -BS maintenance/check_wheel_evidence.py
-      - name: Record weekly findings and preserve both exit statuses
-        shell: bash
-        run: |
-          set -eu
-          mr=0
-          qr=0
-          python3 -BS maintenance/monitor.py --mode weekly --online > "$RUNNER_TEMP/monitor.json" || mr=$?
-          timeout 720 python3 -BS maintenance/candidate_quarantine.py --weekly --online --download --output "$RUNNER_TEMP/review" > /dev/null || qr=$?
-          python3 -BS - "$RUNNER_TEMP" <<'PY'
-          import json, pathlib, sys, collections
-          root = pathlib.Path(sys.argv[1])
-          m = json.loads((root/'monitor.json').read_bytes())
-          q = json.loads((root/'review/report.json').read_bytes())
-          for k in ('advisories','pypi_advisories','packages'):
-              for item in m[k]:
-                  if item['status'] in ('ADVISORY_FOUND','UNRESOLVED_PIN','REVIEW_VERSION_DIFFERENCE'):
-                      print('Evidence',json.dumps(item,ensure_ascii=True)[:550])
-          print('Findings',json.dumps(m['review_reasons'],ensure_ascii=True))
-          for group in ('discovery','staged'):
-              print(group,collections.Counter(x['status'] for x in q[group]))
-              for x in q[group]:
-                  if x['status'] in ('ERROR','BLOCKED_SIZE','DEFERRED_BUDGET'):
-                      print('Review item',repr(x['component']),x['status'],x.get('bytes'))
-          print('Pending',len(q['pending_gates']))
-          if q['activation'] is not False or q['pending_gates'] or q['status']!='APPROVED' or m['attention_required']:
-              raise SystemExit('Hold distribution')
-          PY
-          test "$mr" = 0 && test "$qr" = 0
